@@ -92,7 +92,10 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 
   <div class="missions" id="missions"></div>
   <div class="test" id="test"></div>
-  <button class="btn hidden" id="againBtn" style="margin-top:10px">Main lagi</button>
+  <div id="endBtns" class="hidden" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+    <button class="btn" id="againBtn" style="margin-top:10px">Main lagi</button>
+    <button class="btn" id="freeBtn" style="margin-top:10px;background:#7cc58a;box-shadow:0 4px 0 #5aa56a">Mode bebas</button>
+  </div>
   <button class="swap hidden" id="swapBtn">Ganti kucing</button>
 </div>
 
@@ -241,9 +244,10 @@ const MISSIONS = [
 ];
 const FINAL = {g:'Pointing_Up', label:'Tunjuk ke atas ☝️'};
 const done = new Set();
-let unlocked = false, gotLetter = false, idleTimer, unlockTimer;
+let unlocked = false, gotLetter = false, freeMode = false, idleTimer, unlockTimer;
 
 function renderMissions(){
+  if (freeMode){ $('missions').innerHTML = '<span class="chip next">Mode bebas: pakai gestur apa aja, termasuk 🤟</span>'; return; }
   const list = unlocked ? [...MISSIONS, FINAL] : MISSIONS;
   const nx = list.findIndex(m => !done.has(m.g));
   $('missions').innerHTML = list.map((m, i) => `<span class="chip ${done.has(m.g) ? 'done' : ''} ${i === nx ? 'next' : ''}">${m.label}</span>`).join('');
@@ -251,8 +255,15 @@ function renderMissions(){
 function say(t){ if (bubble.textContent === t) return; bubble.textContent = t; bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop'); }
 
 function trigger(g){
-  if (gotLetter && g !== 'ILoveYou') return;
   clearTimeout(idleTimer);
+  if (freeMode){
+    const r = REACT[g]; if (!r) return;
+    if (g === 'Pointing_Up'){ setState('fetch'); say('Mau baca suratnya lagi?'); }
+    else { setState(r.s); say(r.t); }
+    idleTimer = setTimeout(() => { setState('idle'); say('Gestur apa lagi nih?'); }, 3500);
+    return;
+  }
+  if (gotLetter && g !== 'ILoveYou') return;
   if (g === FINAL.g && unlocked){
     done.add(g); gotLetter = true; renderMissions();
     setState('fetch'); say('Ini buat kamu. Pencet suratnya ya!');
@@ -269,12 +280,16 @@ function trigger(g){
   }, 3000);
 }
 $('letterHit').addEventListener('click', () => $('letterBox').classList.remove('hidden'));
-$('closeLetter').addEventListener('click', () => { $('letterBox').classList.add('hidden'); say('Udah dibaca? Hehe'); $('againBtn').classList.remove('hidden'); });
+$('closeLetter').addEventListener('click', () => { $('letterBox').classList.add('hidden'); say(freeMode ? 'Hehe, lanjut main yuk' : 'Udah dibaca? Hehe'); if (!freeMode) $('endBtns').classList.remove('hidden'); });
 function resetGame(){
-  clearTimeout(idleTimer); clearTimeout(unlockTimer); done.clear(); unlocked = false; gotLetter = false;
-  $('againBtn').classList.add('hidden'); renderMissions(); setState('idle'); say('Yuk main lagi! Lambaikan tangan dong');
+  clearTimeout(idleTimer); clearTimeout(unlockTimer); done.clear(); unlocked = false; gotLetter = false; freeMode = false;
+  $('endBtns').classList.add('hidden'); renderMissions(); setState('idle'); say('Yuk main lagi! Lambaikan tangan dong');
 }
 $('againBtn').addEventListener('click', resetGame);
+$('freeBtn').addEventListener('click', () => {
+  clearTimeout(idleTimer); clearTimeout(unlockTimer); freeMode = true; $('endBtns').classList.add('hidden');
+  renderMissions(); setState('idle'); say('Bebas! Coba semua gestur ya');
+});
 $('swapBtn').addEventListener('click', () => $('start').classList.remove('hidden'));
 
 let testShown = false;
