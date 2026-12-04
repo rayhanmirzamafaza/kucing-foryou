@@ -67,8 +67,12 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 .btn{margin-top:18px;font:inherit;font-weight:600;font-size:17px;border:0;background:var(--pink);color:#fff;padding:12px 26px;border-radius:999px;cursor:pointer;box-shadow:0 4px 0 #e06a82}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #e06a82}
 .btn:disabled{opacity:.55;cursor:default}
-.letter{text-align:left;background:#fffaf2;border:2px solid #f3d9bf;white-space:pre-line;font-size:17px;line-height:1.65;animation:open .5s cubic-bezier(.3,1.4,.5,1)}
+.letter{max-height:88vh;overflow:auto;text-align:left;background:#fffaf2;border:2px solid #f3d9bf;white-space:pre-line;font-size:17px;line-height:1.65;animation:open .5s cubic-bezier(.3,1.4,.5,1)}
 @keyframes open{from{transform:translateY(30px) scale(.9);opacity:0}}
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.pick2 button{font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:var(--card);border:3px solid #f3d9bf;border-radius:18px;padding:16px 8px;cursor:pointer;transition:transform .2s,border-color .2s}
+.pick2 button:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--pink)}
+.pick2 .env{display:block;font-size:40px;margin-bottom:6px}
 .letter .sign{display:block;text-align:right;margin-top:14px;font-weight:600}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -96,7 +100,7 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
     <button class="btn" id="againBtn" style="margin-top:10px">Main lagi</button>
     <button class="btn" id="freeBtn" style="margin-top:10px;background:#7cc58a;box-shadow:0 4px 0 #5aa56a">Mode bebas</button>
   </div>
-  <button class="swap hidden" id="swapBtn">Ganti kucing</button>
+  <div style="display:flex;gap:16px"><button class="swap hidden" id="restartBtn">Ulang dari awal</button><button class="swap hidden" id="swapBtn">Ganti kucing</button></div>
 </div>
 
 <div class="cam" id="cam"><video id="video" playsinline muted></video><span class="tag" id="seen">…</span></div>
@@ -111,22 +115,65 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 </div>
 
 <div class="overlay hidden" id="letterBox">
-  <div class="card letter"><span id="letterText"></span><span class="sign" id="letterSign"></span>
-    <div style="text-align:center"><button class="btn" id="closeLetter">Tutup</button></div>
+  <div class="card" id="choose">
+    <h2>Ada 2 surat buat kamu</h2>
+    <p>Pilih satu dulu. Nanti yang satunya boleh dibuka juga.</p>
+    <div class="pick2">
+      <button data-l="hibur"><span class="env">✉️</span>Surat A</button>
+      <button data-l="ejek"><span class="env">🙃</span>Surat B<br><small style="font-weight:500;color:var(--soft)">(jangan dibuka)</small></button>
+    </div>
+  </div>
+  <div class="card letter hidden" id="letterCard"><span id="letterText"></span><span class="sign" id="letterSign"></span>
+    <div style="text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="otherLetter" style="background:#fff;color:var(--ink);box-shadow:0 4px 0 #f0d4b4;border:2px solid #f0d4b4"></button>
+      <button class="btn" id="closeLetter">Tutup</button>
+    </div>
   </div>
 </div>
 
 <script type="module">
 /* ============ UBAH BAGIAN INI ============ */
 const NAMA = "Tiara";
-const PENGIRIM = "Rayhan";
-const PESAN = `Hai ${NAMA}!
+const TTD_HIBUR = "si kucing (yang disogok Rayhan)";
+const TTD_EJEK = "Rayhan";
+const PESAN_HIBUR = `Halo ${NAMA}, ini aku, si kucing.
 
-Ini kucing kecil yang dari tadi nurut terus sama kamu.
-Dia disuruh nyampein satu hal aja:
-makasih ya, udah sering bikin hariku lebih seru.
+Jadi gini, tadi aku disogok satu bungkus Whiskas
+buat nemenin kamu malam ini.
+Jujur aku nggak nolak, soalnya aku lagi laper.
 
-Semoga kamu senyum terus kayak tadi waktu main sama dia.`;
+Tugasku cuma satu: bikin kamu senyum.
+Tadi aku udah joget, udah peace, udah pura-pura tidur juga.
+Kalau kamu belum senyum juga... yaudah aku joget lagi deh.
+
+Katanya hari ini kamu lagi capek.
+Nggak apa-apa kok. Kucing aja tidur 16 jam sehari,
+jadi kamu rebahan seharian masih terhitung wajar.
+
+Pesan terakhir dariku:
+makan yang banyak, minum air putih, terus tidur yang nyenyak.
+Jangan lupa senyum, nanti imutnya aku yang menang.
+
+Meong.`;
+
+const PESAN_EJEK = `Oh, jadi kamu pilih yang ini. Udah kuduga sih.
+
+Jujur ya, tadi aku ngebayangin kamu dadah-dadah ke kamera sendirian.
+Serius itu lucu banget. Untung nggak ada yang lihat.
+Eh, atau ada?
+
+Terus ya, badmood itu boleh.
+Tapi nggak usah sampai mukanya kayak orang antri kamar mandi dari subuh gitu.
+
+Sebenernya aku mau ngejek lebih banyak,
+tapi takut kamu makin badmood terus nyalahin aku. Repot.
+
+Jadi segini aja.
+Udah, senyum. Jelek tau kalau cemberut.
+Eh maksudnya... ya gitu deh.
+
+Oh iya, satu lagi:
+kucingnya masih lebih nurut daripada kamu.`;
 /* ========================================= */
 
 // gambar pose (dibuat di FLORA). Kalau mau lebih awet, download gambarnya ke folder repo lalu ganti BASE.
@@ -141,8 +188,17 @@ const CATS = {
 const $ = id => document.getElementById(id);
 const bubble = $('bubble'), box = $('catbox');
 $('title').textContent = `Kucing Kecil buat ${NAMA}`;
-$('letterText').textContent = PESAN;
-$('letterSign').textContent = `— ${PENGIRIM}`;
+const LETTERS = {hibur:PESAN_HIBUR, ejek:PESAN_EJEK};
+let openLetter = 'hibur';
+function showLetter(k){
+  openLetter = k;
+  $('letterText').textContent = LETTERS[k];
+  $('letterSign').textContent = '— ' + (k === 'hibur' ? TTD_HIBUR : TTD_EJEK);
+  $('otherLetter').textContent = k === 'hibur' ? 'Buka surat B 🙃' : 'Balik ke surat A ✉️';
+  $('choose').classList.add('hidden');
+  const c = $('letterCard'); c.classList.add('hidden'); void c.offsetWidth; c.classList.remove('hidden');
+  c.scrollTop = 0;
+}
 
 /* ---------- pilih kucing ---------- */
 let cat = null;
@@ -279,13 +335,19 @@ function trigger(g){
     setState('idle'); say(unlocked ? 'Tunjuk ke atas dong ☝️' : 'Coba gestur lain!');
   }, 3000);
 }
-$('letterHit').addEventListener('click', () => $('letterBox').classList.remove('hidden'));
+$('letterHit').addEventListener('click', () => {
+  $('choose').classList.remove('hidden'); $('letterCard').classList.add('hidden');
+  $('letterBox').classList.remove('hidden');
+});
+$('choose').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showLetter(b.dataset.l); });
+$('otherLetter').addEventListener('click', () => showLetter(openLetter === 'hibur' ? 'ejek' : 'hibur'));
 $('closeLetter').addEventListener('click', () => { $('letterBox').classList.add('hidden'); say(freeMode ? 'Hehe, lanjut main yuk' : 'Udah dibaca? Hehe'); if (!freeMode) $('endBtns').classList.remove('hidden'); });
 function resetGame(){
   clearTimeout(idleTimer); clearTimeout(unlockTimer); done.clear(); unlocked = false; gotLetter = false; freeMode = false;
   $('endBtns').classList.add('hidden'); renderMissions(); setState('idle'); say('Yuk main lagi! Lambaikan tangan dong');
 }
 $('againBtn').addEventListener('click', resetGame);
+$('restartBtn').addEventListener('click', () => { $('letterBox').classList.add('hidden'); resetGame(); });
 $('freeBtn').addEventListener('click', () => {
   clearTimeout(idleTimer); clearTimeout(unlockTimer); freeMode = true; $('endBtns').classList.add('hidden');
   renderMissions(); setState('idle'); say('Bebas! Coba semua gestur ya');
@@ -318,7 +380,7 @@ let rec, modelReady = false, modelFailed = false, running = false;
 })();
 
 startBtn.addEventListener('click', async () => {
-  $('start').classList.add('hidden'); $('swapBtn').classList.remove('hidden');
+  $('start').classList.add('hidden'); $('swapBtn').classList.remove('hidden'); $('restartBtn').classList.remove('hidden');
   setState(gotLetter ? 'fetch' : 'idle');
   if (running) return;
   if (!rec){ showTestButtons(); say(`Halo ${NAMA}! Pencet tombolnya ya`); return; }
