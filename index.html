@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kucing Kecil buat Tiara</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe9d6;--ink:#5a3426;--soft:#8a5a45;--pink:#ff8fa3;--card:#fff7ef}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 35%,#fff4ea 0,var(--bg) 60%,#ffd9bd 100%);overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+.wrap{height:100%;display:flex;flex-direction:column;align-items:center;padding:14px 16px 18px}
+h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:1.1}
+.sub{color:var(--soft);font-size:15px;margin-top:2px;text-align:center}
+
+.stage{position:relative;flex:1;width:100%;max-width:460px;min-height:0;display:flex;align-items:center;justify-content:center}
+.disc{position:absolute;width:min(92%,420px);aspect-ratio:1;border-radius:50%;background:var(--card);box-shadow:0 20px 50px rgba(160,90,50,.15),inset 0 -10px 0 rgba(240,200,170,.35)}
+.catbox{position:relative;width:min(88%,400px);aspect-ratio:1}
+.ball{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:0 20px 50px rgba(160,90,50,.15),inset 0 -10px 0 rgba(240,200,170,.35)}
+.catbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .22s ease}
+.catbox img.fast{transition:opacity .07s linear}
+.fx{position:absolute;inset:0;pointer-events:none}
+.fx span{position:absolute;font-weight:700;opacity:0;transition:opacity .3s}
+.zzz span{color:var(--soft)}
+.heart{color:#ff6f8e;font-size:28px}
+.spark{color:#ffc94d;font-size:30px}
+.show span{opacity:1}
+.zzz.show span{animation:zz 2.2s ease-in-out infinite}
+.zzz.show span:nth-child(2){animation-delay:.35s}.zzz.show span:nth-child(3){animation-delay:.7s}
+@keyframes zz{50%{transform:translate(4px,-10px)}}
+.hearts.show span{animation:rise 1.8s ease-out infinite}
+.hearts.show span:nth-child(2){animation-delay:.6s}.hearts.show span:nth-child(3){animation-delay:1.2s}
+@keyframes rise{0%{transform:translateY(30px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-90px) scale(1.1);opacity:0}}
+.sparks.show span{animation:tw .7s ease-in-out infinite alternate}
+.sparks.show span:nth-child(2){animation-delay:.25s}.sparks.show span:nth-child(3){animation-delay:.5s}
+@keyframes tw{to{transform:scale(1.3) rotate(20deg);opacity:.5}}
+
+.bubble{position:absolute;top:2%;left:50%;transform:translateX(-50%);background:#fff;padding:10px 18px;border-radius:20px;font-size:clamp(15px,3.6vw,18px);font-weight:500;box-shadow:0 6px 0 rgba(90,52,38,.12);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;z-index:3}
+.bubble::after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+.bubble.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:translateX(-50%) scale(.85)}to{transform:translateX(-50%) scale(1)}}
+.letterHit{position:absolute;left:25%;right:25%;top:45%;bottom:15%;cursor:pointer;display:none;z-index:2}
+
+.missions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px;max-width:520px}
+.chip{background:rgba(255,255,255,.7);border:2px dashed #d79b74;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;transition:all .4s}
+.chip.done{background:#fff;border:2px solid #7cc58a;color:#2f7a3c}
+.chip.done::before{content:"✓ "}
+.chip.next{border-color:var(--pink);border-style:solid;background:#fff0f3}
+.swap{margin-top:8px;font:inherit;font-size:13px;color:var(--soft);background:none;border:0;text-decoration:underline;cursor:pointer}
+
+.cam{position:fixed;right:12px;bottom:12px;width:110px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.18);background:#c98f6a;display:none;z-index:4}
+.cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam .tag{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.5);color:#fff;font-size:11px;padding:2px 7px;border-radius:8px}
+.test{display:none;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.test button{font:inherit;font-size:13px;border:0;background:#fff;border-radius:12px;padding:7px 11px;cursor:pointer;box-shadow:0 3px 0 rgba(90,52,38,.15)}
+
+.overlay{position:fixed;inset:0;background:rgba(255,233,214,.94);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.card{background:#fff;border-radius:24px;padding:26px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 0 rgba(90,52,38,.1)}
+.card h2{font-size:24px;margin-bottom:6px}
+.card p{color:var(--soft);font-size:16px;line-height:1.5}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.pick button{font:inherit;font-weight:600;font-size:14px;color:var(--ink);background:var(--card);border:3px solid transparent;border-radius:18px;padding:6px 4px 10px;cursor:pointer;transition:transform .2s,border-color .2s}
+.pick button:hover{transform:translateY(-3px)}
+.pick button.on{border-color:var(--pink);background:#fff0f3}
+.pick img{width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;display:block}
+.btn{margin-top:18px;font:inherit;font-weight:600;font-size:17px;border:0;background:var(--pink);color:#fff;padding:12px 26px;border-radius:999px;cursor:pointer;box-shadow:0 4px 0 #e06a82}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #e06a82}
+.btn:disabled{opacity:.55;cursor:default}
+.letter{text-align:left;background:#fffaf2;border:2px solid #f3d9bf;white-space:pre-line;font-size:17px;line-height:1.65;animation:open .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes open{from{transform:translateY(30px) scale(.9);opacity:0}}
+.letter .sign{display:block;text-align:right;margin-top:14px;font-weight:600}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Kucing Kecil buat Tiara</h1>
+  <p class="sub" id="sub">Dia cuma nurut sama gestur tanganmu</p>
+
+  <div class="stage">
+    <div class="bubble" id="bubble">Meong?</div>
+    <div class="catbox" id="catbox">
+      <div class="ball"><img id="imgA" alt="Kucing"><img id="imgB" alt="" style="opacity:0"></div>
+      <div class="fx zzz" id="zzz"><span style="right:16%;top:22%;font-size:20px">z</span><span style="right:10%;top:13%;font-size:27px">z</span><span style="right:3%;top:3%;font-size:34px">Z</span></div>
+      <div class="fx hearts" id="hearts"><span class="heart" style="left:10%;top:40%">♥</span><span class="heart" style="right:10%;top:34%">♥</span><span class="heart" style="left:46%;top:6%">♥</span></div>
+      <div class="fx sparks" id="sparks"><span class="spark" style="left:8%;top:18%">✦</span><span class="spark" style="right:9%;top:12%">✦</span><span class="spark" style="right:4%;top:55%">✦</span></div>
+      <div class="letterHit" id="letterHit" title="Buka surat"></div>
+    </div>
+  </div>
+
+  <div class="missions" id="missions"></div>
+  <div class="test" id="test"></div>
+  <button class="btn hidden" id="againBtn" style="margin-top:10px">Main lagi</button>
+  <button class="swap hidden" id="swapBtn">Ganti kucing</button>
+</div>
+
+<div class="cam" id="cam"><video id="video" playsinline muted></video><span class="tag" id="seen">…</span></div>
+
+<div class="overlay" id="start">
+  <div class="card">
+    <h2>Pilih kucingmu dulu</h2>
+    <p>Dia cuma ngerti bahasa tangan. Pilih satu, izinkan kamera, terus ikuti misinya ya.</p>
+    <div class="pick" id="pick"></div>
+    <button class="btn" id="startBtn" disabled>Pilih kucing dulu</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="letterBox">
+  <div class="card letter"><span id="letterText"></span><span class="sign" id="letterSign"></span>
+    <div style="text-align:center"><button class="btn" id="closeLetter">Tutup</button></div>
+  </div>
+</div>
+
+<script type="module">
+/* ============ UBAH BAGIAN INI ============ */
+const NAMA = "Tiara";
+const PENGIRIM = "Rayhan";
+const PESAN = `Hai ${NAMA}!
+
+Ini kucing kecil yang dari tadi nurut terus sama kamu.
+Dia disuruh nyampein satu hal aja:
+makasih ya, udah sering bikin hariku lebih seru.
+
+Semoga kamu senyum terus kayak tadi waktu main sama dia.`;
+/* ========================================= */
+
+// gambar pose (dibuat di FLORA). Kalau mau lebih awet, download gambarnya ke folder repo lalu ganti BASE.
+const BASE = "https://media.flora.ai/node-inputs/2026/12/4/px7dvp0rvqd75q505pnqzd98nn8jhmbc/gen-";
+const img = id => `${BASE}${id}-0.png`;
+const CATS = {
+  oranye: {nama:'Oranye', p:{diam:'m17d67wa6etast7w2hh16gq02n8keafm', kedip:'m1707h22zymzqxcdqntcpxgb898kerym', lambaiA:'m1719j9kqs9bt6ms05hq611r4h8keff9', lambaiB:'m171djdt3etcetcd1myqkksg2x8kex7y', peace:'m170yvdtvbkqej0ek1rp2yy21s8kfvyd', tidur:'m173rr9vyn93mmxh81ar04gxz18ke3sq', love:'m179k73nwdcht3d5j8hperqp118kf9vb', surat:'m171y78kytj900en6pq767gb398keqg5'}},
+  abu:    {nama:'Abu-putih', p:{diam:'m1713w3vnqre2jf0m0gf888jvh8keq58', kedip:'m17drtevakd378ncnv75h6h8kx8keypp', lambaiA:'m175tdp757kmvqws4hf75p88xn8keszm', lambaiB:'m178p0mj9np8sg688y9mbd0rcn8kfcm4', peace:'m171m2818knc9pwna2shzfc2fn8kfpke', tidur:'m179f3twfr6h6k8jshhw4wak258kfezc', love:'m177ssms6th83dr4f7tn2fn5dx8kf5m2', surat:'m1772b95mmt5ehtc4pdmje3yks8kep85'}},
+  mujair: {nama:'Mujair', p:{diam:'m17c7t848208jsw9sbreq54hfx8kfa2q', kedip:'m1706wmn29e1sbh96ytn6j14yh8kf037', lambaiA:'m1754fvy0s2fg6g7yd0ewc1a698kf5bz', lambaiB:'m1733karghc6qye299tcxzxk198ke5jr', peace:'m172309q5f79b0nnxcfb52fzeh8kfjzj', tidur:'m173zqa4h9wa00nhpp6vy0hn558kf307', love:'m177e9xjgatqwem4j93s1w7yg98ke4hk', surat:'m179ffrnsbbp8yqqt1dcrr7e2d8kfbnj'}}
+};
+
+const $ = id => document.getElementById(id);
+const bubble = $('bubble'), box = $('catbox');
+$('title').textContent = `Kucing Kecil buat ${NAMA}`;
+$('letterText').textContent = PESAN;
+$('letterSign').textContent = `— ${PENGIRIM}`;
+
+/* ---------- pilih kucing ---------- */
+let cat = null;
+$('pick').innerHTML = Object.entries(CATS).map(([k, c]) =>
+  `<button data-k="${k}"><img src="${img(c.p.diam)}" alt="Kucing ${c.nama}">${c.nama}</button>`).join('');
+$('pick').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('.pick button').forEach(x => x.classList.toggle('on', x === b));
+  cat = CATS[b.dataset.k];
+  curPose = '';
+  Object.values(cat.p).forEach(id => { const i = new Image(); i.src = img(id); }); // preload
+  showPose('diam', true);
+  startBtn.disabled = !modelReady && !modelFailed;
+  startBtn.textContent = modelReady ? 'Mulai' : (modelFailed ? 'Main pakai tombol aja' : 'Menyiapkan kamera…');
+});
+
+/* ---------- ganti pose dengan crossfade ---------- */
+let front = $('imgA'), back = $('imgB'), curPose = '';
+function showPose(pose, fast = false){
+  if (!cat || pose === curPose) return;
+  curPose = pose;
+  const src = img(cat.p[pose]);
+  back.classList.toggle('fast', fast); front.classList.toggle('fast', fast);
+  const swap = () => { back.style.opacity = 1; front.style.opacity = 0; [front, back] = [back, front]; };
+  if (back.src === src && back.complete) swap();
+  else { back.onload = swap; back.src = src; }
+}
+
+/* ---------- gerak halus (pegas) ---------- */
+const STATES = {
+  idle:  {},
+  wave:  {},
+  dance: {},
+  peace: {},
+  sleep: {},
+  look:  {},
+  sad:   {},
+  love:  {},
+  fetch: {}
+};
+let state = 'idle', stateT = 0;
+const cur = {x:0, y:0, r:0, s:1}, vel = {x:0, y:0, r:0, s:0};
+let fingerX = 0, hasFinger = false, nextBlink = 3, blinkUntil = 0;
+
+function setState(n){
+  if (!STATES[n]) return;
+  state = n; stateT = performance.now()/1000;
+  vel.s -= 1.6;                                  // "pop" kecil tiap ganti pose
+  ['zzz','hearts','sparks'].forEach(id => $(id).classList.remove('show'));
+  if (n === 'sleep') $('zzz').classList.add('show');
+  if (n === 'love')  $('hearts').classList.add('show');
+  if (n === 'peace') $('sparks').classList.add('show');
+  $('letterHit').style.display = n === 'fetch' ? 'block' : 'none';
+}
+
+let last = performance.now();
+function frame(now){
+  const dt = Math.min((now - last)/1000, 1/30); last = now;
+  const t = now/1000, st = t - stateT, s = Math.sin;
+  let tx = 0, ty = 0, tr = 0, ts = 1;
+  const breathe = s(t*2.4)*.012;
+
+  if (state === 'idle'){
+    tr = hasFinger ? fingerX*4 : s(t*.8)*1.2; tx = hasFinger ? fingerX*10 : 0;
+    if (t > nextBlink){ blinkUntil = t + .14; nextBlink = t + 2.5 + Math.random()*3; }
+    showPose(t < blinkUntil ? 'kedip' : 'diam', true);
+  }
+  if (state === 'wave'){ showPose(Math.floor(st*3.6) % 2 ? 'lambaiB' : 'lambaiA', true); tr = -2 + s(t*7)*1.5; }
+  if (state === 'dance'){ showPose(Math.floor(st*2) % 2 ? 'kedip' : 'diam', true); tr = s(t*7)*8; ty = -Math.abs(s(t*7))*18; }
+  if (state === 'peace'){ showPose('peace'); tr = -4 + s(t*2)*1.5; }
+  if (state === 'sleep'){ showPose('tidur'); ts = 1 + s(t*1.3)*.015; }
+  if (state === 'look'){ showPose('diam'); ty = -10; tr = -3; }
+  if (state === 'sad'){ showPose('kedip'); ty = 8; tr = 5; ts = .96; }
+  if (state === 'love'){ showPose('love'); tr = s(t*3.5)*4; ty = -Math.abs(s(t*3.5))*6; }
+  if (state === 'fetch'){ showPose('surat'); ty = s(t*2.2)*4; }
+
+  const K = 120, D = 2*Math.sqrt(K)*.7, T = {x:tx, y:ty, r:tr, s:ts};
+  for (const k in cur){ vel[k] += (K*(T[k] - cur[k]) - D*vel[k])*dt; cur[k] += vel[k]*dt; }
+  const sc = cur.s*(1 + breathe);
+  box.style.transform = `translate(${cur.x.toFixed(2)}px,${cur.y.toFixed(2)}px) rotate(${cur.r.toFixed(2)}deg) scale(${(2 - sc).toFixed(4)},${sc.toFixed(4)})`;
+  box.style.transformOrigin = '50% 92%';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- gestur & misi ---------- */
+const REACT = {
+  Open_Palm:   {s:'wave',  t:`Halo juga, ${NAMA}!`},
+  Thumb_Up:    {s:'dance', t:'Asiik, aku joget nih!'},
+  Victory:     {s:'peace', t:'Peace! Foto dong'},
+  Closed_Fist: {s:'sleep', t:'Hoaam… ngantuk'},
+  Pointing_Up: {s:'look',  t:'Ada apa di atas?'},
+  Thumb_Down:  {s:'sad',   t:'Yah… aku salah apa'},
+  ILoveYou:    {s:'love',  t:'Eh? Aku jadi malu…'}
+};
+const MISSIONS = [
+  {g:'Open_Palm', label:'Lambaikan tangan ✋'}, {g:'Thumb_Up', label:'Acungkan jempol 👍'},
+  {g:'Victory', label:'Tunjukin peace ✌️'},   {g:'Closed_Fist', label:'Kepalkan tangan ✊'}
+];
+const FINAL = {g:'Pointing_Up', label:'Tunjuk ke atas ☝️'};
+const done = new Set();
+let unlocked = false, gotLetter = false, idleTimer, unlockTimer;
+
+function renderMissions(){
+  const list = unlocked ? [...MISSIONS, FINAL] : MISSIONS;
+  const nx = list.findIndex(m => !done.has(m.g));
+  $('missions').innerHTML = list.map((m, i) => `<span class="chip ${done.has(m.g) ? 'done' : ''} ${i === nx ? 'next' : ''}">${m.label}</span>`).join('');
+}
+function say(t){ if (bubble.textContent === t) return; bubble.textContent = t; bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop'); }
+
+function trigger(g){
+  if (gotLetter && g !== 'ILoveYou') return;
+  clearTimeout(idleTimer);
+  if (g === FINAL.g && unlocked){
+    done.add(g); gotLetter = true; renderMissions();
+    setState('fetch'); say('Ini buat kamu. Pencet suratnya ya!');
+    return;
+  }
+  const r = REACT[g]; if (!r) return;
+  setState(r.s); say(r.t);
+  if (MISSIONS.some(m => m.g === g)) done.add(g);
+  if (!unlocked && MISSIONS.every(m => done.has(m.g))){ unlocked = true; unlockTimer = setTimeout(() => say('Eh, aku punya sesuatu… tunjuk ke atas deh'), 1800); }
+  renderMissions();
+  idleTimer = setTimeout(() => {
+    if (gotLetter){ setState('fetch'); say('Suratnya belum dibuka loh'); return; }
+    setState('idle'); say(unlocked ? 'Tunjuk ke atas dong ☝️' : 'Coba gestur lain!');
+  }, 3000);
+}
+$('letterHit').addEventListener('click', () => $('letterBox').classList.remove('hidden'));
+$('closeLetter').addEventListener('click', () => { $('letterBox').classList.add('hidden'); say('Udah dibaca? Hehe'); $('againBtn').classList.remove('hidden'); });
+function resetGame(){
+  clearTimeout(idleTimer); clearTimeout(unlockTimer); done.clear(); unlocked = false; gotLetter = false;
+  $('againBtn').classList.add('hidden'); renderMissions(); setState('idle'); say('Yuk main lagi! Lambaikan tangan dong');
+}
+$('againBtn').addEventListener('click', resetGame);
+$('swapBtn').addEventListener('click', () => $('start').classList.remove('hidden'));
+
+let testShown = false;
+function showTestButtons(){
+  if (testShown) return; testShown = true;
+  const t = $('test'); t.style.display = 'flex';
+  t.innerHTML = Object.keys(REACT).map(g => `<button data-g="${g}">${g.replace('_', ' ')}</button>`).join('');
+  t.addEventListener('click', e => { const g = e.target.dataset.g; if (g) trigger(g); });
+}
+if (location.search.includes('tes')) showTestButtons();
+renderMissions();
+
+/* ---------- MediaPipe ---------- */
+const startBtn = $('startBtn');
+let rec, modelReady = false, modelFailed = false, running = false;
+(async () => {
+  try{
+    const {GestureRecognizer, FilesetResolver} = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14");
+    const fs = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+    rec = await GestureRecognizer.createFromOptions(fs, {
+      baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task", delegate:"GPU"},
+      runningMode:"VIDEO", numHands:1});
+    modelReady = true;
+  }catch(err){ console.warn('MediaPipe tidak bisa dimuat:', err); modelFailed = true; }
+  if (cat){ startBtn.disabled = false; startBtn.textContent = modelReady ? 'Mulai' : 'Main pakai tombol aja'; }
+})();
+
+startBtn.addEventListener('click', async () => {
+  $('start').classList.add('hidden'); $('swapBtn').classList.remove('hidden');
+  setState(gotLetter ? 'fetch' : 'idle');
+  if (running) return;
+  if (!rec){ showTestButtons(); say(`Halo ${NAMA}! Pencet tombolnya ya`); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:640, height:480}});
+    const v = $('video'); v.srcObject = stream; await v.play();
+    $('cam').style.display = 'block'; running = true;
+    say(`Halo ${NAMA}! Lambaikan tangan dong`);
+    loop();
+  }catch(err){ console.warn(err); say('Kameranya nggak kebuka, pakai tombol ya'); showTestButtons(); }
+});
+
+let lastT = -1, cand = 'None', count = 0;
+function loop(){
+  const v = $('video');
+  if (v.currentTime !== lastT){
+    lastT = v.currentTime;
+    const r = rec.recognizeForVideo(v, performance.now());
+    const top = r.gestures?.[0]?.[0];
+    const g = top && top.score > .6 ? top.categoryName : 'None';
+    $('seen').textContent = g === 'None' ? (r.landmarks?.length ? 'tangan ✓' : '…') : g.replace('_', ' ');
+    const tip = r.landmarks?.[0]?.[8];
+    if (tip){ hasFinger = true; fingerX = ((1 - tip.x) - .5)*2; } else hasFinger = false;
+    if (g === cand) count++; else { cand = g; count = 1; }
+    if (count === 6 && g !== 'None') trigger(g);
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
