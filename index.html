@@ -73,6 +73,12 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 .pick2 button{font:inherit;font-weight:600;font-size:16px;color:var(--ink);background:var(--card);border:3px solid #f3d9bf;border-radius:18px;padding:16px 8px;cursor:pointer;transition:transform .2s,border-color .2s}
 .pick2 button:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--pink)}
 .pick2 .env{display:block;font-size:40px;margin-bottom:6px}
+.joke{background:#fff;border:2px dashed #f3d9bf;border-radius:14px;padding:10px 14px;margin:12px 0}
+.joke .q{font-weight:600}
+.reveal{margin-top:8px;font:inherit;font-size:14px;font-weight:600;color:#fff;background:var(--pink);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+.joke .a{margin-top:6px;animation:pop2 .35s cubic-bezier(.3,1.6,.5,1)}
+.joke .laugh{color:var(--soft);font-style:italic;font-size:15px}
+@keyframes pop2{from{transform:scale(.8);opacity:0}}
 .letter .sign{display:block;text-align:right;margin-top:14px;font-weight:600}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -135,11 +141,11 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 /* ============ UBAH BAGIAN INI ============ */
 const NAMA = "Tiara";
 const TTD_HIBUR = "si kucing (yang disogok Rayhan)";
-const TTD_EJEK = "Rayhan";
+const TTD_EJEK = "Rayhan (pelawak gagal)";
 const PESAN_HIBUR = `Halo ${NAMA}, ini aku, si kucing.
 
 Jadi gini, tadi aku disogok satu bungkus Whiskas
-buat nemenin kamu malam ini.
+buat nemenin kamu hari ini.
 Jujur aku nggak nolak, soalnya aku lagi laper.
 
 Tugasku cuma satu: bikin kamu senyum.
@@ -156,24 +162,23 @@ Jangan lupa senyum, nanti imutnya aku yang menang.
 
 Meong.`;
 
-const PESAN_EJEK = `Oh, jadi kamu pilih yang ini. Udah kuduga sih.
-
-Jujur ya, tadi aku ngebayangin kamu dadah-dadah ke kamera sendirian.
-Serius itu lucu banget. Untung nggak ada yang lihat.
-Eh, atau ada?
-
-Terus ya, badmood itu boleh.
-Tapi nggak usah sampai mukanya kayak orang antri kamar mandi dari subuh gitu.
-
-Sebenernya aku mau ngejek lebih banyak,
-tapi takut kamu makin badmood terus nyalahin aku. Repot.
-
-Jadi segini aja.
-Udah, senyum. Jelek tau kalau cemberut.
-Eh maksudnya... ya gitu deh.
-
-Oh iya, satu lagi:
-kucingnya masih lebih nurut daripada kamu.`;
+// Surat B: jokes bapak-bapak, jawabannya muncul kalau dipencet
+const PESAN_JOKES = {
+  buka: `Lah, dibuka juga ternyata.
+Ya udah, sekarang aku jadi bapak-bapak dulu ya.
+Tebak dulu, baru pencet jawabannya.`,
+  jokes: [
+    {q:'Hewan, hewan apa yang bersaudara?', a:'Katak beradik.'},
+    {q:'Huruf, huruf apa yang paling dingin?', a:'B. Soalnya di tengah-tengah AC.'},
+    {q:'Kenapa matahari tenggelam, hayo?', a:'Soalnya nggak bisa berenang.'},
+    {q:'Ayam, ayam apa yang paling gede?', a:'Ayam semesta.'},
+    {q:'Ikan, ikan apa yang bisa terbang?', a:'Lele-lawar.'}
+  ],
+  tutup: `Udah, segitu dulu.
+Kalau kamu senyum, berarti berhasil.
+Kalau nggak senyum tapi kesel, ya berhasil juga sih.
+Setidaknya badmood-nya ganti topik.`
+};
 /* ========================================= */
 
 // gambar pose (dibuat di FLORA). Kalau mau lebih awet, download gambarnya ke folder repo lalu ganti BASE.
@@ -188,11 +193,30 @@ const CATS = {
 const $ = id => document.getElementById(id);
 const bubble = $('bubble'), box = $('catbox');
 $('title').textContent = `Kucing Kecil buat ${NAMA}`;
-const LETTERS = {hibur:PESAN_HIBUR, ejek:PESAN_EJEK};
+
 let openLetter = 'hibur';
 function showLetter(k){
   openLetter = k;
-  $('letterText').textContent = LETTERS[k];
+  const box = $('letterText');
+  if (k === 'hibur') box.textContent = PESAN_HIBUR;
+  else {
+    box.textContent = '';
+    const p = t => { const d = document.createElement('div'); d.textContent = t; return d; };
+    box.append(p(PESAN_JOKES.buka));
+    PESAN_JOKES.jokes.forEach(j => {
+      const c = document.createElement('div'); c.className = 'joke';
+      const q = document.createElement('div'); q.className = 'q'; q.textContent = j.q;
+      const b = document.createElement('button'); b.className = 'reveal'; b.textContent = 'Lihat jawabannya';
+      const a = document.createElement('div'); a.className = 'a hidden';
+      a.textContent = j.a;
+      const laugh = document.createElement('span'); laugh.className = 'laugh';
+      laugh.textContent = ['  wkwkwk', '  hehe', '  (ketawa sendiri)', '  haha... garing ya', '  hehehe'][Math.floor(Math.random()*5)];
+      a.append(laugh);
+      b.addEventListener('click', () => { b.remove(); a.classList.remove('hidden'); });
+      c.append(q, b, a); box.append(c);
+    });
+    box.append(p(PESAN_JOKES.tutup));
+  }
   $('letterSign').textContent = '— ' + (k === 'hibur' ? TTD_HIBUR : TTD_EJEK);
   $('otherLetter').textContent = k === 'hibur' ? 'Buka surat B 🙃' : 'Balik ke surat A ✉️';
   $('choose').classList.add('hidden');
