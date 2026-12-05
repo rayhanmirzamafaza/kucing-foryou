@@ -80,6 +80,23 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 .joke .laugh{color:var(--soft);font-style:italic;font-size:15px}
 @keyframes pop2{from{transform:scale(.8);opacity:0}}
 .letter .sign{display:block;text-align:right;margin-top:14px;font-weight:600}
+.nametag{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#fff;border:2px solid #f3d9bf;border-radius:999px;padding:3px 14px;font-weight:600;font-size:15px;white-space:nowrap;z-index:2}
+.purr span{color:#c98a5c;font-size:18px;font-style:italic}
+.purr.show span{animation:rise 1.6s ease-out infinite}
+.purr.show span:nth-child(2){animation-delay:.8s}
+.fish{position:absolute;left:50%;top:-6%;font-size:34px;transform:translateX(-50%);animation:drop .7s cubic-bezier(.5,0,.8,1) forwards;z-index:2;pointer-events:none}
+@keyframes drop{to{top:62%;opacity:0;transform:translateX(-50%) rotate(200deg)}}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.tool{font:inherit;font-weight:600;font-size:15px;color:var(--ink);background:#fff;border:2px solid #f3d9bf;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 3px 0 #f0d4b4}
+.tool:active{transform:translateY(2px);box-shadow:0 1px 0 #f0d4b4}
+.tool:disabled{opacity:.5}
+.hint{font-size:13px;color:var(--soft);margin-top:6px;text-align:center}
+.nameIn{margin-top:14px;width:100%;font:inherit;font-size:16px;text-align:center;padding:10px 14px;border:2px solid #f3d9bf;border-radius:14px;color:var(--ink);background:var(--card)}
+.nameIn:focus{outline:none;border-color:var(--pink)}
+.count{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:700;color:#fff;text-shadow:0 6px 0 rgba(90,52,38,.25);z-index:9;pointer-events:none}
+.flash{position:fixed;inset:0;background:#fff;z-index:9;animation:flash .5s ease-out forwards;pointer-events:none}
+@keyframes flash{to{opacity:0}}
+.photo img,.photo canvas{width:100%;border-radius:14px;display:block;margin-top:12px}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -96,12 +113,19 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
       <div class="fx zzz" id="zzz"><span style="right:16%;top:22%;font-size:20px">z</span><span style="right:10%;top:13%;font-size:27px">z</span><span style="right:3%;top:3%;font-size:34px">Z</span></div>
       <div class="fx hearts" id="hearts"><span class="heart" style="left:10%;top:40%">♥</span><span class="heart" style="right:10%;top:34%">♥</span><span class="heart" style="left:46%;top:6%">♥</span></div>
       <div class="fx sparks" id="sparks"><span class="spark" style="left:8%;top:18%">✦</span><span class="spark" style="right:9%;top:12%">✦</span><span class="spark" style="right:4%;top:55%">✦</span></div>
+      <div class="fx purr" id="purr"><span style="left:12%;top:45%">purr~</span><span style="right:10%;top:38%">purr~</span></div>
       <div class="letterHit" id="letterHit" title="Buka surat"></div>
+      <div class="nametag hidden" id="nametag"></div>
     </div>
   </div>
 
   <div class="missions" id="missions"></div>
   <div class="test" id="test"></div>
+  <div class="tools hidden" id="tools">
+    <button class="tool" id="feedBtn">🐟 Kasih makan</button>
+    <button class="tool hidden" id="photoBtn">📸 Foto bareng</button>
+  </div>
+  <p class="hint hidden" id="hint">Psst, kucingnya bisa dielus. Usap pakai jari atau mouse di atasnya.</p>
   <div id="endBtns" class="hidden" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
     <button class="btn" id="againBtn" style="margin-top:10px">Main lagi</button>
     <button class="btn" id="freeBtn" style="margin-top:10px;background:#7cc58a;box-shadow:0 4px 0 #5aa56a">Mode bebas</button>
@@ -116,7 +140,21 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
     <h2>Pilih kucingmu dulu</h2>
     <p>Dia cuma ngerti bahasa tangan. Pilih satu, izinkan kamera, terus ikuti misinya ya.</p>
     <div class="pick" id="pick"></div>
+    <input class="nameIn" id="nameIn" maxlength="14" placeholder="Kasih nama kucingnya" autocomplete="off">
     <button class="btn" id="startBtn" disabled>Pilih kucing dulu</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="photoBox">
+  <div class="card photo">
+    <h2 id="photoTitle">Cekrek!</h2>
+    <div id="photoHold"></div>
+    <p id="photoNote" class="hint hidden">Fotonya belum bisa disimpan langsung, screenshot aja ya.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="btn" id="savePhoto" download="foto-bareng-kucing.png" style="text-decoration:none">Simpan foto</a>
+      <button class="btn" id="againPhoto" style="background:#fff;color:var(--ink);box-shadow:0 4px 0 #f0d4b4;border:2px solid #f0d4b4">Foto lagi</button>
+      <button class="btn" id="closePhoto" style="background:#fff;color:var(--ink);box-shadow:0 4px 0 #f0d4b4;border:2px solid #f0d4b4">Tutup</button>
+    </div>
   </div>
 </div>
 
@@ -140,9 +178,9 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 <script type="module">
 /* ============ UBAH BAGIAN INI ============ */
 const NAMA = "Tiara";
-const TTD_HIBUR = "si kucing (yang disogok Rayhan)";
+const TTD_HIBUR = "{KUCING} (yang disogok Rayhan)";
 const TTD_EJEK = "Rayhan (pelawak gagal)";
-const PESAN_HIBUR = `Halo ${NAMA}, ini aku, si kucing.
+const PESAN_HIBUR = `Halo ${NAMA}, ini aku, {KUCING}.
 
 Jadi gini, tadi aku disogok satu bungkus Whiskas
 buat nemenin kamu hari ini.
@@ -183,11 +221,12 @@ Setidaknya badmood-nya ganti topik.`
 
 // gambar pose (dibuat di FLORA). Kalau mau lebih awet, download gambarnya ke folder repo lalu ganti BASE.
 const BASE = "https://media.flora.ai/node-inputs/2026/12/4/px7dvp0rvqd75q505pnqzd98nn8jhmbc/gen-";
-const img = id => `${BASE}${id}-0.png`;
+const img = id => id.startsWith('http') ? id : `${BASE}${id}-0.png`;
+const M5 = "https://media.flora.ai/node-inputs/2026/12/5/px7dvp0rvqd75q505pnqzd98nn8jhmbc/gen-";
 const CATS = {
-  oranye: {nama:'Oranye', p:{diam:'m17d67wa6etast7w2hh16gq02n8keafm', kedip:'m1707h22zymzqxcdqntcpxgb898kerym', lambaiA:'m1719j9kqs9bt6ms05hq611r4h8keff9', lambaiB:'m171djdt3etcetcd1myqkksg2x8kex7y', peace:'m170yvdtvbkqej0ek1rp2yy21s8kfvyd', tidur:'m173rr9vyn93mmxh81ar04gxz18ke3sq', love:'m179k73nwdcht3d5j8hperqp118kf9vb', surat:'m171y78kytj900en6pq767gb398keqg5'}},
-  abu:    {nama:'Abu-putih', p:{diam:'m1713w3vnqre2jf0m0gf888jvh8keq58', kedip:'m17drtevakd378ncnv75h6h8kx8keypp', lambaiA:'m175tdp757kmvqws4hf75p88xn8keszm', lambaiB:'m178p0mj9np8sg688y9mbd0rcn8kfcm4', peace:'m171m2818knc9pwna2shzfc2fn8kfpke', tidur:'m179f3twfr6h6k8jshhw4wak258kfezc', love:'m177ssms6th83dr4f7tn2fn5dx8kf5m2', surat:'m1772b95mmt5ehtc4pdmje3yks8kep85'}},
-  mujair: {nama:'Mujair', p:{diam:'m17c7t848208jsw9sbreq54hfx8kfa2q', kedip:'m1706wmn29e1sbh96ytn6j14yh8kf037', lambaiA:'m1754fvy0s2fg6g7yd0ewc1a698kf5bz', lambaiB:'m1733karghc6qye299tcxzxk198ke5jr', peace:'m172309q5f79b0nnxcfb52fzeh8kfjzj', tidur:'m173zqa4h9wa00nhpp6vy0hn558kf307', love:'m177e9xjgatqwem4j93s1w7yg98ke4hk', surat:'m179ffrnsbbp8yqqt1dcrr7e2d8kfbnj'}}
+  oranye: {nama:'Oranye', p:{diam:'m17d67wa6etast7w2hh16gq02n8keafm', kedip:'m1707h22zymzqxcdqntcpxgb898kerym', lambaiA:'m1719j9kqs9bt6ms05hq611r4h8keff9', lambaiB:'m171djdt3etcetcd1myqkksg2x8kex7y', peace:'m170yvdtvbkqej0ek1rp2yy21s8kfvyd', tidur:'m173rr9vyn93mmxh81ar04gxz18ke3sq', love:'m179k73nwdcht3d5j8hperqp118kf9vb', surat:'m171y78kytj900en6pq767gb398keqg5', makan:M5+'m17fk1q3jkzr5t1jsed4qg291x8khm2x-0.png'}, saran:'Oyen'},
+  abu:    {nama:'Abu-putih', p:{diam:'m1713w3vnqre2jf0m0gf888jvh8keq58', kedip:'m17drtevakd378ncnv75h6h8kx8keypp', lambaiA:'m175tdp757kmvqws4hf75p88xn8keszm', lambaiB:'m178p0mj9np8sg688y9mbd0rcn8kfcm4', peace:'m171m2818knc9pwna2shzfc2fn8kfpke', tidur:'m179f3twfr6h6k8jshhw4wak258kfezc', love:'m177ssms6th83dr4f7tn2fn5dx8kf5m2', surat:'m1772b95mmt5ehtc4pdmje3yks8kep85', makan:M5+'m17786ctdk2psa1a35w9mhcy3n8kge55-0.png'}, saran:'Mochi'},
+  mujair: {nama:'Mujair', p:{diam:'m17c7t848208jsw9sbreq54hfx8kfa2q', kedip:'m1706wmn29e1sbh96ytn6j14yh8kf037', lambaiA:'m1754fvy0s2fg6g7yd0ewc1a698kf5bz', lambaiB:'m1733karghc6qye299tcxzxk198ke5jr', peace:'m172309q5f79b0nnxcfb52fzeh8kfjzj', tidur:'m173zqa4h9wa00nhpp6vy0hn558kf307', love:'m177e9xjgatqwem4j93s1w7yg98ke4hk', surat:'m179ffrnsbbp8yqqt1dcrr7e2d8kfbnj', makan:M5+'m171qc4s1tncvs0hpj12x4b1q58kgs3a-0.png'}, saran:'Belang'}
 };
 
 const $ = id => document.getElementById(id);
@@ -198,7 +237,7 @@ let openLetter = 'hibur';
 function showLetter(k){
   openLetter = k;
   const box = $('letterText');
-  if (k === 'hibur') box.textContent = PESAN_HIBUR;
+  if (k === 'hibur') box.textContent = PESAN_HIBUR.replaceAll('{KUCING}', catName);
   else {
     box.textContent = '';
     const p = t => { const d = document.createElement('div'); d.textContent = t; return d; };
@@ -217,7 +256,7 @@ function showLetter(k){
     });
     box.append(p(PESAN_JOKES.tutup));
   }
-  $('letterSign').textContent = '— ' + (k === 'hibur' ? TTD_HIBUR : TTD_EJEK);
+  $('letterSign').textContent = '— ' + (k === 'hibur' ? TTD_HIBUR.replaceAll('{KUCING}', catName) : TTD_EJEK);
   $('otherLetter').textContent = k === 'hibur' ? 'Buka surat B 🙃' : 'Balik ke surat A ✉️';
   $('choose').classList.add('hidden');
   const c = $('letterCard'); c.classList.add('hidden'); void c.offsetWidth; c.classList.remove('hidden');
@@ -225,13 +264,14 @@ function showLetter(k){
 }
 
 /* ---------- pilih kucing ---------- */
-let cat = null;
+let cat = null, catName = 'Kucing';
 $('pick').innerHTML = Object.entries(CATS).map(([k, c]) =>
   `<button data-k="${k}"><img src="${img(c.p.diam)}" alt="Kucing ${c.nama}">${c.nama}</button>`).join('');
 $('pick').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   document.querySelectorAll('.pick button').forEach(x => x.classList.toggle('on', x === b));
-  cat = CATS[b.dataset.k];
+  const prev = cat; cat = CATS[b.dataset.k];
+  const ni = $('nameIn'); if (!ni.value.trim() || (prev && ni.value === prev.saran)) ni.value = cat.saran;
   curPose = '';
   Object.values(cat.p).forEach(id => { const i = new Image(); i.src = img(id); }); // preload
   showPose('diam', true);
@@ -261,7 +301,9 @@ const STATES = {
   look:  {},
   sad:   {},
   love:  {},
-  fetch: {}
+  fetch: {},
+  pet:   {},
+  eat:   {}
 };
 let state = 'idle', stateT = 0;
 const cur = {x:0, y:0, r:0, s:1}, vel = {x:0, y:0, r:0, s:0};
@@ -275,6 +317,7 @@ function setState(n){
   if (n === 'sleep') $('zzz').classList.add('show');
   if (n === 'love')  $('hearts').classList.add('show');
   if (n === 'peace') $('sparks').classList.add('show');
+  $('purr').classList.toggle('show', n === 'pet');
   $('letterHit').style.display = n === 'fetch' ? 'block' : 'none';
 }
 
@@ -298,6 +341,8 @@ function frame(now){
   if (state === 'sad'){ showPose('kedip'); ty = 8; tr = 5; ts = .96; }
   if (state === 'love'){ showPose('love'); tr = s(t*3.5)*4; ty = -Math.abs(s(t*3.5))*6; }
   if (state === 'fetch'){ showPose('surat'); ty = s(t*2.2)*4; }
+  if (state === 'pet'){ showPose('kedip'); tr = s(t*3)*3; ty = 3; ts = 1 + s(t*6)*.01; }
+  if (state === 'eat'){ showPose('makan'); ty = Math.abs(s(t*9))*3; }
 
   const K = 120, D = 2*Math.sqrt(K)*.7, T = {x:tx, y:ty, r:tr, s:ts};
   for (const k in cur){ vel[k] += (K*(T[k] - cur[k]) - D*vel[k])*dt; cur[k] += vel[k]*dt; }
@@ -388,6 +433,91 @@ function showTestButtons(){
 if (location.search.includes('tes')) showTestButtons();
 renderMissions();
 
+
+/* ---------- nama kucing tersimpan ---------- */
+try { const n = localStorage.getItem('namaKucing'); if (n) $('nameIn').value = n; } catch(e){}
+
+/* ---------- elus kucing ---------- */
+const backState = () => (gotLetter && !freeMode) ? 'fetch' : 'idle';
+let petDist = 0, petLast = null, petTimer, petting = false;
+function petMove(x, y){
+  const r = box.getBoundingClientRect();
+  if (x < r.left || x > r.right || y < r.top || y > r.bottom || !$('letterBox').classList.contains('hidden')){ petLast = null; return; }
+  if (petLast) petDist += Math.hypot(x - petLast[0], y - petLast[1]);
+  petLast = [x, y];
+  if (!petting && petDist > 160){
+    petting = true; clearTimeout(idleTimer); setState('pet');
+    say(['Purrr~ enak banget', 'Hehe geli', 'Lagi dong, lagi', 'Purr... aku jadi ngantuk'][Math.floor(Math.random()*4)]);
+  }
+  clearTimeout(petTimer);
+  petTimer = setTimeout(() => {
+    petDist = 0; petLast = null;
+    if (petting){ petting = false; if (state === 'pet'){ setState(backState()); say(backState() === 'fetch' ? 'Suratnya jangan lupa dibuka' : `Makasih udah ngelus ${catName}`); } }
+  }, 900);
+}
+box.addEventListener('pointermove', e => petMove(e.clientX, e.clientY));
+box.addEventListener('pointerleave', () => { petLast = null; });
+
+/* ---------- kasih makan ---------- */
+let fed = 0, eatTimer;
+$('feedBtn').addEventListener('click', () => {
+  clearTimeout(idleTimer); clearTimeout(eatTimer); fed++;
+  const f = document.createElement('span'); f.className = 'fish'; f.textContent = '🐟';
+  box.append(f); setTimeout(() => f.remove(), 800);
+  setTimeout(() => {
+    if (fed >= 6){ setState('love'); say('Udah kenyang banget… nanti aku gendut loh'); }
+    else { setState('eat'); say(['Nyam nyam! Makasih', 'Enak bangeeet', 'Whiskas lagi? Mau dong', 'Nambah boleh nggak?', 'Nyam… ini rasa ikan tuna'][fed - 1] || 'Nyam nyam'); }
+    eatTimer = setTimeout(() => { setState(backState()); if (fed >= 6) fed = 3; }, 2600);
+  }, 550);
+});
+
+/* ---------- foto bareng ---------- */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function takePhoto(){
+  $('photoBox').classList.add('hidden');
+  const cnt = document.createElement('div'); cnt.className = 'count'; document.body.append(cnt);
+  say('Siap-siap ya, senyum!');
+  for (const n of ['3', '2', '1']){ cnt.textContent = n; await sleep(800); }
+  cnt.remove();
+  const fl = document.createElement('div'); fl.className = 'flash'; document.body.append(fl); setTimeout(() => fl.remove(), 600);
+
+  const v = $('video'), W = 900, H = 675, c = document.createElement('canvas');
+  c.width = W; c.height = H; const ctx = c.getContext('2d');
+  // foto kamera (dicerminkan, dipotong rapi)
+  const vr = v.videoWidth / v.videoHeight, cr = W / H;
+  let sw = v.videoWidth, sh = v.videoHeight, sx = 0, sy = 0;
+  if (vr > cr){ sw = sh*cr; sx = (v.videoWidth - sw)/2; } else { sh = sw/cr; sy = (v.videoHeight - sh)/2; }
+  ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1); ctx.drawImage(v, sx, sy, sw, sh, 0, 0, W, H); ctx.restore();
+
+  // kucing di pojok kanan bawah (latar putih dibuat menyatu pakai multiply)
+  const src = img(cat.p[curPose === 'kedip' ? 'diam' : (curPose || 'diam')]);
+  const load = cors => new Promise((ok, no) => { const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = no; i.src = src + (cors ? (src.includes('?') ? '&' : '?') + 'cors=1' : ''); });
+  let catImg, clean = true;
+  try { catImg = await load(true); } catch(e){ try { catImg = await load(false); clean = false; } catch(e2){} }
+  if (catImg){
+    const size = H*.62;
+    ctx.save(); ctx.globalCompositeOperation = 'multiply';
+    ctx.drawImage(catImg, W - size - 10, H - size + 20, size, size);
+    ctx.restore();
+  }
+  // bingkai + tulisan
+  ctx.lineWidth = 22; ctx.strokeStyle = '#fff7ef'; ctx.strokeRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.beginPath(); ctx.roundRect(26, H - 76, 360, 50, 25); ctx.fill();
+  ctx.fillStyle = '#5a3426'; ctx.font = '600 26px Fredoka, sans-serif'; ctx.fillText(`${NAMA} & ${catName} 🐾`, 46, H - 42);
+
+  const hold = $('photoHold'); hold.innerHTML = '';
+  let url = null;
+  if (clean){ try { url = c.toDataURL('image/png'); } catch(e){ url = null; } }
+  if (url){ const im = new Image(); im.src = url; hold.append(im); $('savePhoto').href = url; $('savePhoto').classList.remove('hidden'); $('photoNote').classList.add('hidden'); }
+  else { hold.append(c); $('savePhoto').classList.add('hidden'); $('photoNote').classList.remove('hidden'); }
+  $('photoTitle').textContent = `Foto bareng ${catName}`;
+  $('photoBox').classList.remove('hidden');
+  say('Cakep! Yang cakep aku apa kamu?');
+}
+$('photoBtn').addEventListener('click', takePhoto);
+$('againPhoto').addEventListener('click', takePhoto);
+$('closePhoto').addEventListener('click', () => $('photoBox').classList.add('hidden'));
+
 /* ---------- MediaPipe ---------- */
 const startBtn = $('startBtn');
 let rec, modelReady = false, modelFailed = false, running = false;
@@ -404,15 +534,19 @@ let rec, modelReady = false, modelFailed = false, running = false;
 })();
 
 startBtn.addEventListener('click', async () => {
+  catName = $('nameIn').value.trim() || cat.saran;
+  try { localStorage.setItem('namaKucing', catName); } catch(e){}
+  $('nametag').textContent = catName; $('nametag').classList.remove('hidden');
   $('start').classList.add('hidden'); $('swapBtn').classList.remove('hidden'); $('restartBtn').classList.remove('hidden');
+  $('tools').classList.remove('hidden'); $('hint').classList.remove('hidden');
   setState(gotLetter ? 'fetch' : 'idle');
-  if (running) return;
-  if (!rec){ showTestButtons(); say(`Halo ${NAMA}! Pencet tombolnya ya`); return; }
+  if (running){ say(`Halo lagi ${NAMA}! Aku ${catName}`); return; }
+  if (!rec){ showTestButtons(); say(`Halo ${NAMA}! Aku ${catName}. Pencet tombolnya ya`); return; }
   try{
     const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:640, height:480}});
     const v = $('video'); v.srcObject = stream; await v.play();
-    $('cam').style.display = 'block'; running = true;
-    say(`Halo ${NAMA}! Lambaikan tangan dong`);
+    $('cam').style.display = 'block'; running = true; $('photoBtn').classList.remove('hidden');
+    say(`Halo ${NAMA}! Aku ${catName}. Lambaikan tangan dong`);
     loop();
   }catch(err){ console.warn(err); say('Kameranya nggak kebuka, pakai tombol ya'); showTestButtons(); }
 });
@@ -427,7 +561,7 @@ function loop(){
     const g = top && top.score > .6 ? top.categoryName : 'None';
     $('seen').textContent = g === 'None' ? (r.landmarks?.length ? 'tangan ✓' : '…') : g.replace('_', ' ');
     const tip = r.landmarks?.[0]?.[8];
-    if (tip){ hasFinger = true; fingerX = ((1 - tip.x) - .5)*2; } else hasFinger = false;
+    if (tip){ hasFinger = true; fingerX = ((1 - tip.x) - .5)*2; if (g === 'None') petMove((1 - tip.x)*innerWidth, tip.y*innerHeight); } else hasFinger = false;
     if (g === cand) count++; else { cand = g; count = 1; }
     if (count === 6 && g !== 'None') trigger(g);
   }
