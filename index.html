@@ -92,6 +92,14 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 .tool:disabled{opacity:.5}
 .weight{font-size:13px;color:var(--soft);margin-top:6px;text-align:center}
 .weight b{color:var(--ink)}
+.feather{position:absolute;font-size:44px;left:50%;top:18%;transform:translate(-50%,-50%) rotate(-30deg);z-index:2;pointer-events:none;filter:drop-shadow(0 4px 2px rgba(0,0,0,.15))}
+.guide{text-align:left;max-height:88vh;overflow:auto}
+.guide h2{text-align:center}
+.guide dt{font-weight:700;margin-top:12px}
+.guide dd{margin:2px 0 0;color:var(--soft);font-size:15px;line-height:1.5}
+.guide ul{margin:4px 0 4px 18px;padding:0}
+.guide .btn{display:block;margin:18px auto 0}
+.tool.soft{opacity:.6}
 .tool.go{background:#7cc58a;color:#fff;border-color:#7cc58a;box-shadow:0 3px 0 #5aa56a}
 .hint{font-size:13px;color:var(--soft);margin-top:6px;text-align:center}
 .nameIn{margin-top:14px;width:100%;font:inherit;font-size:16px;text-align:center;padding:10px 14px;border:2px solid #f3d9bf;border-radius:14px;color:var(--ink);background:var(--card)}
@@ -118,6 +126,7 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
       <div class="fx sparks" id="sparks"><span class="spark" style="left:8%;top:18%">✦</span><span class="spark" style="right:9%;top:12%">✦</span><span class="spark" style="right:4%;top:55%">✦</span></div>
       <div class="fx purr" id="purr"><span style="left:12%;top:45%">purr~</span><span style="right:10%;top:38%">purr~</span></div>
       <div class="letterHit" id="letterHit" title="Buka surat"></div>
+      <span class="feather hidden" id="feather">🪶</span>
       <div class="nametag hidden" id="nametag"></div>
     </div>
   </div>
@@ -127,7 +136,7 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
   <div class="tools hidden" id="tools">
     <button class="tool" id="feedBtn">🐟 Kasih makan</button>
     <button class="tool hidden" id="photoBtn">📸 Foto bareng</button>
-    <button class="tool hidden" id="gymBtn">🏃 Olahraga</button>
+    <button class="tool hidden" id="gymBtn">🏋️ Olahraga</button>
     <button class="tool go hidden" id="repBtn">💪 Angkat!</button>
   </div>
   <p class="weight hidden" id="weight"></p>
@@ -136,7 +145,7 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
     <button class="btn" id="againBtn" style="margin-top:10px">Main lagi</button>
     <button class="btn" id="freeBtn" style="margin-top:10px;background:#7cc58a;box-shadow:0 4px 0 #5aa56a">Mode bebas</button>
   </div>
-  <div style="display:flex;gap:16px"><button class="swap hidden" id="restartBtn">Ulang dari awal</button><button class="swap hidden" id="swapBtn">Ganti kucing</button></div>
+  <div style="display:flex;gap:16px"><button class="swap hidden" id="guideBtn">❓ Panduan</button><button class="swap hidden" id="restartBtn">Ulang dari awal</button><button class="swap hidden" id="swapBtn">Ganti kucing</button></div>
 </div>
 
 <div class="cam" id="cam"><video id="video" playsinline muted></video><span class="tag" id="seen">…</span></div>
@@ -148,6 +157,41 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
     <div class="pick" id="pick"></div>
     <input class="nameIn" id="nameIn" maxlength="14" placeholder="Kasih nama kucingnya" autocomplete="off">
     <button class="btn" id="startBtn" disabled>Pilih kucing dulu</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="guideBox">
+  <div class="card guide">
+    <h2>Panduan main</h2>
+    <dl>
+      <dt>✋ Gestur tangan</dt>
+      <dd>Lambai, jempol, peace, kepal, tunjuk ke atas. Selesaikan misinya, nanti kucingnya bawa surat. Ada gestur rahasia juga, coba cari sendiri 👀</dd>
+      <dt>🐾 Elus</dt>
+      <dd>Usap kucingnya pakai jari atau mouse. Bisa juga gerakin telunjuk di depan kamera ke arah kucingnya.</dd>
+      <dt>🐟 Kasih makan</dt>
+      <dd>Pencet "Kasih makan". Tapi hati-hati, tiap 4x makan dia naik 1 tingkat gendut, dan gendutnya permanen.</dd>
+      <dt>🏋️ Olahraga</dt>
+      <dd>Cuma bisa kalau kucingnya udah gendut. Pencet "Olahraga", pilih salah satu, terus bantuin 5x:
+        <ul>
+          <li>🏋️ Angkat barbel: kepal ✊ lalu buka ✋</li>
+          <li>🪶 Tongkat bulu: goyang tangan kiri-kanan</li>
+          <li>🪵 Garuk tiang: buka ✋ lalu kepal ✊</li>
+          <li>🧶 Bola benang: gerakin tangan naik-turun</li>
+        </ul>
+        Tiap selesai 1 olahraga, beratnya turun 1 tingkat. Nggak pakai kamera? Pencet tombol hijau yang muncul.</dd>
+      <dt>📸 Foto bareng</dt>
+      <dd>Muncul kalau kamera nyala. Tunggu hitungan 3-2-1, terus fotonya bisa disimpan.</dd>
+    </dl>
+    <button class="btn" id="guideClose">Oke, paham</button>
+  </div>
+</div>
+
+<div class="overlay hidden" id="gymBox">
+  <div class="card">
+    <h2>Olahraga apa hari ini?</h2>
+    <p>Pilih satu, terus bantuin kucingnya sampai selesai.</p>
+    <div class="pick2" id="gymPick"></div>
+    <button class="swap" id="gymClose" style="margin-top:14px">Nanti aja</button>
   </div>
 </div>
 
@@ -230,9 +274,9 @@ const BASE = "https://media.flora.ai/node-inputs/2026/12/4/px7dvp0rvqd75q505pnqz
 const img = id => id.startsWith('http') ? id : `${BASE}${id}-0.png`;
 const M5 = "https://media.flora.ai/node-inputs/2026/12/5/px7dvp0rvqd75q505pnqzd98nn8jhmbc/gen-";
 const CATS = {
-  oranye: {nama:'Oranye', p:{diam:'m17d67wa6etast7w2hh16gq02n8keafm', kedip:'m1707h22zymzqxcdqntcpxgb898kerym', lambaiA:'m1719j9kqs9bt6ms05hq611r4h8keff9', lambaiB:'m171djdt3etcetcd1myqkksg2x8kex7y', peace:'m170yvdtvbkqej0ek1rp2yy21s8kfvyd', tidur:'m173rr9vyn93mmxh81ar04gxz18ke3sq', love:'m179k73nwdcht3d5j8hperqp118kf9vb', surat:'m171y78kytj900en6pq767gb398keqg5', makan:M5+'m17fk1q3jkzr5t1jsed4qg291x8khm2x-0.png'}, saran:'Oyen'},
-  abu:    {nama:'Abu-putih', p:{diam:'m1713w3vnqre2jf0m0gf888jvh8keq58', kedip:'m17drtevakd378ncnv75h6h8kx8keypp', lambaiA:'m175tdp757kmvqws4hf75p88xn8keszm', lambaiB:'m178p0mj9np8sg688y9mbd0rcn8kfcm4', peace:'m171m2818knc9pwna2shzfc2fn8kfpke', tidur:'m179f3twfr6h6k8jshhw4wak258kfezc', love:'m177ssms6th83dr4f7tn2fn5dx8kf5m2', surat:'m1772b95mmt5ehtc4pdmje3yks8kep85', makan:M5+'m17786ctdk2psa1a35w9mhcy3n8kge55-0.png'}, saran:'Mochi'},
-  mujair: {nama:'Mujair', p:{diam:'m17c7t848208jsw9sbreq54hfx8kfa2q', kedip:'m1706wmn29e1sbh96ytn6j14yh8kf037', lambaiA:'m1754fvy0s2fg6g7yd0ewc1a698kf5bz', lambaiB:'m1733karghc6qye299tcxzxk198ke5jr', peace:'m172309q5f79b0nnxcfb52fzeh8kfjzj', tidur:'m173zqa4h9wa00nhpp6vy0hn558kf307', love:'m177e9xjgatqwem4j93s1w7yg98ke4hk', surat:'m179ffrnsbbp8yqqt1dcrr7e2d8kfbnj', makan:M5+'m171qc4s1tncvs0hpj12x4b1q58kgs3a-0.png'}, saran:'Belang'}
+  oranye: {nama:'Oranye', p:{diam:'m17d67wa6etast7w2hh16gq02n8keafm', kedip:'m1707h22zymzqxcdqntcpxgb898kerym', lambaiA:'m1719j9kqs9bt6ms05hq611r4h8keff9', lambaiB:'m171djdt3etcetcd1myqkksg2x8kex7y', peace:'m170yvdtvbkqej0ek1rp2yy21s8kfvyd', tidur:'m173rr9vyn93mmxh81ar04gxz18ke3sq', love:'m179k73nwdcht3d5j8hperqp118kf9vb', surat:'m171y78kytj900en6pq767gb398keqg5', makan:M5+'m17fk1q3jkzr5t1jsed4qg291x8khm2x-0.png', barbelA:M5+'m176f2sw6fkdbg58rrd9hyzpgn8khteq-0.png', barbelB:M5+'m17cd5cpsrzrw3m3vc21bs0cq58kgcc3-0.png', buluA:M5+'m1791xt7d3x95a3j1k7tcshsns8kg8am-0.png', buluB:M5+'m177m7a33vtr4q2z8grwmpk8z58kh6tc-0.png', garukA:M5+'m17dxftskk6cw3ggwg79zhjakh8khznz-0.png', garukB:M5+'m17atz61j6p61kb0qzb5z75bsn8kgcr4-0.png', benangA:M5+'m1715kp4h6r7awg4bynx0mneg58kh6k0-0.png', benangB:M5+'m177xrac7gmcbvmb2as39ezf118kgvhj-0.png'}, saran:'Oyen'},
+  abu:    {nama:'Abu-putih', p:{diam:'m1713w3vnqre2jf0m0gf888jvh8keq58', kedip:'m17drtevakd378ncnv75h6h8kx8keypp', lambaiA:'m175tdp757kmvqws4hf75p88xn8keszm', lambaiB:'m178p0mj9np8sg688y9mbd0rcn8kfcm4', peace:'m171m2818knc9pwna2shzfc2fn8kfpke', tidur:'m179f3twfr6h6k8jshhw4wak258kfezc', love:'m177ssms6th83dr4f7tn2fn5dx8kf5m2', surat:'m1772b95mmt5ehtc4pdmje3yks8kep85', makan:M5+'m17786ctdk2psa1a35w9mhcy3n8kge55-0.png', barbelA:M5+'m177sy6g570s24pze856r0pf618kg40b-0.png', barbelB:M5+'m17cqg39trky70amy2nejzt1ks8kg0aw-0.png', buluA:M5+'m175cphhxv8jaf31st83zwvp8h8kg8rk-0.png', buluB:M5+'m170apmbwsdw2trhbx3dx9xdjd8kgja2-0.png', garukA:M5+'m17e4apmsgmc0tyz9041ddr58s8khfbc-0.png', garukB:M5+'m17d945qdccpvygspm2tak34jh8kgeat-0.png', benangA:M5+'m1759q22229vd3hbyre3ss72ws8khx97-0.png', benangB:M5+'m171dgmm5kq2j5gkvqpprhyqg98kg9fw-0.png'}, saran:'Mochi'},
+  mujair: {nama:'Mujair', p:{diam:'m17c7t848208jsw9sbreq54hfx8kfa2q', kedip:'m1706wmn29e1sbh96ytn6j14yh8kf037', lambaiA:'m1754fvy0s2fg6g7yd0ewc1a698kf5bz', lambaiB:'m1733karghc6qye299tcxzxk198ke5jr', peace:'m172309q5f79b0nnxcfb52fzeh8kfjzj', tidur:'m173zqa4h9wa00nhpp6vy0hn558kf307', love:'m177e9xjgatqwem4j93s1w7yg98ke4hk', surat:'m179ffrnsbbp8yqqt1dcrr7e2d8kfbnj', makan:M5+'m171qc4s1tncvs0hpj12x4b1q58kgs3a-0.png', barbelA:M5+'m174kb2bm4xx7mhk57s4qa3t298kg18n-0.png', barbelB:M5+'m171espncs7hh199be7vmpty9x8khw1e-0.png', buluA:M5+'m170qvyv05tbsc0rmpxk40w5vn8kgf37-0.png', buluB:M5+'m17efae2na7natp9419g2x5n958kgw5b-0.png', garukA:M5+'m17fgahhg31y01yt70z5p1c3rs8khv9b-0.png', garukB:M5+'m178mxevkq1t48kgh1t4qn88a58kgpky-0.png', benangA:M5+'m171rp6wzs35hk5saq40pgz5p98khtg2-0.png', benangB:M5+'m17fcd28dyzq0dgazw1faxq37h8kgmpk-0.png'}, saran:'Belang'}
 };
 
 const $ = id => document.getElementById(id);
@@ -309,12 +353,13 @@ const STATES = {
   love:  {},
   fetch: {},
   pet:   {},
-  eat:   {}
+  eat:   {},
+  gym:   {}
 };
 let state = 'idle', stateT = 0;
 const cur = {x:0, y:0, r:0, s:1}, vel = {x:0, y:0, r:0, s:0};
 let fingerX = 0, hasFinger = false, nextBlink = 3, blinkUntil = 0;
-let fat = 0, fatCur = 0, fatV = 0;   // tingkat gendut (0-4), tersimpan permanen
+let fat = 0, fatCur = 0, fatV = 0, liftUntil = 0;   // tingkat gendut (0-4), tersimpan permanen
 
 function setState(n){
   if (!STATES[n]) return;
@@ -350,6 +395,15 @@ function frame(now){
   if (state === 'fetch'){ showPose('surat'); ty = s(t*2.2)*4; }
   if (state === 'pet'){ showPose('kedip'); tr = s(t*3)*3; ty = 3; ts = 1 + s(t*6)*.01; }
   if (state === 'eat'){ showPose('makan'); ty = Math.abs(s(t*9))*3; }
+  if (state === 'gym'){
+    const up = t < liftUntil; showPose(up ? ex.B : ex.A, true); ty = up ? -6 : 0; tr = up && ex === EX.barbel ? s(t*30)*1.2 : 0;
+    if (ex === EX.bulu){
+      const live = now - handSeen < 400;
+      const fxp = live ? handX : .5 + s(t*3)*.3, fyp = live ? .12 + handY*.3 : .18 + Math.abs(s(t*3))*.08;
+      $('feather').style.left = (8 + fxp*84) + '%'; $('feather').style.top = (fyp*100) + '%';
+      $('feather').style.transform = `translate(-50%,-50%) rotate(${-30 + s(t*8)*18}deg)`;
+    }
+  }
 
   const K = 120, D = 2*Math.sqrt(K)*.7, T = {x:tx, y:ty, r:tr, s:ts};
   for (const k in cur){ vel[k] += (K*(T[k] - cur[k]) - D*vel[k])*dt; cur[k] += vel[k]*dt; }
@@ -451,6 +505,7 @@ try { const n = localStorage.getItem('namaKucing'); if (n) $('nameIn').value = n
 const backState = () => (gotLetter && !freeMode) ? 'fetch' : 'idle';
 let petDist = 0, petLast = null, petTimer, petting = false;
 function petMove(x, y){
+  if (exercising) return;
   const r = box.getBoundingClientRect();
   if (x < r.left || x > r.right || y < r.top || y > r.bottom || !$('letterBox').classList.contains('hidden')){ petLast = null; return; }
   if (petLast) petDist += Math.hypot(x - petLast[0], y - petLast[1]);
@@ -549,38 +604,75 @@ function renderWeight(){
   const b = document.createElement('b'); b.textContent = lbl;
   $('weight').append('Berat badan: ', b, ' ' + '●'.repeat(fat) + '○'.repeat(4 - fat));
   $('weight').classList.remove('hidden');
-  $('gymBtn').classList.toggle('hidden', fat === 0 || exercising);
+  $('gymBtn').classList.toggle('hidden', exercising);
+  $('gymBtn').classList.toggle('soft', fat === 0);
 }
-function startGym(){
+const EX = {
+  barbel: {label:'🏋️ Angkat barbel', A:'barbelA', B:'barbelB', mode:'fistpalm', btn:'💪 Angkat!', ajak:'Ayo angkat barbel!', cara:'Kepal ✊ terus buka ✋',
+           count:['Satu… huff', 'Dua! Semangat', 'Tiga… keringetan nih', 'Empat… dikit lagi', 'Lima!']},
+  bulu:   {label:'🪶 Tongkat bulu', A:'buluA', B:'buluB', mode:'x', btn:'🪶 Goyang!', ajak:'Mainin bulunya dong!', cara:'Goyang tangan kiri-kanan',
+           count:['Hap! Hampir dapet', 'Hap! Lagi, lagi', 'Meleset… sekali lagi', 'Hap hap!', 'Dapet!']},
+  garuk:  {label:'🪵 Garuk tiang', A:'garukA', B:'garukB', mode:'palmfist', btn:'🐾 Garuk!', ajak:'Waktunya garuk-garuk!', cara:'Buka ✋ terus kepal ✊',
+           count:['Sret!', 'Sret sret!', 'Enak banget nih', 'Kukuku makin tajem', 'Sreeet!']},
+  benang: {label:'🧶 Bola benang', A:'benangA', B:'benangB', mode:'y', btn:'🧶 Pukul!', ajak:'Mainin bola benangnya!', cara:'Gerakin tangan naik-turun',
+           count:['Pukk!', 'Kena!', 'Lagi dong', 'Hampir lepas!', 'Pukk pukk!']}
+};
+let ex = EX.barbel, zone = '';
+$('gymPick').innerHTML = Object.entries(EX).map(([k, e]) => `<button data-x="${k}">${e.label}</button>`).join('');
+$('gymPick').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ $('gymBox').classList.add('hidden'); startGym(b.dataset.x); } });
+$('gymClose').addEventListener('click', () => $('gymBox').classList.add('hidden'));
+
+function startGym(k){
   if (fat === 0) return;
+  ex = EX[k]; zone = '';
   clearTimeout(idleTimer); clearTimeout(eatTimer);
   exercising = true; reps = 0; armed = false;
-  $('gymBtn').classList.add('hidden'); $('repBtn').classList.remove('hidden'); $('feedBtn').disabled = true;
-  setState('idle');
-  say(running ? `Ayo olahraga! Kepal ✊ terus buka ✋, ${REPS} kali` : `Ayo olahraga! Pencet "Angkat!" ${REPS} kali`);
+  $('gymBtn').classList.add('hidden'); $('repBtn').textContent = ex.btn; $('repBtn').classList.remove('hidden'); $('feedBtn').disabled = true;
+  $('feather').classList.toggle('hidden', ex !== EX.bulu);
+  setState('gym');
+  say(`${ex.ajak} ${running ? ex.cara + ', ' + REPS + 'x' : 'Pencet tombolnya ' + REPS + 'x'}`);
 }
 function doRep(){
   if (!exercising) return;
   reps++;
-  setState('dance'); vel.y -= 260;   // lompat
+  liftUntil = performance.now()/1000 + .7;
   clearTimeout(gymTimer);
   if (reps < REPS){
-    say(['Satu… huff', 'Dua! Semangat', 'Tiga… keringetan nih', 'Empat… dikit lagi', 'Lima!'][reps - 1] + `  (${reps}/${REPS})`);
-    gymTimer = setTimeout(() => setState('idle'), 900);
+    say(ex.count[reps - 1] + `  (${reps}/${REPS})`);
   } else {
     exercising = false; fat = Math.max(0, fat - 1); meals = 0; saveFat();
-    $('repBtn').classList.add('hidden'); $('feedBtn').disabled = false;
+    $('repBtn').classList.add('hidden'); $('feedBtn').disabled = false; $('feather').classList.add('hidden');
     setState('peace');
     say(fat === 0 ? 'Yeay, badanku ideal lagi! Makasih ya' : 'Huff… turun satu tingkat! Olahraga lagi yuk');
     gymTimer = setTimeout(() => { setState(backState()); renderWeight(); }, 2500);
   }
 }
 function exerciseGesture(g){
-  if (g === 'Closed_Fist') armed = true;
-  else if (g === 'Open_Palm' && armed){ armed = false; doRep(); }
+  if (ex.mode === 'fistpalm'){ if (g === 'Closed_Fist') armed = true; else if (g === 'Open_Palm' && armed){ armed = false; doRep(); } }
+  if (ex.mode === 'palmfist'){ if (g === 'Open_Palm') armed = true; else if (g === 'Closed_Fist' && armed){ armed = false; doRep(); } }
 }
-$('gymBtn').addEventListener('click', startGym);
-$('repBtn').addEventListener('click', doRep);
+// gerakan tangan (posisi 0..1, sudah dicerminkan) untuk tongkat bulu & bola benang
+let handX = .5, handY = .5, handSeen = 0;
+function exerciseMove(x, y){
+  handX = x; handY = y; handSeen = performance.now();
+  if (!exercising) return;
+  if (ex.mode === 'x'){
+    const z = x < .38 ? 'L' : x > .62 ? 'R' : '';
+    if (z && z !== zone){ if (zone) doRep(); zone = z; }
+  }
+  if (ex.mode === 'y'){
+    const z = y < .38 ? 'U' : y > .62 ? 'D' : '';
+    if (z && z !== zone){ if (zone === 'D' && z === 'U') doRep(); zone = z; }
+  }
+}
+$('gymBtn').addEventListener('click', () => {
+  if (fat > 0) $('gymBox').classList.remove('hidden');
+  else { clearTimeout(idleTimer); setState('love'); say('Aku masih ideal kok. Kasih makan dulu, baru olahraga'); idleTimer = setTimeout(() => setState(backState()), 2600); }
+});
+$('guideBtn').addEventListener('click', () => $('guideBox').classList.remove('hidden'));
+$('guideClose').addEventListener('click', () => $('guideBox').classList.add('hidden'));
+$('repBtn').addEventListener('click', () => { if (ex === EX.bulu) handSeen = 0; doRep(); });
+
 
 /* ---------- MediaPipe ---------- */
 const startBtn = $('startBtn');
@@ -601,7 +693,7 @@ startBtn.addEventListener('click', async () => {
   catName = $('nameIn').value.trim() || cat.saran;
   try { localStorage.setItem('namaKucing', catName); } catch(e){}
   $('nametag').textContent = catName; $('nametag').classList.remove('hidden');
-  $('start').classList.add('hidden'); $('swapBtn').classList.remove('hidden'); $('restartBtn').classList.remove('hidden');
+  $('start').classList.add('hidden'); $('swapBtn').classList.remove('hidden'); $('restartBtn').classList.remove('hidden'); $('guideBtn').classList.remove('hidden');
   $('tools').classList.remove('hidden'); $('hint').classList.remove('hidden');
   loadFat();
   setState(gotLetter ? 'fetch' : 'idle');
@@ -626,7 +718,7 @@ function loop(){
     const g = top && top.score > .6 ? top.categoryName : 'None';
     $('seen').textContent = g === 'None' ? (r.landmarks?.length ? 'tangan ✓' : '…') : g.replace('_', ' ');
     const tip = r.landmarks?.[0]?.[8];
-    if (tip){ hasFinger = true; fingerX = ((1 - tip.x) - .5)*2; if (g === 'None') petMove((1 - tip.x)*innerWidth, tip.y*innerHeight); } else hasFinger = false;
+    if (tip){ hasFinger = true; fingerX = ((1 - tip.x) - .5)*2; const hb = r.landmarks[0][9]; exerciseMove(1 - hb.x, hb.y); if (g === 'None') petMove((1 - tip.x)*innerWidth, tip.y*innerHeight); } else hasFinger = false;
     if (g === cand) count++; else { cand = g; count = 1; }
     if (count === 6 && g !== 'None') trigger(g);
   }
