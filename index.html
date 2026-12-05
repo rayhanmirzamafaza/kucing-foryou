@@ -410,7 +410,7 @@ function frame(now){
   fatV += (K*(fat - fatCur) - D*fatV)*dt; fatCur += fatV*dt;
   const sc = cur.s*(1 + breathe);
   box.style.transform = `translate(${cur.x.toFixed(2)}px,${cur.y.toFixed(2)}px) rotate(${cur.r.toFixed(2)}deg) scale(${(2 - sc).toFixed(4)},${sc.toFixed(4)})`;
-  box.style.setProperty('--fx', (1 + .09*fatCur).toFixed(4)); box.style.setProperty('--fy', (1 - .025*fatCur).toFixed(4));
+  box.style.setProperty('--fx', (1 + .045*fatCur).toFixed(4)); box.style.setProperty('--fy', (1 - .012*fatCur).toFixed(4));
   box.style.transformOrigin = '50% 92%';
   requestAnimationFrame(frame);
 }
@@ -528,12 +528,15 @@ let fed = 0, eatTimer;
 $('feedBtn').addEventListener('click', () => {
   if (exercising) return;
   clearTimeout(idleTimer); clearTimeout(eatTimer); fed++;
-  meals++; saveFat();
+  $('feedBtn').disabled = true; setTimeout(() => { if (!exercising) $('feedBtn').disabled = false; }, 1200);   // cegah klik beruntun
+  meals++;
   const gain = meals >= 4 && fat < 4;   // tiap 4x makan, naik 1 tingkat gendut
+  if (gain){ meals = 0; fat = Math.min(4, fat + 1); }
+  saveFat();
   const f = document.createElement('span'); f.className = 'fish'; f.textContent = '🐟';
   box.append(f); setTimeout(() => f.remove(), 800);
   setTimeout(() => {
-    if (gain){ meals = 0; fat++; saveFat(); setState('love'); say(fat >= 4 ? 'Aku udah bulet banget… ajak olahraga dong' : 'Yah… aku jadi makin gendut 😭'); }
+    if (gain){ setState('love'); say(fat >= 4 ? 'Aku udah bulet banget… ajak olahraga dong' : 'Yah… aku jadi makin gendut 😭'); }
     else if (fat >= 4){ setState('eat'); say('Nyam… eh tapi aku udah gendut maksimal'); }
     else if (fed >= 6){ setState('love'); say('Udah kenyang banget… nanti aku gendut loh'); }
     else { setState('eat'); say(['Nyam nyam! Makasih', 'Enak bangeeet', 'Whiskas lagi? Mau dong', 'Nambah boleh nggak?', 'Nyam… ini rasa ikan tuna'][fed - 1] || 'Nyam nyam'); }
@@ -594,11 +597,12 @@ let meals = 0, exercising = false, reps = 0, armed = false, gymTimer;
 const REPS = 5;
 const fatKey = () => 'gendut_' + catKey;
 function loadFat(){
-  try { const d = JSON.parse(localStorage.getItem(fatKey()) || '{}'); fat = d.fat || 0; meals = d.meals || 0; } catch(e){ fat = 0; meals = 0; }
+  try { const d = JSON.parse(localStorage.getItem(fatKey()) || '{}'); fat = Math.max(0, Math.min(4, Math.round(d.fat || 0))); meals = Math.max(0, Math.min(3, d.meals || 0)); } catch(e){ fat = 0; meals = 0; }
   fatCur = fat; renderWeight();
 }
 function saveFat(){ try { localStorage.setItem(fatKey(), JSON.stringify({fat, meals})); } catch(e){} renderWeight(); }
 function renderWeight(){
+  fat = Math.max(0, Math.min(4, fat));
   const lbl = ['Ideal', 'Agak berisi', 'Gembul', 'Bulet', 'Bulet banget'][fat];
   $('weight').innerHTML = '';
   const b = document.createElement('b'); b.textContent = lbl;
