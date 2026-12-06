@@ -9,12 +9,12 @@
 :root{--bg:#ffe9d6;--ink:#5a3426;--soft:#8a5a45;--pink:#ff8fa3;--card:#fff7ef}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 35%,#fff4ea 0,var(--bg) 60%,#ffd9bd 100%);overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
-.wrap{height:100%;display:flex;flex-direction:column;align-items:center;padding:14px 16px 18px}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 35%,#fff4ea 0,var(--bg) 60%,#ffd9bd 100%);overflow-x:hidden;overflow-y:auto;user-select:none;-webkit-tap-highlight-color:transparent}
+.wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:14px 16px 18px}
 h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:1.1}
 .sub{color:var(--soft);font-size:15px;margin-top:2px;text-align:center}
 
-.stage{position:relative;flex:1;width:100%;max-width:460px;min-height:0;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;flex:1;width:100%;max-width:460px;min-height:min(56vh,440px);display:flex;align-items:center;justify-content:center}
 .disc{position:absolute;width:min(92%,420px);aspect-ratio:1;border-radius:50%;background:var(--card);box-shadow:0 20px 50px rgba(160,90,50,.15),inset 0 -10px 0 rgba(240,200,170,.35)}
 .catbox{position:relative;width:min(88%,400px);aspect-ratio:1}
 .ball{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:0 20px 50px rgba(160,90,50,.15),inset 0 -10px 0 rgba(240,200,170,.35)}
@@ -108,6 +108,24 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 .flash{position:fixed;inset:0;background:#fff;z-index:9;animation:flash .5s ease-out forwards;pointer-events:none}
 @keyframes flash{to{opacity:0}}
 .photo img,.photo canvas{width:100%;border-radius:14px;display:block;margin-top:12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.modes button{font:inherit;font-weight:600;font-size:15px;color:var(--ink);background:var(--card);border:2px solid #f3d9bf;border-radius:14px;padding:9px;cursor:pointer}
+.modes button.on{border-color:var(--pink);background:#fff0f3}
+.house{width:100%;max-width:520px;margin-top:10px;background:rgba(255,255,255,.65);border-radius:18px;padding:10px 14px}
+.hcode{text-align:center;font-size:15px}
+.hcode b{letter-spacing:.06em}
+.bars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:8px}
+.bar span{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar i{display:block;height:9px;background:#f3e2d2;border-radius:9px;overflow:hidden;margin-top:3px}
+.bar b{display:block;height:100%;background:#7cc58a;border-radius:9px;transition:width .6s}
+.bar.mid b{background:#f5b74e}.bar.low b{background:#ef6b7f}
+.hlog{list-style:none;margin:8px 0 0;padding:0;font-size:13px;color:var(--soft);text-align:center}
+.hlog b{color:var(--ink)}
+.poops{position:absolute;inset:0;pointer-events:none;z-index:3}
+.poop{position:absolute;transform:translate(-50%,-50%);font-size:30px;background:none;border:0;cursor:pointer;pointer-events:auto;animation:pop .4s}
+body.malam::before{content:"";position:fixed;inset:0;background:rgba(25,30,80,.28);pointer-events:none;z-index:5}
+body.malam h1::after{content:" 🌙"}
+@media(max-width:600px){.bars{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -119,6 +137,7 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 
   <div class="stage">
     <div class="bubble" id="bubble">Meong?</div>
+    <div class="poops" id="poops"></div>
     <div class="catbox" id="catbox">
       <div class="ball"><img id="imgA" alt="Kucing"><img id="imgB" alt="" style="opacity:0"></div>
       <div class="fx zzz" id="zzz"><span style="right:16%;top:22%;font-size:20px">z</span><span style="right:10%;top:13%;font-size:27px">z</span><span style="right:3%;top:3%;font-size:34px">Z</span></div>
@@ -140,6 +159,17 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
     <button class="tool go hidden" id="repBtn">💪 Angkat!</button>
   </div>
   <p class="weight hidden" id="weight"></p>
+  <div class="house hidden" id="house">
+    <div class="hcode">Rumah <b id="hCode"></b> <button class="swap" id="copyCode">Salin kode</button></div>
+    <p class="hint hidden" id="hDemo">Mode uji: data cuma tersimpan di browser ini (Supabase belum diisi).</p>
+    <div class="bars" id="bars"></div>
+    <div class="tools">
+      <button class="tool" id="bathBtn">🛁 Mandi</button>
+      <button class="tool" id="napBtn">😴 Tidur siang</button>
+      <button class="tool go hidden" id="medBtn">💊 Kasih obat</button>
+    </div>
+    <ul class="hlog" id="hlog"></ul>
+  </div>
   <p class="hint hidden" id="hint">Psst, kucingnya bisa dielus. Usap pakai jari atau mouse di atasnya.</p>
   <div id="endBtns" class="hidden" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
     <button class="btn" id="againBtn" style="margin-top:10px">Main lagi</button>
@@ -156,6 +186,13 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
     <p>Dia cuma ngerti bahasa tangan. Pilih satu, izinkan kamera, terus ikuti misinya ya.</p>
     <div class="pick" id="pick"></div>
     <input class="nameIn" id="nameIn" maxlength="14" placeholder="Kasih nama kucingnya" autocomplete="off">
+    <div class="modes"><button data-m="solo" class="on">Main sendiri</button><button data-m="duo">Rawat berdua</button></div>
+    <div id="duoBox" class="hidden">
+      <input class="nameIn" id="playerIn" maxlength="14" placeholder="Nama kamu" autocomplete="off">
+      <input class="nameIn" id="houseIn" maxlength="14" placeholder="Kode rumah (kosongin buat bikin baru)" autocomplete="off" style="text-transform:uppercase">
+      <p class="hint">Bikin rumah baru, terus kasih kodenya ke temanmu biar bisa ngerawat kucing yang sama.</p>
+    </div>
+    <p class="hint hidden" id="startErr" style="color:#c4475e"></p>
     <button class="btn" id="startBtn" disabled>Pilih kucing dulu</button>
   </div>
 </div>
@@ -179,6 +216,8 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
           <li>🧶 Bola benang: gerakin tangan naik-turun</li>
         </ul>
         Tiap selesai 1 olahraga, beratnya turun 1 tingkat. Nggak pakai kamera? Pencet tombol hijau yang muncul.</dd>
+      <dt>🏠 Rawat berdua</dt>
+      <dd>Di layar awal pilih "Rawat berdua". Satu orang bikin rumah, terus kasih kodenya ke yang lain. Kucingnya jalan sesuai jam asli: bisa laper, kotor, ngantuk, bosen, dan pup. Malam (22.00–05.00) dia tidur sendiri. Kalau lama nggak dirawat dia bisa sakit, jadi harus dikasih obat 💊. Tap 💩 buat bersihin.</dd>
       <dt>📸 Foto bareng</dt>
       <dd>Muncul kalau kamera nyala. Tunggu hitungan 3-2-1, terus fotonya bisa disimpan.</dd>
     </dl>
@@ -269,6 +308,11 @@ Setidaknya badmood-nya ganti topik.`
 };
 /* ========================================= */
 
+// Isi dua baris ini dari Supabase (Project Settings > API) supaya mode rawat berdua jalan di 2 HP.
+// Kalau dikosongkan, mode rawat berdua cuma tersimpan di browser ini (mode uji).
+const SUPABASE_URL = "https://jncyjddzfelomkpqccap.supabase.co";
+const SUPABASE_KEY = "sb_publishable_2J905FXqbLZTq3XRMW98YQ_oJS21ZxL";
+
 // gambar pose (dibuat di FLORA). Kalau mau lebih awet, download gambarnya ke folder repo lalu ganti BASE.
 const BASE = "https://media.flora.ai/node-inputs/2026/12/4/px7dvp0rvqd75q505pnqzd98nn8jhmbc/gen-";
 const img = id => id.startsWith('http') ? id : `${BASE}${id}-0.png`;
@@ -325,8 +369,7 @@ $('pick').addEventListener('click', e => {
   curPose = '';
   Object.values(cat.p).forEach(id => { const i = new Image(); i.src = img(id); }); // preload
   showPose('diam', true);
-  startBtn.disabled = !modelReady && !modelFailed;
-  startBtn.textContent = modelReady ? 'Mulai' : (modelFailed ? 'Main pakai tombol aja' : 'Menyiapkan kamera…');
+  updateStartBtn();
 });
 
 /* ---------- ganti pose dengan crossfade ---------- */
@@ -502,7 +545,11 @@ renderMissions();
 try { const n = localStorage.getItem('namaKucing'); if (n) $('nameIn').value = n; } catch(e){}
 
 /* ---------- elus kucing ---------- */
-const backState = () => (gotLetter && !freeMode) ? 'fetch' : 'idle';
+function backState(){
+  if (gotLetter && !freeMode) return 'fetch';
+  if (house){ if (isNight(new Date())) return 'sleep'; if (liveState().sick) return 'sad'; }
+  return 'idle';
+}
 let petDist = 0, petLast = null, petTimer, petting = false;
 function petMove(x, y){
   if (exercising) return;
@@ -511,7 +558,7 @@ function petMove(x, y){
   if (petLast) petDist += Math.hypot(x - petLast[0], y - petLast[1]);
   petLast = [x, y];
   if (!petting && petDist > 160){
-    petting = true; clearTimeout(idleTimer); setState('pet');
+    petting = true; clearTimeout(idleTimer); setState('pet'); if (house) houseAct('elus');
     say(['Purrr~ enak banget', 'Hehe geli', 'Lagi dong, lagi', 'Purr... aku jadi ngantuk'][Math.floor(Math.random()*4)]);
   }
   clearTimeout(petTimer);
@@ -529,6 +576,7 @@ $('feedBtn').addEventListener('click', () => {
   if (exercising) return;
   clearTimeout(idleTimer); clearTimeout(eatTimer); fed++;
   $('feedBtn').disabled = true; setTimeout(() => { if (!exercising) $('feedBtn').disabled = false; }, 1200);   // cegah klik beruntun
+  if (house) houseAct('makan');
   meals++;
   const gain = meals >= 4 && fat < 4;   // tiap 4x makan, naik 1 tingkat gendut
   if (gain){ meals = 0; fat = Math.min(4, fat + 1); }
@@ -597,10 +645,11 @@ let meals = 0, exercising = false, reps = 0, armed = false, gymTimer;
 const REPS = 5;
 const fatKey = () => 'gendut_' + catKey;
 function loadFat(){
+  if (house){ const s = liveState(); fat = s.fat || 0; meals = s.meals || 0; fatCur = fat; renderWeight(); return; }
   try { const d = JSON.parse(localStorage.getItem(fatKey()) || '{}'); fat = Math.max(0, Math.min(4, Math.round(d.fat || 0))); meals = Math.max(0, Math.min(3, d.meals || 0)); } catch(e){ fat = 0; meals = 0; }
   fatCur = fat; renderWeight();
 }
-function saveFat(){ try { localStorage.setItem(fatKey(), JSON.stringify({fat, meals})); } catch(e){} renderWeight(); }
+function saveFat(){ if (house){ houseAct('berat'); renderWeight(); return; } try { localStorage.setItem(fatKey(), JSON.stringify({fat, meals})); } catch(e){} renderWeight(); }
 function renderWeight(){
   fat = Math.max(0, Math.min(4, fat));
   const lbl = ['Ideal', 'Agak berisi', 'Gembul', 'Bulet', 'Bulet banget'][fat];
@@ -644,7 +693,7 @@ function doRep(){
   if (reps < REPS){
     say(ex.count[reps - 1] + `  (${reps}/${REPS})`);
   } else {
-    exercising = false; fat = Math.max(0, fat - 1); meals = 0; saveFat();
+    exercising = false; fat = Math.max(0, fat - 1); meals = 0; saveFat(); if (house) houseAct('olahraga');
     $('repBtn').classList.add('hidden'); $('feedBtn').disabled = false; $('feather').classList.add('hidden');
     setState('peace');
     say(fat === 0 ? 'Yeay, badanku ideal lagi! Makasih ya' : 'Huff… turun satu tingkat! Olahraga lagi yuk');
@@ -670,6 +719,7 @@ function exerciseMove(x, y){
   }
 }
 $('gymBtn').addEventListener('click', () => {
+  if (house && liveState().sick){ say('Aku lagi sakit… kasih obat dulu ya'); return; }
   if (fat > 0) $('gymBox').classList.remove('hidden');
   else { clearTimeout(idleTimer); setState('love'); say('Aku masih ideal kok. Kasih makan dulu, baru olahraga'); idleTimer = setTimeout(() => setState(backState()), 2600); }
 });
@@ -677,6 +727,191 @@ $('guideBtn').addEventListener('click', () => $('guideBox').classList.remove('hi
 $('guideClose').addEventListener('click', () => $('guideBox').classList.add('hidden'));
 $('repBtn').addEventListener('click', () => { if (ex === EX.bulu) handSeen = 0; doRep(); });
 
+
+/* ================= RAWAT BERDUA (kucing bersama, waktu asli) ================= */
+let house = null;            // {id, cat_key, cat_name, state, log}
+let player = '';
+const HOUR = 3.6e6;
+const clamp = v => Math.max(0, Math.min(100, v));
+const isNight = d => { const h = d.getHours(); return h >= 22 || h < 5; };   // jam tidur kucing: 22.00–05.00
+const NEW_STATE = () => ({ts: Date.now(), hunger: 80, clean: 100, energy: 80, fun: 80, health: 100, poops: 0, sick: false, nextPoop: null, lastNap: 0, fat: 0, meals: 0});
+
+// hitung kondisi kucing dari waktu terakhir sampai sekarang (berjalan walau web ditutup)
+function simulate(st, now = Date.now()){
+  const s = {...NEW_STATE(), ...st};
+  let t = Math.max(s.ts, now - 14*24*HOUR);
+  while (t < now){
+    const step = Math.min(10*60*1000, now - t), h = step / HOUR, night = isNight(new Date(t + step/2));
+    if (s.nextPoop && t + step >= s.nextPoop){ s.poops = Math.min(5, s.poops + 1); s.nextPoop = null; }
+    s.hunger = clamp(s.hunger - 6.25*h);                                 // habis ±16 jam
+    s.energy = clamp(s.energy + (night ? 12 : -4)*h);                    // malam tidur, siang capek
+    s.fun    = clamp(s.fun - (night ? 2 : 6)*h);                         // bosan ±16 jam
+    s.clean  = clamp(s.clean - (2 + 3*s.poops)*h);                       // makin cepat kotor kalau ada pup
+    const bad = s.hunger < 10 || s.clean < 15 || s.poops >= 3 || s.energy < 5;
+    s.health = clamp(s.health + (bad ? -4 : s.sick ? -1 : 3)*h);
+    if (s.health < 40) s.sick = true;                                    // mode agak serius: bisa sakit
+    t += step;
+  }
+  s.ts = now;
+  return s;
+}
+const liveState = () => house ? simulate(house.state) : null;
+
+/* ---------- penyimpanan: Supabase, atau mode uji di browser ini ---------- */
+let sb = null;
+async function db(){
+  if (!SUPABASE_URL) return null;
+  if (!sb){ const {createClient} = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'); sb = createClient(SUPABASE_URL, SUPABASE_KEY); }
+  return sb;
+}
+async function dbGet(id){
+  const c = await db();
+  if (!c){ try { return JSON.parse(localStorage.getItem('rumah_' + id)); } catch(e){ return null; } }
+  const {data, error} = await c.from('rumah').select('*').eq('id', id).maybeSingle();
+  if (error) throw error; return data;
+}
+async function dbSave(row, isNew = false){
+  const c = await db();
+  if (!c){ localStorage.setItem('rumah_' + row.id, JSON.stringify(row)); return; }
+  const q = isNew ? c.from('rumah').insert(row) : c.from('rumah').update({state: row.state, log: row.log, updated_at: new Date().toISOString()}).eq('id', row.id);
+  const {error} = await q; if (error) throw error;
+}
+async function dbWatch(id, cb){
+  const c = await db();
+  if (!c){ addEventListener('storage', e => { if (e.key === 'rumah_' + id && e.newValue) cb(JSON.parse(e.newValue)); }); return; }
+  c.channel('rumah-' + id).on('postgres_changes', {event: 'UPDATE', schema: 'public', table: 'rumah', filter: `id=eq.${id}`}, p => cb(p.new)).subscribe();
+  setInterval(async () => { try { const r = await dbGet(id); if (r) cb(r); } catch(e){} }, 60000);   // cadangan kalau realtime putus
+}
+
+/* ---------- aksi merawat ---------- */
+let saveQueue = Promise.resolve();
+const ACT = {
+  makan:    s => { s.hunger = clamp(s.hunger + 35); if (!s.nextPoop) s.nextPoop = Date.now() + 3.5*HOUR; return 'ngasih makan'; },
+  mandi:    s => { s.clean = 100; s.fun = clamp(s.fun - 8); return 'mandiin'; },
+  bersih:   s => { s.poops = Math.max(0, s.poops - 1); s.clean = clamp(s.clean + 5); return 'bersihin pup'; },
+  obat:     s => { s.sick = false; s.health = Math.max(s.health, 60); return 'ngasih obat'; },
+  tidur:    s => { s.energy = clamp(s.energy + 30); s.lastNap = Date.now(); return 'nidurin'; },
+  olahraga: s => { s.fun = clamp(s.fun + 25); s.energy = clamp(s.energy - 15); return 'ngajak olahraga'; },
+  elus:     s => { s.fun = clamp(s.fun + 5); return 'ngelus'; },
+  berat:    s => null
+};
+let lastPetLog = 0;
+function houseAct(type){
+  if (!house) return;
+  const s = liveState();
+  const text = ACT[type](s);
+  s.fat = fat; s.meals = meals;
+  house.state = s;
+  if (text && !(type === 'elus' && Date.now() - lastPetLog < 10*60*1000)){
+    if (type === 'elus') lastPetLog = Date.now();
+    house.log = [{w: player, a: text, t: Date.now()}, ...(house.log || [])].slice(0, 10);
+  }
+  renderHouse();
+  const row = {...house};
+  saveQueue = saveQueue.then(() => dbSave(row)).catch(e => { console.warn(e); say('Gagal nyimpen, cek internet ya'); });
+}
+
+/* ---------- tampilan ---------- */
+const BARS = [['hunger', '🍗', 'Kenyang'], ['clean', '🛁', 'Bersih'], ['energy', '⚡', 'Energi'], ['fun', '🎾', 'Senang'], ['health', '❤️', 'Sehat']];
+$('bars').innerHTML = BARS.map(([k, i, l]) => `<div class="bar" id="bar-${k}"><span>${i} ${l}</span><i><b></b></i></div>`).join('');
+function ago(t){ const m = Math.round((Date.now() - t)/60000); return m < 1 ? 'baru aja' : m < 60 ? m + ' menit lalu' : m < 1440 ? Math.round(m/60) + ' jam lalu' : Math.round(m/1440) + ' hari lalu'; }
+let lastMood = 0, moodShown = '';
+function renderHouse(){
+  if (!house) return;
+  const s = liveState();
+  for (const [k] of BARS){
+    const el = $('bar-' + k), v = Math.round(s[k]);
+    el.querySelector('b').style.width = v + '%';
+    el.className = 'bar' + (v < 25 ? ' low' : v < 50 ? ' mid' : '');
+  }
+  $('medBtn').classList.toggle('hidden', !s.sick);
+  const night = isNight(new Date());
+  document.body.classList.toggle('malam', night);
+  $('napBtn').disabled = night || Date.now() - (s.lastNap || 0) < HOUR;
+  // pup di lantai
+  const P = [[14, 82], [80, 86], [26, 92], [70, 94], [48, 97]];
+  $('poops').innerHTML = '';
+  for (let i = 0; i < s.poops; i++){
+    const b = document.createElement('button'); b.className = 'poop'; b.textContent = '💩'; b.title = 'Bersihin';
+    b.style.left = P[i][0] + '%'; b.style.top = P[i][1] + '%';
+    b.addEventListener('click', () => { b.textContent = '✨'; b.disabled = true; setTimeout(() => houseAct('bersih'), 250); say(['Makasih udah dibersihin', 'Hehe maaf ya…', 'Wangi lagi deh'][Math.floor(Math.random()*3)]); });
+    $('poops').append(b);
+  }
+  // catatan siapa yang merawat
+  $('hlog').innerHTML = '';
+  (house.log || []).slice(0, 4).forEach(l => {
+    const li = document.createElement('li');
+    const b = document.createElement('b'); b.textContent = l.w || 'Seseorang';
+    li.append(b, ` ${l.a} · ${ago(l.t)}`);
+    $('hlog').append(li);
+  });
+  // fat ikut data rumah (kecuali sedang diubah lokal)
+  if (!exercising && (s.fat !== fat || s.meals !== meals)){ fat = s.fat || 0; meals = s.meals || 0; renderWeight(); }
+  // kucing bilang apa yang dia butuhkan (kalau sedang santai)
+  const idle = ['idle', 'sad', 'sleep'].includes(state);
+  if (idle && Date.now() - lastMood > 20000){
+    let m = '';
+    if (night) m = 'Zzz… (udah malam, aku bobo dulu)';
+    else if (s.sick) m = 'Aku nggak enak badan… 🤒 kasih obat dong';
+    else if (s.poops > 0) m = 'Ada pup tuh… bersihin dong 🙈';
+    else if (s.hunger < 30) m = 'Aku laperrr…';
+    else if (s.clean < 30) m = 'Badanku bau nih, mandiin dong';
+    else if (s.energy < 25) m = 'Ngantuk banget…';
+    else if (s.fun < 30) m = 'Bosen… main yuk';
+    if (m && m !== moodShown){ say(m); moodShown = m; lastMood = Date.now(); }
+    const want = backState();
+    if (state !== want && !petting) setState(want);
+  }
+}
+setInterval(renderHouse, 15000);
+
+/* ---------- masuk / bikin rumah ---------- */
+const makeCode = n => (n.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'KUCING') + '-' + Math.floor(1000 + Math.random()*9000);
+async function joinHouse(){
+  player = $('playerIn').value.trim() || 'Aku';
+  const code = $('houseIn').value.trim().toUpperCase();
+  let row;
+  if (code){
+    row = await dbGet(code);
+    if (!row) throw new Error('Kode rumah nggak ketemu. Cek lagi ya.');
+  } else {
+    if (!cat) throw new Error('Pilih kucingnya dulu buat rumah baru.');
+    row = {id: makeCode($('nameIn').value.trim() || cat.saran), cat_key: catKey, cat_name: $('nameIn').value.trim() || cat.saran,
+           state: {...NEW_STATE(), fat, meals}, log: [{w: player, a: 'bikin rumah', t: Date.now()}]};
+    await dbSave(row, true);
+  }
+  house = row; cat = CATS[row.cat_key]; catKey = row.cat_key; $('nameIn').value = row.cat_name;
+  Object.values(cat.p).forEach(id => { const i = new Image(); i.src = img(id); });
+  curPose = ''; showPose('diam', true);
+  try { localStorage.setItem('rumahKu', JSON.stringify({id: row.id, player})); } catch(e){}
+  $('hCode').textContent = row.id;
+  $('house').classList.remove('hidden');
+  if (!SUPABASE_URL) $('hDemo').classList.remove('hidden');
+  dbWatch(row.id, r => { house = r; renderHouse(); });
+  renderHouse();
+}
+$('copyCode').addEventListener('click', async () => { try { await navigator.clipboard.writeText(house.id); $('copyCode').textContent = 'Tersalin ✓'; } catch(e){ $('copyCode').textContent = house.id; } setTimeout(() => $('copyCode').textContent = 'Salin kode', 1800); });
+$('bathBtn').addEventListener('click', () => { if (exercising) return; clearTimeout(idleTimer); setState('wave'); say('Brrr dingin! Tapi wangi deh'); houseAct('mandi'); idleTimer = setTimeout(() => setState(backState()), 2400); });
+$('napBtn').addEventListener('click', () => { if (exercising) return; clearTimeout(idleTimer); setState('sleep'); say('Bobo siang dulu ya… zzz'); houseAct('tidur'); idleTimer = setTimeout(() => setState(backState()), 4000); });
+$('medBtn').addEventListener('click', () => { clearTimeout(idleTimer); setState('love'); say('Pahit… tapi makasih ya, udah mendingan'); houseAct('obat'); idleTimer = setTimeout(() => setState(backState()), 2600); });
+
+// pilihan mode di layar awal
+let mode = 'solo';
+document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.m;
+  document.querySelectorAll('.modes button').forEach(x => x.classList.toggle('on', x === b));
+  $('duoBox').classList.toggle('hidden', mode !== 'duo');
+  updateStartBtn();
+}));
+$('houseIn').addEventListener('input', updateStartBtn);
+function updateStartBtn(){
+  const joining = mode === 'duo' && $('houseIn').value.trim();
+  if (!cat && !joining){ startBtn.disabled = true; startBtn.textContent = 'Pilih kucing dulu'; return; }
+  if (!modelReady && !modelFailed){ startBtn.disabled = true; startBtn.textContent = 'Menyiapkan kamera…'; return; }
+  startBtn.disabled = false;
+  startBtn.textContent = mode === 'duo' ? (joining ? 'Masuk rumah' : 'Bikin rumah baru') : (modelReady ? 'Mulai' : 'Main pakai tombol aja');
+}
+try { const r = JSON.parse(localStorage.getItem('rumahKu') || 'null'); if (r){ $('houseIn').value = r.id; $('playerIn').value = r.player || ''; } } catch(e){}
 
 /* ---------- MediaPipe ---------- */
 const startBtn = $('startBtn');
@@ -690,10 +925,15 @@ let rec, modelReady = false, modelFailed = false, running = false;
       runningMode:"VIDEO", numHands:1});
     modelReady = true;
   }catch(err){ console.warn('MediaPipe tidak bisa dimuat:', err); modelFailed = true; }
-  if (cat){ startBtn.disabled = false; startBtn.textContent = modelReady ? 'Mulai' : 'Main pakai tombol aja'; }
+  updateStartBtn();
 })();
 
 startBtn.addEventListener('click', async () => {
+  if (mode === 'duo' && !house){
+    startBtn.disabled = true; startBtn.textContent = 'Nyambung ke rumah…'; $('startErr').classList.add('hidden');
+    try { await joinHouse(); }
+    catch(e){ console.warn(e); $('startErr').textContent = e.message || 'Gagal nyambung. Cek internet ya.'; $('startErr').classList.remove('hidden'); updateStartBtn(); return; }
+  }
   catName = $('nameIn').value.trim() || cat.saran;
   try { localStorage.setItem('namaKucing', catName); } catch(e){}
   $('nametag').textContent = catName; $('nametag').classList.remove('hidden');
