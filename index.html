@@ -165,6 +165,9 @@ body.duo .catbox{pointer-events:none}
 .catbox .hit{display:none}
 body.duo .catbox .hit{display:block;position:absolute;left:24%;right:24%;top:12%;bottom:4%;border-radius:45%;pointer-events:auto;z-index:3}
 body.duo .catbox.hid{opacity:0;pointer-events:none}
+.peek{position:absolute;left:10.4%;top:60%;width:9.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;border:0;padding:0;background:#3b2418;cursor:pointer;z-index:3;box-shadow:inset 0 4px 6px rgba(0,0,0,.45)}
+.peek img{position:absolute;left:50%;width:150%;bottom:-135%;transform:translateX(-50%);transition:bottom .45s cubic-bezier(.3,1.4,.5,1)}
+.peek.up img{bottom:-58%}
 body.duo .catbox.drag{transition:none;cursor:grabbing;z-index:4}
 body.duo .catbox.drag .floor{opacity:.35;transform:translateX(-50%) translateY(40%) scale(.8)}
 body.duo .catbox .ball{transition:transform .25s}
@@ -421,7 +424,8 @@ body.duo .toy{display:block}
 .tapdot{position:absolute;width:30px;height:12px;border:3px solid rgba(255,255,255,.95);border-radius:50%;pointer-events:none;z-index:1;animation:tapdot .6s ease-out forwards}
 @keyframes tapdot{from{opacity:1;transform:translate(-50%,-50%) scale(.4)}to{opacity:0;transform:translate(-50%,-50%) scale(1.7)}}
 body.duo .ball{background:none;box-shadow:none;border-radius:0;overflow:visible}
-body.duo .catbox img{mix-blend-mode:normal}
+body.duo .catbox img{mix-blend-mode:normal;transition:opacity .12s ease}
+body.duo .catbox img.fast{transition:none}
 body.duo .floor{display:block;position:absolute;left:50%;bottom:3%;width:58%;height:10%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(70,38,18,.42) 0%,rgba(70,38,18,.18) 45%,rgba(70,38,18,0) 72%);pointer-events:none}
 body.duo .bubble{top:4%}
 .game{padding:16px}
@@ -449,6 +453,7 @@ body.duo .bubble{top:4%}
     <div class="visits" id="visits"></div>
     <div class="garden" id="garden"></div>
     <div class="mirror hidden" id="mirror"><img alt=""></div>
+    <button class="peek hidden" id="peek" aria-label="Eko ngumpet"><img src="" alt="" draggable="false"></button>
     <div class="cab" id="cab"><div class="cabIn drawer"></div><div class="cabIn d1"></div><div class="cabIn d2"><span id="cabItem"></span></div><div class="cabDoor drawer"></div><div class="cabDoor d1"></div><div class="cabDoor d2a"></div><div class="cabDoor d2b"></div></div>
     <div class="askBox hidden" id="askBox"></div>
     <button class="holdChip hidden" id="holdChip"></button>
@@ -494,7 +499,7 @@ body.duo .bubble{top:4%}
     <div class="actions">
       <button class="act" id="feedAct"><span>🍗</span>Makan</button>
       <button class="act" id="bathBtn"><span>🛁</span>Mandi</button>
-      <button class="act" id="playAct"><span>🎾</span>Main</button>
+      <button class="act" id="playAct"><span>🏋️</span>Olahraga</button>
       <button class="act" id="napBtn"><span>😴</span>Tidur</button>
       <button class="act" id="cleanAct"><span>🧹</span>Bersihin</button>
       <button class="act" id="medBtn"><span>💊</span>Obat</button>
@@ -850,6 +855,10 @@ const img = id => id.startsWith('http') ? id : `${BASE}${id}-0.png`;
 const M6 = "https://media.flora.ai/node-inputs/2026/12/6/px7dvp0rvqd75q505pnqzd98nn8jhmbc/gen-";
 const G7 = "https://media.flora.ai/node-inputs/2026/12/7/px7bv181crjv66jqtxx589w6vn8kncdq/gen-";
 const ACC_PNG = "https://media.flora.ai/node-inputs/2026/12/7/anonymous/";
+const DUO_POSE = {anak: {garukA: ACC_PNG+'3a5c30c2-4a83-41bb-9145-cbead0c8a92c.png', garukB: ACC_PNG+'f22b666c-b74a-42c3-9119-27478a81c6b8.png', tangkap: ACC_PNG+'f4048363-bbf1-46dc-b1ac-d846e8e4f89d.png', gigi: ACC_PNG+'c6f5bb20-2e97-48eb-a899-cc4ee5ada1ed.png', kepala: ACC_PNG+'4318da93-b497-4952-bd92-f3b17e17c456.png'},
+  remaja: {garukA: ACC_PNG+'1aa060c2-66f3-4b21-8c99-4446e6de7cbd.png', garukB: ACC_PNG+'01d5ab6e-3b46-4068-8add-ebfa3bb6e8a5.png', tangkap: ACC_PNG+'29440efe-7ef5-41ca-8577-b2dd18e57a6a.png', gigi: ACC_PNG+'016c3e61-b4ff-48d0-98f7-8b5959a34adf.png', kepala: ACC_PNG+'b4bdce17-d58d-49d7-8b7e-2b20de456f8a.png'},
+  dewasa: {garukA: ACC_PNG+'a10598cd-cf4a-458a-ab7b-7431c1b81b57.png', garukB: ACC_PNG+'d2d4ecef-587b-4e89-845f-0ed81d40eaa7.png', tangkap: ACC_PNG+'bebc27bc-f3fe-41e5-ac89-762187fada6d.png', gigi: ACC_PNG+'5dbb16bb-97b2-4f00-b87e-1a5e587d6981.png', kepala: ACC_PNG+'bc7e798e-11f3-43c4-891b-da6168c4e8e8.png'}};
+const duoPose = p => house && catKey === 'mujair' ? DUO_POSE[stageOf(liveState())]?.[p] : '';
 const ROOM = G7 + "m174j6q01mhcntjpq0ys7wtysd8kn69e-0.png";   // kamar: kasur kiri, mangkuk kanan
 const STAGE_POSES = {
   remaja: {diam: G7+'m1733r8r1qrv18c4b8nhezh70d8kneqe-0.png', kedip: G7+'m17a3s42znzw1dg9trtbv85r2h8knbgj-0.png', lapar: G7+'m17980eymd4h2ffqpkfgs7zyp98km2v6-0.png', kotor: G7+'m1771rc5a9422yc3c4w7mmbfj18kmtbp-0.png', ngantuk: G7+'m178ng40kp8s1n6prbcpfca5gd8km9k8-0.png', bosan: G7+'m174vth5wnj2z0150550hpzfd58kmy7n-0.png', sakit: G7+'m17a6nrrtryvfx25p0j3k11k1x8kmree-0.png', tidur: G7+'m17ea8xb5dc2pdhcpvr99dyehh8kn1zr-0.png', makan: G7+'m17dksfh78sm5d14z2pafgr3td8kn4wx-0.png'},
@@ -921,8 +930,9 @@ $('pick').addEventListener('click', e => {
 let front = $('imgA'), back = $('imgB'), curPose = '';
 function showPose(pose, fast = false){
   if (!cat) return;
-  if (!cat.p[pose]) pose = 'diam';
+  if (!cat.p[pose] && !duoPose(pose)) pose = 'diam';
   if (pose === curPose) return;
+  if (/[AB]$/.test(pose) && /[AB]$/.test(curPose || '')) fast = true;   // frame animasi: ganti langsung, biar nggak dobel
   const was = curPose; curPose = pose;
   if (house) placeFor(pose, was);   // tidur di kasur, makan di mangkuk
   const src = poseSrc(pose);
@@ -1574,7 +1584,7 @@ const stageEl = document.querySelector('.stage');
 // area = bagian gambar yang bisa di-tap: [kiri, kanan, atas, bawah] dalam %
 const ROOMS = {
   kamar: {n: 'Kamar', e: '🛏️', bg: ROOM, floor: 60,
-    places: {bed: {x: 22.5, b: 36, w: 40}, bowl: {x: 73, b: 29, w: 40}, post: {x: 27, b: 4, w: 54}},
+    places: {bed: {x: 22.5, b: 36, w: 40}, bowl: {x: 73, b: 29, w: 40}, post: {x: 31, b: 4, w: 50}},
     area: {bed: [2, 43, 40, 66], bowl: [66, 99, 50, 63], post: [0, 20, 66, 100], window: [32, 68, 7, 36], shelf: [70, 94, 10, 22], mobile: [74, 87, 23, 42], frames: [9, 28, 16, 30], bunting: [0, 27, 5, 16]}},
   makan: {n: 'Ruang makan', e: '🍽️', bg: G7 + 'm17c76vjykt48w0386j2jaq77s8kmhd8-0.png', floor: 65,
     places: {bowl: {x: 77, b: 29, w: 38}, fridge: {x: 30, b: 25, w: 40}},
@@ -1621,6 +1631,7 @@ function goPlace(k){
 }
 // pindah ruangan (kucing ikut kamu)
 function goRoom(r, auto){
+  if (hiding) $('peek').classList.add('hidden');
   if (!ROOMS[r] || r === room) return 0;
   const keys = Object.keys(ROOMS), dir = keys.indexOf(r) > keys.indexOf(room) ? 1 : -1;
   room = r;
@@ -1814,7 +1825,7 @@ $('toy').addEventListener('click', e => {
   setTimeout(() => {
     const ms = walkTo(x + (x > pos.x ? -6 : 6), 100 - y - 1);
     setTimeout(() => {
-      vel.y -= 320; showFor('peace', 1400, pick(['Dapet! 😼', 'Hap! Lagi dong', 'Bolanya punyaku', 'Sekali lagi!']));
+      box.classList.toggle('flip', x > pos.x); vel.y -= 420; showFor(kidPose('tangkap', 'kedip'), 1100, pick(['Hap! Dapet! 😼', 'Tangkep! Lagi dong', 'Bolanya punyaku', 'Sekali lagi!']));
       chases++; houseAct('bola');
       const t = $('toy'); t.style.visibility = 'hidden'; showHeld(t.querySelector('img').src, 1800);
       setTimeout(() => { t.style.transition = 'none'; t.style.left = (pos.x + (box.classList.contains('flip') ? 12 : -12)) + '%'; t.style.top = (97 - pos.b) + '%'; t.style.visibility = ''; void t.offsetWidth; t.style.transition = ''; }, 1800);
@@ -1867,7 +1878,7 @@ function renderDecor(s){
   $('glow').classList.toggle('on', on.includes('lampu') && room === 'kamar');
   $('wall').style.display = w && room === 'kamar' ? 'block' : 'none'; if (w) $('wall').style.backgroundColor = w.wall;
 }
-const kidPose = (p, alt = 'kedip') => stageOf(liveState()) === 'anak' ? p : alt;   // pose khusus anak kucing
+const kidPose = (p, alt = 'kedip') => stageOf(liveState()) === 'anak' || duoPose(p) ? p : alt;   // pose khusus anak kucing
 
 // cakaran: kucing nyakar
 let scratching = false;
@@ -1876,9 +1887,10 @@ function scratch(){
   if (liveState().sick){ say('Lagi sakit, nyakarnya nanti aja'); return; }
   scratching = true; autoPlace = 'kamar:post';
   const ms = goPlace('post');
+  setTimeout(() => box.classList.remove('flip'), ms);
   setTimeout(() => {
     let i = 0; say(pick(['Kruk kruk kruk 🐾', 'Kukuku tajam', 'Ini tempat favoritku']));
-    const iv = setInterval(() => { showPoseName = kidPose(i++ % 2 ? 'garukB' : 'garukA', i % 2 ? 'kedip' : 'diam'); setState('show'); clearTimeout(showTimer); vel.r += 30; }, 280);
+    const iv = setInterval(() => { showPoseName = kidPose(i++ % 2 ? 'garukB' : 'garukA', i % 2 ? 'kedip' : 'diam'); setState('show'); clearTimeout(showTimer); }, 300);
     setTimeout(() => { clearInterval(iv); scratching = false; houseAct('cakar'); setState(backState()); autoPlace = ''; walkTo(45, 6); }, 2600);
   }, ms);
 }
@@ -2410,12 +2422,23 @@ function hideSeek(){
   const ms = walkTo(22, 100 - 74);
   say('Aku ngumpet ya… cari aku! 🙈');
   setTimeout(() => {
+    if (room !== 'main'){ hiding = false; return; }
     box.classList.add('hid');
-    setTimeout(() => {
-      box.classList.remove('hid'); vel.y -= 450; meow(1.25); hiding = false;
-      showFor(kidPose('peace', 'kedip'), 1600, pick(['Ciluk… BA! 😸', 'Ketahuan deh!', 'Kamu nggak nemu aku kan? Hehe']));
-      houseAct('elus');
-    }, 2500);
+    const pk = $('peek'), im = pk.querySelector('img');
+    im.src = duoPose('kepala') || poseSrc('kedip');
+    pk.classList.remove('hidden', 'up');
+    let n = 0; const bob = setInterval(() => { pk.classList.toggle('up', n++ % 3 === 1); }, 700);   // kepalanya nongol-ngumpet
+    const found = () => {
+      clearInterval(bob); clearTimeout(tm); pk.onclick = null;
+      pk.classList.add('up'); squeak();
+      setTimeout(() => {
+        pk.classList.add('hidden'); box.classList.remove('hid'); vel.y -= 450; meow(1.25); hiding = false;
+        showFor(kidPose('peace', 'kedip'), 1600, pick(['Ciluk… BA! 😸', 'Ketahuan deh!', 'Yah, kok cepet nemunya']));
+        houseAct('elus');
+      }, 450);
+    };
+    pk.onclick = e => { e.stopPropagation(); found(); };
+    const tm = setTimeout(found, 6000);
   }, ms);
 }
 
@@ -2862,12 +2885,9 @@ function lookMirror(){
   const ms = goPlace('sink');
   setTimeout(() => {
     if (room !== 'mandi') return;
-    const m = $('mirror'), im = m.querySelector('img');
-    im.src = poseSrc(curPose && !['tidur', 'mandi'].includes(curPose) ? curPose : 'diam');
-    m.classList.remove('hidden'); box.classList.remove('flip');
-    say(pick(['Ngaca dulu… cakep juga aku 😼', 'Siapa kucing paling lucu? Aku dong', 'Kumisku udah rapi belum?', 'Eh, ada kucing ganteng di cermin 😳']));
-    clearTimeout(mirrorTimer); mirrorTimer = setTimeout(() => m.classList.add('hidden'), 4000);
-    setTimeout(() => { if (room === 'mandi' && !busy()) openGroom(); }, 900);
+    box.classList.add('flip');
+    say(pick(['Ngaca dulu ah 😼', 'Dandan dulu yuk', 'Kumisku udah rapi belum?']));
+    setTimeout(() => { if (room === 'mandi' && !busy()) openGroom(); }, 350);
   }, ms);
 }
 let cabTimer;
@@ -2912,7 +2932,7 @@ function preloadAll(){
   Object.values(PETS).forEach(d => Object.values(d.p).forEach(u => urls.add(u)));
   Object.values(PLANTS).forEach(d => Object.values(d.img).forEach(u => urls.add(u)));
   Object.values(ACCS).forEach(a => urls.add(a.img)); Object.values(CLOTHES).forEach(c => urls.add(c.img));
-  Object.values(GUEST).forEach(g => urls.add(g.img)); Object.values(FOODS).forEach(f => urls.add(f.img)); Object.values(STORE_BG).forEach(u => urls.add(u)); Object.values(GTOOLS).forEach(t => urls.add(t.img)); Object.values(HELD_IMG).forEach(u => urls.add(u)); ['https://media.flora.ai/node-inputs/2026/12/7/anonymous/11bff3c2-39d7-4f85-ae6b-88bd3ae870b4.png','https://media.flora.ai/node-inputs/2026/12/7/anonymous/439e44e1-c9b7-4c2c-b395-eda530b5ad2f.png'].forEach(u => urls.add(u));
+  Object.values(GUEST).forEach(g => urls.add(g.img)); Object.values(FOODS).forEach(f => urls.add(f.img)); Object.values(STORE_BG).forEach(u => urls.add(u)); Object.values(GTOOLS).forEach(t => urls.add(t.img)); Object.values(HELD_IMG).forEach(u => urls.add(u)); Object.values(DUO_POSE).forEach(o => Object.values(o).forEach(u => urls.add(u))); ['https://media.flora.ai/node-inputs/2026/12/7/anonymous/11bff3c2-39d7-4f85-ae6b-88bd3ae870b4.png','https://media.flora.ai/node-inputs/2026/12/7/anonymous/439e44e1-c9b7-4c2c-b395-eda530b5ad2f.png'].forEach(u => urls.add(u));
   const list = [...urls].filter(Boolean); let i = 0;
   const next = () => { for (let k = 0; k < 4 && i < list.length; k++, i++){ const im = new Image(); im.decoding = 'async'; im.src = list[i]; } if (i < list.length) setTimeout(next, 250); };
   next();
@@ -2985,8 +3005,9 @@ function gRub(e){
   if (!GR || !GR.tool) return;
   const r = $('gMirror').getBoundingClientRect(), x = (e.clientX - r.left)/r.width*100, y = (e.clientY - r.top)/r.height*100;
   const t = $('gTool'); t.classList.remove('hidden'); t.style.left = x + '%'; t.style.top = y + '%';
-  t.classList.add('scrub'); clearTimeout(GR.sT); GR.sT = setTimeout(() => { t.classList.remove('scrub'); if (GR && !['sabun'].includes(GR.tool) && !GR.foam) $('gCat').src = poseSrc('diam'); }, 260);
-  if ((GR.tool === 'sikat' && mouth0(x, y)) || (GR.tool === 'sisir' && y < 50)) $('gCat').src = poseSrc(kidPose('kedip', 'diam'));
+  t.classList.add('scrub'); clearTimeout(GR.sT); GR.sT = setTimeout(() => { t.classList.remove('scrub'); if (GR && !['sabun'].includes(GR.tool) && !GR.foam) $('gCat').src = poseSrc('diam'); }, 420);
+  if (GR.tool === 'sikat' && mouth0(x, y)) $('gCat').src = (duoPose('gigi') || poseSrc('kedip'));
+  else if (GR.tool === 'sisir' && y < 50) $('gCat').src = poseSrc('kedip');
   const d = GR.last ? Math.hypot(x - GR.last[0], y - GR.last[1]) : 0; GR.last = [x, y];
   if (d < 1.2) return;
   const face = x > 18 && x < 82 && y > 30 && y < 95, mouth = mouth0(x, y), head = x > 12 && x < 88 && y > 2 && y < 50;
@@ -3402,6 +3423,7 @@ const STAGE_ORDER = {anak: 0, remaja: 1, dewasa: 2};
 const STAGE_LBL = {anak: '🍼 Anak kucing', remaja: '🐱 Remaja', dewasa: '🐈 Dewasa'};
 function stageOf(s){ const d = dayCount(s); return d >= 21 ? 'dewasa' : d >= 7 ? 'remaja' : 'anak'; }
 function poseSrc(pose){
+  if (duoPose(pose)) return duoPose(pose);
   if (house && catKey === 'mujair'){
     const p = STAGE_POSES[stageOf(liveState())]?.[pose];
     if (p) return p;
