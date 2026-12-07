@@ -154,7 +154,16 @@ textarea.nameIn{resize:none;text-align:left}
 .badge b{display:block;font-size:13px}
 .badge .e{font-size:28px;display:block}
 .badge.lock{opacity:.35;filter:grayscale(1)}
-.acc{position:absolute;left:50%;top:15%;transform:translate(-50%,-50%) rotate(-8deg);font-size:clamp(34px,9vw,52px);z-index:2;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+.catbox .acc{position:absolute;inset:auto;left:var(--ax,50%);top:var(--at,22%);width:var(--aw,36%);height:auto;object-fit:contain;mix-blend-mode:normal;transform-origin:50% 50%;transform:translate(-50%,-50%) rotate(var(--ar,-6deg));z-index:2;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(60,30,10,.25));transition:top .3s,left .3s}
+.pick2 .accimg{display:block;width:92px;height:92px;object-fit:contain;margin:-10px auto -6px}
+.floor{display:none}
+body.duo{background:linear-gradient(#fff5ec,#ffe7d8)!important}
+body.duo .stage{flex:none;max-width:520px;aspect-ratio:4/5;min-height:0;max-height:66vh;margin-top:10px;border-radius:28px;overflow:hidden;background-color:#f3dcc4;background-size:cover;background-position:center bottom;background-repeat:no-repeat;box-shadow:0 14px 40px rgba(120,70,40,.22),inset 0 0 0 4px rgba(255,255,255,.55);align-items:flex-end}
+body.duo .catbox{width:min(84%,430px);margin-bottom:1%}
+body.duo .ball{background:none;box-shadow:none;border-radius:0;overflow:visible}
+body.duo .catbox img{mix-blend-mode:normal}
+body.duo .floor{display:block;position:absolute;left:50%;bottom:3%;width:58%;height:10%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(70,38,18,.42) 0%,rgba(70,38,18,.18) 45%,rgba(70,38,18,0) 72%);pointer-events:none}
+body.duo .bubble{top:4%}
 .game{padding:16px}
 .ghead{display:flex;justify-content:space-between;font-weight:700;font-size:16px;margin-bottom:8px}
 #gCanvas{width:100%;max-width:340px;aspect-ratio:340/420;border-radius:16px;background:linear-gradient(#cdeffd,#9fd8f2 70%,#f6e3c4 70%);touch-action:none;display:block;margin:0 auto}
@@ -173,6 +182,7 @@ textarea.nameIn{resize:none;text-align:left}
     <div class="bubble" id="bubble">Meong?</div>
     <div class="poops" id="poops"></div>
     <div class="catbox" id="catbox">
+      <div class="floor"></div>
       <div class="ball"><img id="imgA" alt="Kucing"><img id="imgB" alt="" style="opacity:0"></div>
       <div class="fx zzz" id="zzz"><span style="right:16%;top:22%;font-size:20px">z</span><span style="right:10%;top:13%;font-size:27px">z</span><span style="right:3%;top:3%;font-size:34px">Z</span></div>
       <div class="fx hearts" id="hearts"><span class="heart" style="left:10%;top:40%">♥</span><span class="heart" style="right:10%;top:34%">♥</span><span class="heart" style="left:46%;top:6%">♥</span></div>
@@ -180,7 +190,7 @@ textarea.nameIn{resize:none;text-align:left}
       <div class="fx purr" id="purr"><span style="left:12%;top:45%">purr~</span><span style="right:10%;top:38%">purr~</span></div>
       <div class="letterHit" id="letterHit" title="Buka surat"></div>
       <span class="feather hidden" id="feather">🪶</span>
-      <span class="acc hidden" id="acc"></span>
+      <img class="acc hidden" id="acc" alt="">
       <div class="nametag hidden" id="nametag"></div>
     </div>
   </div>
@@ -441,6 +451,12 @@ const CATS = {
   abu:    {nama:'Abu-putih', p:{diam:'m1713w3vnqre2jf0m0gf888jvh8keq58', kedip:'m17drtevakd378ncnv75h6h8kx8keypp', lambaiA:'m175tdp757kmvqws4hf75p88xn8keszm', lambaiB:'m178p0mj9np8sg688y9mbd0rcn8kfcm4', peace:'m171m2818knc9pwna2shzfc2fn8kfpke', tidur:'m179f3twfr6h6k8jshhw4wak258kfezc', love:'m177ssms6th83dr4f7tn2fn5dx8kf5m2', surat:'m1772b95mmt5ehtc4pdmje3yks8kep85', makan:M5+'m17786ctdk2psa1a35w9mhcy3n8kge55-0.png', barbelA:M5+'m177sy6g570s24pze856r0pf618kg40b-0.png', barbelB:M5+'m17341eenwdppfbvz0yng89sb58khabv-0.png', buluA:M5+'m175cphhxv8jaf31st83zwvp8h8kg8rk-0.png', buluB:M5+'m170apmbwsdw2trhbx3dx9xdjd8kgja2-0.png', garukA:M5+'m17e4apmsgmc0tyz9041ddr58s8khfbc-0.png', garukB:M5+'m17d945qdccpvygspm2tak34jh8kgeat-0.png', benangA:M5+'m1759q22229vd3hbyre3ss72ws8khx97-0.png', benangB:M5+'m171dgmm5kq2j5gkvqpprhyqg98kg9fw-0.png'}, saran:'Mochi'},
   mujair: {nama:'Mujair', p:{diam:'m17c7t848208jsw9sbreq54hfx8kfa2q', kedip:'m1706wmn29e1sbh96ytn6j14yh8kf037', lambaiA:'m1754fvy0s2fg6g7yd0ewc1a698kf5bz', lambaiB:'m1733karghc6qye299tcxzxk198ke5jr', peace:'m172309q5f79b0nnxcfb52fzeh8kfjzj', tidur:'m173zqa4h9wa00nhpp6vy0hn558kf307', love:'m177e9xjgatqwem4j93s1w7yg98ke4hk', surat:'m179ffrnsbbp8yqqt1dcrr7e2d8kfbnj', makan:M5+'m171qc4s1tncvs0hpj12x4b1q58kgs3a-0.png', barbelA:M5+'m174kb2bm4xx7mhk57s4qa3t298kg18n-0.png', barbelB:M5+'m17e0zrfp8t9gzdz9eyz81av658kgb3s-0.png', buluA:M5+'m170qvyv05tbsc0rmpxk40w5vn8kgf37-0.png', buluB:M5+'m17efae2na7natp9419g2x5n958kgw5b-0.png', garukA:M5+'m17fgahhg31y01yt70z5p1c3rs8khv9b-0.png', garukB:M5+'m178mxevkq1t48kgh1t4qn88a58kgpky-0.png', benangA:M5+'m171rp6wzs35hk5saq40pgz5p98khtg2-0.png', benangB:M5+'m17fcd28dyzq0dgazw1faxq37h8kgmpk-0.png', lapar:M6+'m1792v1hhzzsxvgj300hevervh8kj8xg-0.png', kotor:M6+'m1733xebwh0x81bnxs6zcb95kh8kkyvh-0.png', mandi:M6+'m178dfhrd1z56nnvs3ebyq8hf18kk1y6-0.png', sakit:M6+'m17fr5a7gpwb0bhaj16x5y8rfh8kjmcn-0.png', ngantuk:M6+'m1734bjgnkwh8w62nz43g97bpx8kk25p-0.png', bosan:M6+'m170znh8z1mpfva4e4a6q33hpn8kj85z-0.png', pup:M6+'m17dh5n9tnkys2dadh4we85qfd8kke74-0.png', obat:M6+'m177yy04rxnpe0ytsfpf2n3b418kjw7f-0.png'}, saran:'Belang'}
 };
+// versi tanpa latar (biar kucingnya beneran duduk di kamar, bukan di lingkaran putih)
+const NOBG = {"m17c7t848208jsw9sbreq54hfx8kfa2q": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/27f75c42-c38c-42a8-8b81-8e4fda96a924.png", "m1706wmn29e1sbh96ytn6j14yh8kf037": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/a5912cdf-149c-4851-9e2f-d36916bf5fc1.png", "m1754fvy0s2fg6g7yd0ewc1a698kf5bz": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/25e8c33d-bbf9-493b-aec9-7bd34b273aa9.png", "m1733karghc6qye299tcxzxk198ke5jr": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/a0da4645-520a-4954-950d-52dbe54450de.png", "m172309q5f79b0nnxcfb52fzeh8kfjzj": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/993ffa1d-0091-4ff5-ad02-4abbc87a2f88.png", "m173zqa4h9wa00nhpp6vy0hn558kf307": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/b56a23b1-6bc1-4f60-b819-adf0a1984e78.png", "m177e9xjgatqwem4j93s1w7yg98ke4hk": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/f64a3687-8528-4cc9-97ff-c28b835f5cef.png", "m179ffrnsbbp8yqqt1dcrr7e2d8kfbnj": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/793a82b8-7047-4605-ae44-78cd9dc33d37.png", "m171qc4s1tncvs0hpj12x4b1q58kgs3a": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/ddfa0f04-4a77-4abb-8665-a2bfd073b3b4.png", "m174kb2bm4xx7mhk57s4qa3t298kg18n": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/95351078-5d5b-4909-9970-2ee5da500828.png", "m17e0zrfp8t9gzdz9eyz81av658kgb3s": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/07117011-3454-44a9-8711-16492e10050a.png", "m170qvyv05tbsc0rmpxk40w5vn8kgf37": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/90a1f1d6-5fba-48c7-9cbd-322cd6b1a2bc.png", "m17efae2na7natp9419g2x5n958kgw5b": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/5238a44c-6e57-45cb-9024-895ed482e0c8.png", "m17fgahhg31y01yt70z5p1c3rs8khv9b": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/4b6fd9a5-014c-4720-b741-6093d1fc5bfb.png", "m178mxevkq1t48kgh1t4qn88a58kgpky": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/e3875190-ac20-4698-8186-15b7a465e947.png", "m171rp6wzs35hk5saq40pgz5p98khtg2": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/c3f0eb25-dabe-4caf-8e14-71dc2dd00ad3.png", "m17fcd28dyzq0dgazw1faxq37h8kgmpk": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/b6ebcc61-5f83-44f0-9235-df58cbd79c4d.png", "m1792v1hhzzsxvgj300hevervh8kj8xg": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/71eee364-1cab-4e61-a534-a84322e3259d.png", "m1733xebwh0x81bnxs6zcb95kh8kkyvh": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/37000037-a1a9-4a04-8fae-5464818d9ae8.png", "m178dfhrd1z56nnvs3ebyq8hf18kk1y6": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/68548023-54a6-42dc-bcfc-380a52f5f335.png", "m17fr5a7gpwb0bhaj16x5y8rfh8kjmcn": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/8a9ae45e-e7ed-4f8d-8b16-b9874c6a8af1.png", "m1734bjgnkwh8w62nz43g97bpx8kk25p": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/1f5329c7-5d04-48c0-9c6d-d0dc24ecab52.png", "m170znh8z1mpfva4e4a6q33hpn8kj85z": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/6c0f0069-319b-406e-8c7b-0a96be111f8a.png", "m17dh5n9tnkys2dadh4we85qfd8kke74": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/a379fb52-bc37-4309-af1d-d04184f4fad0.png", "m177yy04rxnpe0ytsfpf2n3b418kjw7f": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/49d9e050-5746-4e8f-a89c-7a52bc7b940c.png", "m1733r8r1qrv18c4b8nhezh70d8kneqe": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/520fe6db-ba7b-424a-a244-c08c826822c0.png", "m17a3s42znzw1dg9trtbv85r2h8knbgj": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/423ca626-9498-451e-84cd-5f2ea3712ec9.png", "m17980eymd4h2ffqpkfgs7zyp98km2v6": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/d06215db-2ac5-4ace-b779-2a4e4df502c4.png", "m1771rc5a9422yc3c4w7mmbfj18kmtbp": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/c0dbf606-f5f7-49a3-977e-8188c7bcaa58.png", "m178ng40kp8s1n6prbcpfca5gd8km9k8": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/a03a65fe-d1b1-40d4-97bd-741043e34072.png", "m174vth5wnj2z0150550hpzfd58kmy7n": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/bf40bdd9-e575-4a52-aa30-4cf43ecd8de0.png", "m17a6nrrtryvfx25p0j3k11k1x8kmree": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/0dbca3c6-123b-44d8-b87a-808f05fdeda6.png", "m17ea8xb5dc2pdhcpvr99dyehh8kn1zr": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/641a8ee8-f707-479a-b90e-f1118c29a7bd.png", "m17dksfh78sm5d14z2pafgr3td8kn4wx": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/329e97f8-7eff-4243-af01-6a102fb24d62.png", "m171qg2mdmk3fq19rhcmxnenjd8km7s2": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/8bcc898f-e537-4f8d-a291-91c1c873a586.png", "m175bgccdp2pj5kry1snkntn5n8km6dp": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/724ef270-d426-4796-abd7-552d216920ac.png", "m17c1x1png23xk8jt1ws2t3yt58kngbc": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/91409918-5367-46b0-864b-c132c89b81af.png", "m170gn3s3qxew2km6jpy3bekx18knysx": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/f6042bf8-f3d2-4acb-9ef1-482c103a6fe8.png", "m1788c37dk4z3dkyabjgndqyhh8kmvr2": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/0720e111-066a-49d9-96e1-61a0553b5899.png", "m17cr7kay7ad4fqfb4vs0npa918km6fn": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/4bf88887-5295-4a93-9dfa-0bf9aa68f76e.png", "m17ezqxntn4efw7g6mr4yth25x8kmkrr": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/1e162450-5f2c-4dea-b4fa-c17f05d191fb.png", "m17a6pcdxp7x17k5jqq6wbb3nx8kn085": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/78b1f72b-8227-490e-9785-3352aaad491b.png", "m1748p3s1fpga7abx99hae6dy18kmeh6": "https://media.flora.ai/node-inputs/2026/12/7/anonymous/5be4666c-858a-487c-a7c5-5f48292ab9ff.png"};
+const nobg = v => { const m = String(v).match(/m1[0-9a-z]{31}/); return (m && NOBG[m[0]]) || v; };
+for (const k in CATS.mujair.p) CATS.mujair.p[k] = nobg(CATS.mujair.p[k]);
+for (const st in STAGE_POSES) for (const k in STAGE_POSES[st]) STAGE_POSES[st][k] = nobg(STAGE_POSES[st][k]);
+
 
 const $ = id => document.getElementById(id);
 const bubble = $('bubble'), box = $('catbox');
@@ -1111,7 +1127,7 @@ function showFor(pose, ms, text){
 function enterDuo(){
   $('gameOpt').classList.remove('hidden');
   document.body.classList.add('duo');
-  document.body.style.backgroundImage = `linear-gradient(rgba(255,240,228,.35),rgba(255,240,228,.35)), url("${ROOM}")`;
+  document.querySelector('.stage').style.backgroundImage = `url("${ROOM}")`;
   $('title').textContent = `Rumah ${catName}`;
   $('sub').textContent = 'Dirawat bareng-bareng · tap nama buat ganti';
   $('leaveBtn').classList.remove('hidden');
@@ -1158,15 +1174,19 @@ const FOODS = {
   kue:     {e:'🎂', n:'Kue', c:25, hunger:30, fun:35, d:'Kenyang +30, senang +35'},
   sushi:   {e:'🍣', n:'Sushi', c:20, hunger:60, fun:20, d:'Kenyang +60, senang +20', need:'dewasa'}
 };
+const ACC_PNG = "https://media.flora.ai/node-inputs/2026/12/7/anonymous/";
+// gambar aksesoris (latar transparan) + posisinya di kepala: x/y = titik tengah (% kotak kucing), w = lebar, r = miring
 const ACCS = {
-  bunga:   {e:'🌸', n:'Bunga', c:15},
-  pita:    {e:'🎀', n:'Pita', c:20},
-  topi:    {e:'🧢', n:'Topi', c:30},
-  tophat:  {e:'🎩', n:'Topi tinggi', c:45},
-  mahkota: {e:'👑', n:'Mahkota', c:70},
-  headset: {e:'🎧', n:'Headphone', c:40, need:'remaja'},
-  toga:    {e:'🎓', n:'Toga', c:80, need:'dewasa'}
+  bunga:   {e:'🌸', n:'Bunga', c:15, img:ACC_PNG+'6dfe72f2-8f7b-4258-abe0-702726776430.png',   x:31, y:22, w:34, r:-14},
+  pita:    {e:'🎀', n:'Pita', c:20, img:ACC_PNG+'b1a2166c-c60c-4267-8df4-3a19639fb70f.png',     x:70, y:22, w:30, r:12},
+  topi:    {e:'🧢', n:'Topi', c:30, img:ACC_PNG+'30246810-cec7-480e-a32e-17d878d47b9d.png',     x:50, y:13, w:60, r:-6},
+  tophat:  {e:'🎩', n:'Topi tinggi', c:45, img:ACC_PNG+'aafc1064-8c13-4847-ad4d-ac85a54df625.png', x:50, y:7, w:55, r:-5},
+  mahkota: {e:'👑', n:'Mahkota', c:70, img:ACC_PNG+'01c313cb-e160-43bc-91de-00d42d1a3f22.png', x:50, y:10, w:50, r:-3},
+  headset: {e:'🎧', n:'Headphone', c:40, need:'remaja', img:ACC_PNG+'e805bcdc-5f32-4e07-96fb-90d23696bc4b.png', x:50, y:40, w:78, r:0},
+  toga:    {e:'🎓', n:'Toga', c:80, need:'dewasa', img:ACC_PNG+'aa02d702-705f-4c6c-919c-22649b505bfa.png', x:50, y:10, w:60, r:-5}
 };
+// kepala kucing remaja/dewasa letaknya beda dikit dari yang kecil
+const ACC_STAGE = {anak: {cx:50, top:17, k:1}, remaja: {cx:52, top:18, k:.78}, dewasa: {cx:51.5, top:18, k:.84}};
 const dayCount = s => Math.floor((Date.now() - (s.born || house.log?.[house.log.length - 1]?.t || Date.now())) / (24*HOUR)) + 1;
 function streak(s){
   const days = s.days || {}; let n = 0; const d = new Date();
@@ -1207,7 +1227,14 @@ function renderExtras(s){
   checkStage(s);
   add(STAGE_LBL[stageOf(s)]); add(`📅 Hari ke-${dayCount(s)}`); add(`🔥 ${streak(s)} hari`); add(`🪙 ${s.coins || 0}`);
   const w = s.wear && ACCS[s.wear];
-  $('acc').textContent = w ? w.e : '';
+  if (w){
+    const g = ACC_STAGE[stageOf(s)] || ACC_STAGE.anak, a = $('acc');
+    if (a.dataset.k !== s.wear){ a.src = w.img; a.alt = w.n; a.dataset.k = s.wear; }
+    a.style.setProperty('--ax', (g.cx + (w.x - 50)*g.k) + '%');
+    a.style.setProperty('--at', (g.top + (w.y - 17)*g.k) + '%');
+    a.style.setProperty('--aw', (w.w*g.k) + '%');
+    a.style.setProperty('--ar', w.r + 'deg');
+  }
   $('acc').classList.toggle('hidden', !w || HIDE_ACC.includes(curPose) || state === 'sleep');
   const n = (s.notes || [])[0];
   $('pin').classList.toggle('hidden', !n);
@@ -1249,7 +1276,7 @@ function openShop(){
     const b = document.createElement('button');
     b.className = own ? (worn ? 'owned worn' : 'owned') : '';
     const lockA = !own && a.need && STAGE_ORDER[stageOf(s)] < STAGE_ORDER[a.need];
-    b.innerHTML = `<span class="env">${a.e}</span>${a.n}<small>${worn ? 'Lagi dipakai · tap buat lepas' : own ? 'Punya · tap buat pakai' : lockA ? '🔒 Kebuka pas ' + a.need : '🪙 ' + a.c}</small>`;
+    b.innerHTML = `<img class="accimg" src="${a.img}" alt="">${a.n}<small>${worn ? 'Lagi dipakai · tap buat lepas' : own ? 'Punya · tap buat pakai' : lockA ? '🔒 Kebuka pas ' + a.need : '🪙 ' + a.c}</small>`;
     b.disabled = lockA || (!own && a.c > (s.coins || 0));
     b.addEventListener('click', () => {
       const st = liveState();
