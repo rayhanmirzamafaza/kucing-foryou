@@ -1547,7 +1547,7 @@ function updateStartBtn(){
   startBtn.disabled = false;
   startBtn.textContent = modelReady ? 'Mulai' : 'Main pakai tombol aja';
 }
-try { const r = JSON.parse(localStorage.getItem('rumahKu') || 'null'); if (r){ $('houseIn').value = r.id; $('playerIn').value = r.player || ''; setTimeout(() => { sub = 'join'; document.querySelector('.modes button[data-m=duo]').click(); }, 0); } } catch(e){}
+try { const r = JSON.parse(localStorage.getItem('rumahKu') || 'null'); if (r){ $('houseIn').value = r.id; $('playerIn').value = r.player || ''; setTimeout(() => { sub = 'join'; document.querySelector('.modes button[data-m=duo]').click(); if (r.player) setTimeout(() => startBtn.click(), 50); }, 0); } } catch(e){}
 
 
 /* ---------- mode rawat berdua: pose sesuai kondisi & tombol aksi ---------- */
@@ -1571,6 +1571,7 @@ function enterDuo(){
   $('gameOpt').classList.remove('hidden');
   document.body.classList.add('duo');
   document.querySelector('.stage').style.backgroundImage = `url("${ROOM}")`; document.querySelector('.stage').dataset.room = 'kamar'; renderRoomBits(); setTimeout(preloadAll, 800);
+  try { const last = localStorage.getItem('ruangTerakhir'); if (last && last !== 'kamar' && ROOMS[last] && !ROOMS[last].hidden) setTimeout(() => goRoom(last, true), 400); } catch(e){}
   $('title').textContent = `Rumah ${catName}`;
   document.title = `Rumah ${catName}`;
   $('sub').textContent = 'Dirawat bareng-bareng · tap nama buat ganti';
@@ -1633,6 +1634,7 @@ function goPlace(k){
 function goRoom(r, auto){
   if (hiding) $('peek').classList.add('hidden');
   if (!ROOMS[r] || r === room) return 0;
+  try { if (!ROOMS[r].hidden) localStorage.setItem('ruangTerakhir', r); } catch(e){}
   const keys = Object.keys(ROOMS), dir = keys.indexOf(r) > keys.indexOf(room) ? 1 : -1;
   room = r;
   const nb = $('bgNext'); nb.style.backgroundImage = `url("${ROOMS[r].bg}")`;
