@@ -36,7 +36,7 @@ h1{font-size:clamp(22px,5vw,32px);font-weight:700;text-align:center;line-height:
 .sparks.show span:nth-child(2){animation-delay:.25s}.sparks.show span:nth-child(3){animation-delay:.5s}
 @keyframes tw{to{transform:scale(1.3) rotate(20deg);opacity:.5}}
 
-.bubble{position:absolute;top:2%;left:50%;transform:translateX(-50%);background:#fff;padding:10px 18px;border-radius:20px;font-size:clamp(15px,3.6vw,18px);font-weight:500;box-shadow:0 6px 0 rgba(90,52,38,.12);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;z-index:3}
+.bubble{position:absolute;top:2%;left:50%;transform:translateX(-50%);background:#fff;padding:10px 18px;border-radius:20px;font-size:clamp(15px,3.6vw,18px);font-weight:500;box-shadow:0 6px 0 rgba(90,52,38,.12);white-space:normal;width:max-content;max-width:86%;text-align:center;line-height:1.3;z-index:3}
 .bubble::after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
 .bubble.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:translateX(-50%) scale(.85)}to{transform:translateX(-50%) scale(1)}}
@@ -197,7 +197,7 @@ body.malam .glow.on{display:block}
 .stickers button:active{transform:scale(.92)}
 .shopTabs{margin:0 0 6px}
 body:not(.duo) .room,body:not(.duo) .wall,body:not(.duo) .glow,body:not(.duo) .visits{display:none!important}
-.stageBtns{display:none;position:absolute;right:3%;top:14%;flex-direction:row;gap:6px;z-index:6}
+.stageBtns{display:none;position:absolute;right:3%;top:18%;flex-direction:row;gap:6px;z-index:6}
 body.duo .stageBtns{display:flex}
 .stageBtns button{width:36px;height:36px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.85);font-size:19px;cursor:pointer;box-shadow:0 3px 8px rgba(90,52,38,.18);padding:0}
 .stageBtns button:active{transform:scale(.9)}
@@ -233,7 +233,7 @@ body.duo .roomNav{display:flex}
 .roomNav button i{display:none;position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#ef6b7f;border:2px solid #fff}
 .roomNav button.need i{display:block}
 .stage{transition:opacity .22s}
-.stage.fade{opacity:.15}
+.stage.fade{opacity:1}
 .room img[data-here-ok="0"]{display:none!important}
 body.duo .catbox.intub .ball,body.duo .catbox.intub .acc{clip-path:inset(0 0 var(--clip,30%) 0)}
 body.duo .catbox.intub .floor,body.duo .catbox.intub .nametag{opacity:0}
@@ -308,6 +308,67 @@ body.duo .catbox.flip .bodyAcc{transform:translate(-50%,-50%) scaleX(-1);left:ca
 .monthStats td:first-child,.monthStats th:first-child{text-align:left}
 .monthStats tr.tot td{font-weight:700;border-top:2px dashed #f3d9bf}
 #musicBtn.off{opacity:.5}
+.mirror{position:absolute;left:77.5%;top:18%;width:16.5%;aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:1;pointer-events:none;transition:opacity .4s;background:#cfe9f2}
+.mirror.hidden{display:block!important;opacity:0}
+.mirror img{position:absolute;width:250%;left:-75%;top:-22%;transform:scaleX(-1);opacity:.92}
+.mirror::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.55) 0 18%,transparent 30% 55%,rgba(255,255,255,.35) 62% 70%,transparent 78%);border-radius:50%}
+.cab{position:absolute;inset:0;pointer-events:none;display:none;perspective:500px}
+.stage[data-room="makan"] .cab{display:block}
+.cabIn,.cabDoor{position:absolute;opacity:0;transition:opacity .2s,transform .45s ease}
+.cabIn{background:linear-gradient(#4a2e22,#6b4434);border:2px solid #3b2318;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.cabDoor{background:linear-gradient(135deg,#fbf3e3,#eadcc2);border:2px solid #6b3a2a;border-radius:3px}
+.cab .drawer{left:24.3%;top:51.6%;width:8.7%;height:3.4%}
+.cab .d1{left:24.3%;top:55.8%;width:8.7%;height:6.3%}
+.cab .d2{left:34.3%;top:51.6%;width:9.9%;height:10.5%}
+.cab .d2a{left:34.3%;top:51.6%;width:4.95%;height:10.5%;transform-origin:0 50%}
+.cab .d2b{left:39.25%;top:51.6%;width:4.95%;height:10.5%;transform-origin:100% 50%}
+.cab .cabDoor.d1{transform-origin:0 50%}
+.cab.open .cabIn{opacity:1}
+.cab.open .cabDoor{opacity:1}
+.cab.open .cabDoor.drawer{transform:translateY(70%) scale(1.12)}
+.cab.open .cabDoor.d1{transform:rotateY(-70deg)}
+.cab.open .cabDoor.d2a{transform:rotateY(-72deg)}
+.cab.open .cabDoor.d2b{transform:rotateY(72deg)}
+.askBox{position:absolute;z-index:8;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px rgba(90,52,38,.25);transform:translateX(-50%);text-align:center;font-weight:600;font-size:14px;width:max-content;max-width:220px}
+.askBox .row{display:flex;gap:6px;margin-top:8px}
+.askBox .row button{flex:1;font:inherit;font-size:13px;border:2px solid #f3d9bf;border-radius:12px;background:#fff;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.askBox .row button:first-child{background:#ffe6ec;border-color:var(--pink)}
+.holdChip{position:absolute;left:3%;top:18%;z-index:6;font:inherit;font-size:13px;font-weight:600;background:#fff;border:2px solid #9ed8a8;border-radius:999px;padding:5px 10px;cursor:pointer;box-shadow:0 3px 8px rgba(90,52,38,.18)}
+.bgNext{position:absolute;inset:0;background-size:cover;background-position:center bottom;opacity:0;pointer-events:none;z-index:0}
+.bgNext.go{animation:bgIn .3s ease forwards}
+@keyframes bgIn{to{opacity:1}}
+.stage .room,.stage .garden,.stage .poops,.stage .pets,.stage .wall,.stage .toy,.stage .gift{transition:opacity .25s ease}
+.stage.swap .room,.stage.swap .garden,.stage.swap .poops,.stage.swap .pets,.stage.swap .wall,.stage.swap .toy,.stage.swap .gift,.stage.swap .catbox{opacity:0}
+body.duo .catbox{transition:left var(--sd) cubic-bezier(.45,.05,.55,.95),bottom var(--sd) cubic-bezier(.45,.05,.55,.95),width var(--sd) cubic-bezier(.45,.05,.55,.95),opacity .25s!important}
+body.duo .catbox.drag{transition:opacity .25s!important}
+.pet{transition:left var(--pd,1.5s) cubic-bezier(.45,.05,.55,.95),bottom var(--pd,1.5s) cubic-bezier(.45,.05,.55,.95),width var(--pd,1.5s) ease,opacity .3s}
+.pet img{transition:transform .25s ease}
+.overlay:not(.hidden){animation:ovIn .2s ease}
+.overlay:not(.hidden) > .card,.overlay:not(.hidden) > .photoBig{animation:cardIn .32s cubic-bezier(.2,1.25,.4,1)}
+@keyframes ovIn{from{opacity:0}}
+@keyframes cardIn{from{transform:translateY(16px) scale(.94);opacity:0}}
+.petMenu:not(.hidden),.askBox:not(.hidden){animation:menuIn .22s cubic-bezier(.2,1.3,.4,1)}
+@keyframes menuIn{from{opacity:0;margin-top:8px}}
+.garden img.grow{animation:sprout .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes sprout{from{transform:translateX(-50%) scale(.3);opacity:.3}}
+.act,.roomNav button,.stageBtns button,.pick2 button,.btn,.swap{transition:transform .15s ease,box-shadow .15s ease,background .2s,border-color .2s}
+.roomNav button:active,.stageBtns button:active{transform:scale(.94)}
+.hstats span,.bar b{transition:width .6s ease}
+body.malam::before{transition:opacity .8s}
+.holdChip:not(.hidden){animation:menuIn .25s ease}
+.visit span{display:inline-block;transition:transform .25s}
+.visit img{display:block;-webkit-user-drag:none;user-select:none}
+.v-kupu img{animation:flap .28s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.55)}}
+.v-lalat img{animation:buzz .09s linear infinite alternate}
+@keyframes buzz{to{transform:translate(1px,-1px) rotate(4deg)}}
+.v-tikus img{animation:scoot .22s ease-in-out infinite alternate}
+@keyframes scoot{to{transform:translateY(-3px) rotate(-3deg)}}
+.v-burung img{animation:hopb .9s ease-in-out infinite}
+@keyframes hopb{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-8px)}}
+.poop img{width:40px;display:block}
+.gift img{width:56px;display:block}
+.toy img{width:42px;display:block}
 .roomHint{display:none;margin:8px 0 0;font-size:13px;color:var(--soft);text-align:center;max-width:520px}
 body.duo .roomHint{display:block}
 .toy{display:none;position:absolute;left:38%;top:90%;font-size:32px;line-height:1;background:none;border:0;padding:0;cursor:pointer;z-index:2;transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.2,.8,.3,1),top .8s cubic-bezier(.2,.8,.3,1),transform .8s ease-out;filter:drop-shadow(0 4px 2px rgba(70,38,18,.3))}
@@ -334,6 +395,7 @@ body.duo .bubble{top:4%}
 
   <div class="stage">
     <div class="bubble" id="bubble">Meong?</div>
+    <div class="bgNext" id="bgNext"></div>
     <div class="stageBtns"><button id="camBtn" title="Foto">📸</button><button id="albumBtn" title="Album">🖼️</button><button id="musicBtn" title="Musik">🎵</button><button id="sndBtn" title="Suara">🔊</button></div>
     <div class="flash" id="flash"></div>
     <div class="wall" id="wall"></div>
@@ -341,9 +403,13 @@ body.duo .bubble{top:4%}
     <div class="poops" id="poops"></div>
     <div class="visits" id="visits"></div>
     <div class="garden" id="garden"></div>
+    <div class="mirror hidden" id="mirror"><img alt=""></div>
+    <div class="cab" id="cab"><div class="cabIn drawer"></div><div class="cabIn d1"></div><div class="cabIn d2"><span id="cabItem"></span></div><div class="cabDoor drawer"></div><div class="cabDoor d1"></div><div class="cabDoor d2a"></div><div class="cabDoor d2b"></div></div>
+    <div class="askBox hidden" id="askBox"></div>
+    <button class="holdChip hidden" id="holdChip"></button>
     <div class="pets" id="pets"></div>
     <div class="petMenu hidden" id="petMenu"></div>
-    <button class="toy" id="toy" title="Lempar bolanya">🧶</button>
+    <button class="toy" id="toy" title="Lempar bolanya"><img src="https://media.flora.ai/node-inputs/2026/12/7/anonymous/18a8df57-a326-4d26-8365-215c51b614b4.png" alt="bola benang" draggable="false"></button>
     <div class="catbox" id="catbox">
       <div class="floor"></div>
       <div class="hit"></div>
@@ -1284,13 +1350,17 @@ function renderHouse(){
   // pup di lantai
   // pup ke-1 di kotak pasir, sisanya nyebar di ruangan lain (sembarangan 🙈)
   const P = [['mandi', 85, 89], ['kamar', 30, 84], ['tamu', 60, 90], ['main', 50, 92], ['makan', 40, 88]];
+  const poopSig = room + ':' + s.poops;
+  if ($('poops').dataset.sig !== poopSig || $('poops').querySelector('[disabled]')){
+  $('poops').dataset.sig = poopSig;
   $('poops').innerHTML = '';
   for (let i = 0; i < s.poops; i++){
     if (P[i][0] !== room) continue;
-    const b = document.createElement('button'); b.className = 'poop'; b.textContent = '💩'; b.title = 'Bersihin';
+    const b = document.createElement('button'); b.className = 'poop'; b.innerHTML = '<img src="https://media.flora.ai/node-inputs/2026/12/7/anonymous/439e44e1-c9b7-4c2c-b395-eda530b5ad2f.png" alt="pup" draggable="false">'; b.title = 'Bersihin';
     b.style.left = P[i][1] + '%'; b.style.top = P[i][2] + '%';
-    b.addEventListener('click', () => { b.textContent = '✨'; b.disabled = true; setTimeout(() => houseAct('bersih'), 250); say(['Makasih udah dibersihin', 'Hehe maaf ya…', 'Wangi lagi deh'][Math.floor(Math.random()*3)]); });
+    b.addEventListener('click', () => { b.innerHTML = '✨'; b.disabled = true; setTimeout(() => houseAct('bersih'), 250); say(['Makasih udah dibersihin', 'Hehe maaf ya…', 'Wangi lagi deh'][Math.floor(Math.random()*3)]); });
     $('poops').append(b);
+  }
   }
   renderExtras(s);
   // catatan siapa yang merawat
@@ -1416,7 +1486,7 @@ function showFor(pose, ms, text){
 function enterDuo(){
   $('gameOpt').classList.remove('hidden');
   document.body.classList.add('duo');
-  document.querySelector('.stage').style.backgroundImage = `url("${ROOM}")`; document.querySelector('.stage').dataset.room = 'kamar'; renderRoomBits();
+  document.querySelector('.stage').style.backgroundImage = `url("${ROOM}")`; document.querySelector('.stage').dataset.room = 'kamar'; renderRoomBits(); setTimeout(preloadAll, 800);
   $('title').textContent = `Rumah ${catName}`;
   document.title = `Rumah ${catName}`;
   $('sub').textContent = 'Dirawat bareng-bareng · tap nama buat ganti';
@@ -1436,13 +1506,15 @@ const ROOMS = {
     places: {bowl: {x: 77, b: 29, w: 38}, fridge: {x: 30, b: 25, w: 40}},
     area: {bowl: [68, 99, 58, 70], fridge: [1, 24, 29, 65], clock: [46, 61, 29, 44], cabinet: [22, 46, 47, 65], cans: [23, 45, 28, 43], window: [62, 81, 30, 46], pans: [81, 98, 29, 48]}},
   mandi: {n: 'Kamar mandi', e: '🛁', bg: G7 + 'm17098zpnrxhw5rs5t9w605g6n8kndmw-0.png', floor: 59,
-    places: {tub: {x: 20, b: 41, w: 30, clip: 38}, litter: {x: 72, b: 6, w: 46}, sink: {x: 68, b: 30, w: 38}},
+    places: {tub: {x: 20, b: 47, w: 30, clip: 38}, litter: {x: 72, b: 6, w: 46}, sink: {x: 68, b: 30, w: 38}},
     area: {tub: [2, 38, 36, 60], sink: [76, 95, 40, 70], duck: [50, 60, 29, 36], litter: [66, 99, 80, 100], window: [40, 60, 20, 37], mirror: [76, 95, 17, 36], towel: [66, 76, 36, 50], mat: [10, 31, 56, 63]}},
   main: {n: 'Ruang main', e: '🎮', bg: G7 + 'm1765kk8st17241ft4mykhh6w98knggn-0.png', floor: 73,
     places: {tree: {x: 11, b: 68.5, w: 22}, arcade: {x: 64, b: 18, w: 42}},
     area: {gacha: [40, 60, 52, 75], hide: [3, 19, 52, 65], star: [14, 20, 32, 38], tree: [0, 31, 25, 74], arcade: [76, 99, 45, 75], shelf: [36, 64, 12, 20], bunting: [0, 100, 0, 13]}},
   taman: {n: 'Halaman', e: '🌳', scale: .72, bg: G7 + 'm17eztnxwfexd96424ca2zdj4x8kmbab-0.png', floor: 55,
     places: {}, area: {plot0: [4, 34, 59, 81], plot1: [37, 63, 59, 81], plot2: [66, 96, 59, 81], tree: [0, 33, 15, 56], shed: [78, 100, 33, 62]}},
+  gudang: {n: 'Gudang', e: '🏚️', hidden: 1, scale: .85, parent: 'taman', bg: G7 + 'm175vr8n1vcast00d7dyeq5aq58kmc07-0.png', floor: 66,
+    places: {}, area: {can: [1, 25, 48, 68], sack: [61, 83, 46, 70], door: [83, 100, 13, 72], shelf: [43, 79, 14, 41], tools: [16, 60, 34, 68]}},
   tamu: {n: 'Ruang tamu', e: '🛋️', bg: G7 + 'm173yfck3wagtf41rj85zwkff58km4r1-0.png', floor: 58,
     places: {sofa: {x: 24, b: 42, w: 34}, door: {x: 82, b: 36, w: 36}},
     area: {sofa: [2, 44, 44, 64], frames: [39, 58, 34, 49], calendar: [59, 71, 36, 47], door: [73, 92, 32, 58], mailbox: [92, 100, 41, 48], mat: [72, 95, 58, 66]}}
@@ -1475,20 +1547,26 @@ function goPlace(k){
 // pindah ruangan (kucing ikut kamu)
 function goRoom(r, auto){
   if (!ROOMS[r] || r === room) return 0;
+  const keys = Object.keys(ROOMS), dir = keys.indexOf(r) > keys.indexOf(room) ? 1 : -1;
   room = r;
-  stageEl.classList.add('fade');
+  const nb = $('bgNext'); nb.style.backgroundImage = `url("${ROOMS[r].bg}")`;
+  nb.classList.remove('go'); void nb.offsetWidth; nb.classList.add('go');
+  stageEl.classList.add('swap');
   setTimeout(() => {
     stageEl.style.backgroundImage = `url("${ROOMS[r].bg}")`;
-    stageEl.dataset.room = r;
-    moveCat(auto ? 55 : (Math.random() < .5 ? 30 : 72), 3, floorW(3)*(ROOMS[r].scale || 1), true);
+    stageEl.dataset.room = r; $('mirror').classList.add('hidden'); $('cab').classList.remove('open'); $('askBox').classList.add('hidden');
+    const sc = ROOMS[r].scale || 1;
+    moveCat(dir > 0 ? 6 : 94, 3, floorW(3)*sc, true); box.classList.toggle('flip', dir > 0);   // masuk dari pinggir
     renderRoomBits(); if (house) renderHouse();
-    stageEl.classList.remove('fade');
-    if (!auto && Math.random() < .5) say(pick([`Ini ${ROOMS[r].n.toLowerCase()} 🐾`, 'Ikut dong!', 'Jalan-jalan di rumah~']));
-  }, 220);
-  return 260;
+    stageEl.classList.remove('swap');
+    requestAnimationFrame(() => { if (room === r && !dragging) walkTo(auto ? 55 : (dir > 0 ? 34 : 66), 3); });
+    setTimeout(() => nb.classList.remove('go'), 120);
+    if (!auto && Math.random() < .4) say(pick([`Ini ${ROOMS[r].n.toLowerCase()} 🐾`, 'Ikut dong!', 'Jalan-jalan di rumah~']));
+  }, 300);
+  return 340;
 }
 function renderRoomBits(){
-  document.querySelectorAll('#roomNav button').forEach(b => b.classList.toggle('on', b.dataset.r === room));
+  document.querySelectorAll('#roomNav button').forEach(b => b.classList.toggle('on', b.dataset.r === (ROOMS[room].parent || room)));
   document.querySelectorAll('.room img[data-room]').forEach(im => im.dataset.hereOk = im.dataset.room === room ? '1' : '0');
   if (house) renderDecor(liveState());
   $('toy').style.display = room === 'main' ? '' : 'none';
@@ -1523,7 +1601,7 @@ const TAP = {
   'makan:bowl': () => { say('Mangkuk! Makan apa nih? 😋'); eatAtBowl(); },
   'makan:fridge': () => { sitAt('fridge', 'Kulkas! Ada catatan sama titipan nih 📝'); setTimeout(openNotes, 700); },
   'makan:clock': () => { const h = new Date().getHours(); say(`Sekarang jam ${h}. ` + (h < 10 ? 'Sarapan dulu yuk 🍳' : h < 15 ? 'Waktunya makan siang 🐟' : h < 19 ? 'Sore-sore enaknya ngemil 🍪' : 'Udah malam, bentar lagi bobo 🌙')); },
-  'mandi:tub': () => $('bathBtn').click(),
+  'mandi:tub': () => { autoPlace = ''; walkTo(30, 100 - 66); askChoice(`Mandiin ${catName} sekarang?`, [['🛁 Mandiin', () => $('bathBtn').click()], ['Nanti aja', () => say('Hehe, aku juga males mandi 😹')]], 20, 40); },
   'mandi:sink': () => { sitAt('sink'); say(pick(['Cuci muka dulu biar seger 💦', 'Brr, airnya dingin!', 'Aku ngaca dulu… cakep 😼'])); },
   'mandi:duck': () => { squeak(); say(pick(['Kwek! 🦆', 'Bebeknya bunyi! Lagi, lagi', 'Itu temanku pas mandi'])); },
   'mandi:litter': () => say(liveState().poops ? 'Kotak pasirnya kotor… bersihin dong 🙈' : 'Kotak pasirku masih bersih ✨'),
@@ -1536,7 +1614,12 @@ const TAP = {
   'tamu:door': () => { sitAt('door'); doorTalk(); },
   'taman:plot0': () => tapPlot(0), 'taman:plot1': () => tapPlot(1), 'taman:plot2': () => tapPlot(2),
   'taman:tree': () => { chime(); say(pick(['Pohonnya rindang, enak buat ngadem 🌳', 'Ada burung di atas pohon! 🐦', 'Aku pengen manjat… tapi takut 😹'])); },
-  'taman:shed': () => { say('Gudang alat kebun. Ambil penyiram, tap petaknya buat nyiram 💧'); },
+  'taman:shed': () => { say('Masuk gudang dulu 🏚️'); goRoom('gudang', true); },
+  'gudang:can': () => takeTool('can'),
+  'gudang:sack': () => takeTool('pupuk'),
+  'gudang:tools': () => say(pick(['Sekop sama garu. Buat gaya-gayaan aja sih 😹', 'Jangan dimainin, nanti kena kaki', 'Alat kebunnya rapi ya'])),
+  'gudang:shelf': () => say(pick(['Bibit langsung dibeli pas tap petak kosong di halaman 🌱', 'Ada sarung tangan kebun, kekecilan buat tanganmu 😹', 'Pot-pot kecil, nanti buat tanaman baru'])),
+  'gudang:door': () => goRoom('taman', true),
   'main:gacha': () => openGacha(),
   'tamu:mailbox': () => { say('Kotak surat! Mau titip stiker?'); setTimeout(openNotes, 600); },
   'tamu:mat': () => { walkTo(83, 100 - 66); say(pick(['Keset! Lap kaki dulu sebelum masuk 🐾', 'Aku suka tiduran di keset ini', 'Kalau ada paket, biasanya ditaruh sini 📦'])); },
@@ -1553,7 +1636,7 @@ const TAP = {
   'makan:pans': () => { clang(); say(pick(['Klontang! Mau masak ikan bakar? 😋', 'Wajannya jangan dijatuhin…', 'Aku chef kucing 👨‍🍳'])); },
   // kamar mandi
   'mandi:window': () => say(windowLine()),
-  'mandi:mirror': () => { sitAt('sink'); say(pick(['Ngaca dulu… cakep juga aku 😼', 'Siapa kucing paling lucu? Aku dong', 'Kumisku udah rapi belum?'])); },
+  'mandi:mirror': () => lookMirror(),
   'mandi:towel': () => towelDry(),
   'mandi:mat': () => { walkTo(20, 100 - 64); say('Keset kamar mandi, biar lantai nggak basah 🛁'); },
   // ruang main
@@ -1577,6 +1660,7 @@ stageEl.addEventListener('click', e => {
 // menu ruangan
 (function buildNav(){
   for (const [k, r] of Object.entries(ROOMS)){
+    if (r.hidden) continue;
     const b = document.createElement('button'); b.dataset.r = k; b.innerHTML = `<span>${r.e}</span>${(n => n[0].toUpperCase() + n.slice(1))(r.n.replace(/^(Ruang|Kamar) (?=\S)/, ''))}<i></i>`;
     b.addEventListener('click', () => { if (!busy() && !dragging && state !== 'show'){ autoPlace = ''; goRoom(k); } else if (state === 'show') say('Bentar, lagi sibuk 🐾'); });
     $('roomNav').append(b);
@@ -1725,23 +1809,23 @@ $('f-cakaran').addEventListener('click', e => { e.stopPropagation(); scratch(); 
 
 // tamu acak: kupu-kupu, lalat, tikus mainan, burung di jendela
 const GUEST = {
-  kupu:   {e: '🦋', n: 'kupu-kupu', fly: true,  say: 'Kupu-kupu! Tangkep, tangkep! 🦋'},
-  lalat:  {e: '🪰', n: 'lalat',     fly: true,  say: 'Ih ada lalat… usir yuk!'},
-  tikus:  {e: '🐭', n: 'tikus mainan', run: true, say: 'Eh, tikus mainan lewat! 🐭'},
-  burung: {e: '🐦', n: 'burung',    win: true,  say: 'Ada burung di jendela! 👀'}
+  kupu:   {e: '🦋', img: 'https://media.flora.ai/node-inputs/2026/12/7/anonymous/a123344d-5983-4f46-8842-964e6e3da7c6.png', w: 48, n: 'kupu-kupu', fly: true,  say: 'Kupu-kupu! Tangkep, tangkep! 🦋'},
+  lalat:  {e: '🪰', img: 'https://media.flora.ai/node-inputs/2026/12/7/anonymous/bd6cd556-447b-40e3-897a-3f45ddb35234.png', w: 34, n: 'lalat',     fly: true,  say: 'Ih ada lalat… usir yuk!'},
+  tikus:  {e: '🐭', img: 'https://media.flora.ai/node-inputs/2026/12/7/anonymous/99b872f6-70f4-44d8-977d-503a3ecc9329.png', w: 62, n: 'tikus mainan', run: true, say: 'Eh, tikus mainan lewat! 🐭'},
+  burung: {e: '🐦', img: 'https://media.flora.ai/node-inputs/2026/12/7/anonymous/c1266fe5-9922-4a3d-9964-89cd23dcddce.png', w: 44, n: 'burung',    win: true,  say: 'Ada burung di jendela! 👀'}
 };
 let guest = null;
 function spawnGuest(){
   if (guest || busy() || dragging || state === 'sleep' || isNight(new Date()) || document.hidden) return;
   const k = pick(Object.keys(GUEST).filter(x => room === 'kamar' || x !== 'burung')), g = GUEST[k];
-  const b = document.createElement('button'); b.className = 'visit'; b.innerHTML = `<span>${g.e}</span>`; b.title = 'Tangkap!';
+  const b = document.createElement('button'); b.className = 'visit v-' + k; b.innerHTML = `<span><img src="${g.img}" alt="${g.n}" style="width:${g.w}px" draggable="false"></span>`; b.title = 'Tangkap!';
   const v = {k, el: b, timers: []}; guest = v;
   const at = (x, y) => { b.style.left = x + '%'; b.style.top = y + '%'; };
   if (g.win){ at(42, 31); b.style.transition = 'left .5s, top .5s, opacity .4s'; v.timers.push(setInterval(() => at(36 + Math.random()*20, 29 + Math.random()*4), 900)); }
   else if (g.run){ const fromL = Math.random() < .5; at(fromL ? -6 : 106, 74 + Math.random()*20); b.classList.add('run'); if (!fromL) b.classList.add('flip');
     requestAnimationFrame(() => requestAnimationFrame(() => at(fromL ? 106 : -6, parseFloat(b.style.top)))); }
   else { at(Math.random() < .5 ? -5 : 105, 20 + Math.random()*20); const hop = () => { const x = 10 + Math.random()*80; b.classList.toggle('flip', x < parseFloat(b.style.left)); at(x, 12 + Math.random()*(k === 'lalat' ? 75 : 55)); };
-    requestAnimationFrame(hop); v.timers.push(setInterval(hop, k === 'lalat' ? 800 : 1300)); if (k === 'lalat') b.style.fontSize = '22px'; }
+    requestAnimationFrame(hop); v.timers.push(setInterval(hop, k === 'lalat' ? 800 : 1300)); }
   b.addEventListener('click', e => { e.stopPropagation(); catchGuest(true); });
   $('visits').append(b);
   say(g.say);
@@ -1780,7 +1864,7 @@ function renderGift(s){
   const want = house && room === 'tamu' && s.gift?.[player] !== today() && !isNight(new Date());
   let g = $('giftBox');
   if (want && !g){
-    g = document.createElement('button'); g.className = 'gift'; g.id = 'giftBox'; g.textContent = '🎁'; g.title = 'Kado harian';
+    g = document.createElement('button'); g.className = 'gift'; g.id = 'giftBox'; g.innerHTML = '<img src="https://media.flora.ai/node-inputs/2026/12/7/anonymous/11bff3c2-39d7-4f85-ae6b-88bd3ae870b4.png" alt="kado" draggable="false">'; g.title = 'Kado harian';
     g.addEventListener('click', e => {
       e.stopPropagation(); if (busy()) return;
       const n = 3 + Math.floor(Math.random()*6);
@@ -2221,13 +2305,13 @@ function clang(){
 // lemari dapur: sekali sehari tiap orang nemu camilan
 function openCabinet(){
   const s = liveState(), d = today();
-  if (s.snack?.[player] === d){ say(pick(['Lemarinya udah kosong… besok diisi lagi', 'Isinya cuma piring sama sendok 🍽️', 'Camilannya udah aku makan tadi hehe'])); return; }
+  if (s.snack?.[player] === d){ openDoors(pick(['🍽️', '🥄', '🫙', ''])); say(pick(['Lemarinya udah kosong… besok diisi lagi', 'Isinya cuma piring sama sendok 🍽️', 'Camilannya udah aku makan tadi hehe'])); return; }
   const finds = [['🍪', 'biskuit ikan', 10], ['🧀', 'keju kecil', 8], ['🍤', 'udang kering', 12], ['🥛', 'susu kotak', 8]];
   const [e, n, h] = pick(finds);
   s.snack = {...(s.snack || {}), [player]: d}; s.hunger = clamp(s.hunger + h); s.fun = clamp(s.fun + 5);
   addDiary(s, player, `nemu ${n} di lemari ${e}`);
   house.state = s; saveHouse();
-  autoPlace = ''; walkTo(34, 100 - 68); blip();
+  autoPlace = ''; walkTo(34, 100 - 68); blip(); openDoors(e);
   say(`Lemari dibuka… nemu ${n} ${e}! Nyam`);
 }
 // handuk: ngeringin badan, sekali tiap 3 jam
@@ -2316,7 +2400,7 @@ function renderPets(s){
     el.classList.toggle('off', !on);
     const mood = !on ? 'tidur' : (el.dataset.happyUntil > Date.now() ? 'senang' : 'diam');
     const im = el.querySelector('img'); if (im.dataset.p !== mood){ im.src = d.p[mood]; im.dataset.p = mood; }
-    el.querySelector('.tag').innerHTML = `${on ? '🟢' : '💤'} ${p.name} <i>(${who})</i>` + (on && (p.hunger < 30 || p.fun < 30) ? ' ❗' : '');
+    el.querySelector('.tag').innerHTML = `${on ? '🟢' : '💤'} ${p.name}` + (on && (p.hunger < 30 || p.fun < 30) ? ' ❗' : '');
     let zz = el.querySelector('.zz'); if (!on && !zz){ zz = document.createElement('span'); zz.className = 'zz'; zz.textContent = 'z z'; el.append(zz); } else if (on && zz) zz.remove();
     if (!on){ const i = Object.keys(pets).indexOf(who); petPos[who] = {x: 78 - i*16, b: 4}; }
     placePet(el, petPos[who]);
@@ -2354,16 +2438,17 @@ function openPetMenu(who){
   petMenuFor = who;
   const m = $('petMenu');
   const bar = (ic, v) => `<div class="pbar">${ic}<i><u style="width:${Math.round(v)}%;background:${v < 30 ? '#ef6b7f' : v < 60 ? '#f5b74e' : '#7cc58a'}"></u></i></div>`;
-  m.innerHTML = `<b>${d.e} ${p.name} · punya ${who}</b>` + (on ? '' : `<div style="text-align:center;color:var(--soft)">${who} lagi offline, ${p.name} bobo nungguin 💤</div>`) +
+  m.innerHTML = `<b>${d.e} ${p.name}${who === player ? '' : ' · pet ' + who}</b>` + (on ? '' : `<div style="text-align:center;color:var(--soft)">${who} lagi offline, ${p.name} bobo nungguin 💤</div>`) +
     bar('🍗', p.hunger) + bar('🎾', p.fun) +
     `<div class="row"><button data-a="makan"><span>${PET_FOOD[p.kind]}</span>Makan</button><button data-a="elus"><span>🤲</span>Elus</button><button data-a="main"><span>🎾</span>Main</button></div>`;
   const r = el.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
-  m.style.left = Math.min(80, Math.max(22, (r.left + r.width/2 - sr.left)/sr.width*100)) + '%';
+  const half = 108/sr.width*100;
+  m.style.left = Math.min(100 - half, Math.max(half, (r.left + r.width/2 - sr.left)/sr.width*100)) + '%';
   m.style.top = Math.max(2, (r.top - sr.top)/sr.height*100 - 30) + '%';
   m.classList.remove('hidden');
   m.querySelectorAll('button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); petCare(who, b.dataset.a); }));
 }
-document.addEventListener('click', e => { if (!e.target.closest('#petMenu, .pet')) $('petMenu').classList.add('hidden'); });
+document.addEventListener('click', e => { if (!e.target.closest('#petMenu, .pet')) $('petMenu').classList.add('hidden'); if (!e.target.closest('#askBox') && Date.now() - askAt > 300) $('askBox').classList.add('hidden'); });
 function petCare(who, a){
   const s = liveState(), raw = s.pets?.[who]; if (!raw) return;
   const p = petLive(raw), el = petEls[who], on = who === player || online.includes(who);
@@ -2402,20 +2487,19 @@ function renderGarden(s){
   const g = $('garden'); if (!g) return;
   g.style.display = room === 'taman' ? '' : 'none';
   if (room !== 'taman') return;
-  g.innerHTML = '';
+  if (!g.children.length) for (let i = 0; i < 3; i++){ const im = document.createElement('img'); im.alt = ''; const tag = document.createElement('span'); tag.className = 'plotTag'; g.append(im, tag); }
   (s.garden || [null, null, null]).forEach((raw, i) => {
-    const P = GARDEN_PLOTS[i], p = plotLive(raw);
-    const tag = document.createElement('span'); tag.className = 'plotTag';
+    const P = GARDEN_PLOTS[i], p = plotLive(raw), im = g.children[i*2], tag = g.children[i*2 + 1];
     tag.style.left = P.x + '%'; tag.style.top = (P.top + 1) + '%';
-    if (!p){ tag.textContent = '+ tanam'; g.append(tag); return; }
-    const im = document.createElement('img');
-    im.src = p.stage === 'tunas' ? ACC_PNG + 'add0360a-f79a-4869-8971-823dc335c46d.png' : PLANTS[p.type].img[p.stage];
+    im.style.display = p ? '' : 'none';
+    if (!p){ tag.textContent = '+ tanam'; return; }
+    const src = p.stage === 'tunas' ? ACC_PNG + 'add0360a-f79a-4869-8971-823dc335c46d.png' : PLANTS[p.type].img[p.stage];
+    if (im.dataset.src !== src){ im.dataset.src = src; im.src = src; im.classList.remove('grow'); void im.offsetWidth; im.classList.add('grow'); }
     const w = p.stage === 'tunas' ? 12 : p.stage === 'muda' ? 22 : 26;
     im.style.left = P.x + '%'; im.style.bottom = (P.b - .15*w*928/1152) + '%'; im.style.width = w + '%';
-    if (p.layu) im.classList.add('layu');
-    g.append(im);
-    tag.textContent = p.stage === 'siap' ? `${PLANTS[p.type].e} siap panen!` : p.layu ? '🥀 layu, siram!' : p.wetLeft > 0 ? `💧 ${Math.round(p.pct)}%` : `🏜️ kering ${Math.round(p.pct)}%`;
-    g.append(tag);
+    im.classList.toggle('layu', !!p.layu);
+    const t = p.stage === 'siap' ? `${PLANTS[p.type].e} siap panen!` : p.layu ? '🥀 layu, siram!' : p.wetLeft > 0 ? `💧 ${Math.round(p.pct)}%` : `🏜️ kering ${Math.round(p.pct)}%`;
+    if (tag.textContent !== t) tag.textContent = t;
   });
 }
 function splash(){
@@ -2439,6 +2523,15 @@ function tapPlot(i){
     setTimeout(() => say(`Panen ${d.n.toLowerCase()}! ${d.e} Nyam, makasih udah ngerawat kebunnya`), 500);
     return;
   }
+  if (holding === 'pupuk'){
+    if (raw.fert === today()){ say('Petak ini udah dipupuk hari ini 🌿'); return; }
+    s.garden = [...(s.garden || [null, null, null])];
+    s.garden[i] = {type: p.type, grow: p.grow + 6, ts: Date.now(), wet: raw.wet, by: p.by, fert: today()};
+    addDiary(s, player, `mupuk ${PLANTS[p.type].n.toLowerCase()} 🌿`); statTick(s, 'kebun');
+    house.state = s; saveHouse(); setHolding(''); blip();
+    say('Dipupuk! Tumbuhnya maju 6 jam 🌿✨'); return;
+  }
+  if (holding !== 'can'){ say('Ambil penyiram dulu di gudang 🏚️ (tap gudangnya)'); return; }
   if (p.wetLeft > 10){ say('Tanahnya masih basah, nanti aja nyiramnya 💧'); return; }
   s.garden = [...(s.garden || [null, null, null])];
   s.garden[i] = {type: p.type, grow: p.grow, ts: Date.now(), wet: Date.now() + WET, by: p.by};
@@ -2667,6 +2760,79 @@ function setMusic(on){
 $('musicBtn').classList.toggle('off', !musicOn);
 $('musicBtn').addEventListener('click', e => { e.stopPropagation(); setMusic(!musicOn); say(musicOn ? 'Musik nyala 🎵' : 'Musik dimatiin'); });
 addEventListener('pointerdown', () => { if (musicOn && !musicTimer){ ac(); musicTimer = setInterval(musicTick, 100); } }, {once: true});
+
+
+/* ---------- pilihan kecil di ruangan, cermin, lemari ---------- */
+let askAt = 0;
+function askChoice(text, opts, xp = 50, yp = 40){
+  const b = $('askBox'); b.innerHTML = '';
+  const t = document.createElement('div'); t.textContent = text; b.append(t);
+  const row = document.createElement('div'); row.className = 'row';
+  opts.forEach(([label, fn]) => { const x = document.createElement('button'); x.textContent = label; x.addEventListener('click', e => { e.stopPropagation(); b.classList.add('hidden'); fn(); }); row.append(x); });
+  b.append(row);
+  const half = 115/stageEl.getBoundingClientRect().width*100;
+  b.style.left = Math.min(100 - half, Math.max(half, xp)) + '%'; b.style.top = yp + '%';
+  askAt = Date.now(); b.classList.remove('hidden');
+}
+let mirrorTimer;
+function lookMirror(){
+  autoPlace = 'mandi:sink';
+  const ms = goPlace('sink');
+  setTimeout(() => {
+    if (room !== 'mandi') return;
+    const m = $('mirror'), im = m.querySelector('img');
+    im.src = poseSrc(curPose && !['tidur', 'mandi'].includes(curPose) ? curPose : 'diam');
+    m.classList.remove('hidden'); box.classList.remove('flip');
+    say(pick(['Ngaca dulu… cakep juga aku 😼', 'Siapa kucing paling lucu? Aku dong', 'Kumisku udah rapi belum?', 'Eh, ada kucing ganteng di cermin 😳']));
+    clearTimeout(mirrorTimer); mirrorTimer = setTimeout(() => m.classList.add('hidden'), 4000);
+  }, ms);
+}
+let cabTimer;
+function openDoors(item){
+  $('cabItem').textContent = item || '';
+  $('cab').classList.add('open'); clang();
+  clearTimeout(cabTimer); cabTimer = setTimeout(() => $('cab').classList.remove('open'), 3500);
+}
+
+
+/* ---------- gudang: ambil penyiram / pupuk ---------- */
+let holding = '';
+function setHolding(t){
+  holding = t;
+  const c = $('holdChip');
+  c.classList.toggle('hidden', !t);
+  c.textContent = t === 'can' ? '🚿 Bawa penyiram · tap buat taruh' : t === 'pupuk' ? '🌿 Bawa pupuk · tap buat taruh' : '';
+}
+$('holdChip').addEventListener('click', e => { e.stopPropagation(); say(holding === 'can' ? 'Penyiramnya ditaruh lagi di gudang' : 'Pupuknya dibalikin'); setHolding(''); });
+function takeTool(t){
+  if (holding === t){ setHolding(''); say(t === 'can' ? 'Penyiramnya ditaruh lagi' : 'Pupuknya dibalikin ke karung'); return; }
+  if (t === 'pupuk'){
+    const s = liveState();
+    if (s.pupuk?.[player] === today()){ say('Pupuk jatahmu hari ini udah diambil. Besok lagi ya 🌿'); return; }
+    s.pupuk = {...(s.pupuk || {}), [player]: today()}; house.state = s; saveHouse();
+  }
+  setHolding(t); blip();
+  say(t === 'can' ? 'Penyiram diambil! 🚿 Balik ke halaman, terus tap tanamannya' : 'Ambil segenggam pupuk 🌿 Tap tanaman di halaman (sekali sehari)');
+}
+
+
+/* ---------- muat semua gambar dulu biar pindah ruangan & pose mulus ---------- */
+let preloaded = false;
+function preloadAll(){
+  if (preloaded) return; preloaded = true;
+  const urls = new Set();
+  Object.values(ROOMS).forEach(r => urls.add(r.bg));
+  Object.values(CATS.mujair.p).forEach(u => urls.add(img(u)));
+  Object.values(STAGE_POSES).forEach(o => Object.values(o).forEach(u => urls.add(u)));
+  Object.values(FURN).forEach(f => urls.add(f.img));
+  Object.values(PETS).forEach(d => Object.values(d.p).forEach(u => urls.add(u)));
+  Object.values(PLANTS).forEach(d => Object.values(d.img).forEach(u => urls.add(u)));
+  Object.values(ACCS).forEach(a => urls.add(a.img)); Object.values(CLOTHES).forEach(c => urls.add(c.img));
+  Object.values(GUEST).forEach(g => urls.add(g.img)); ['https://media.flora.ai/node-inputs/2026/12/7/anonymous/11bff3c2-39d7-4f85-ae6b-88bd3ae870b4.png','https://media.flora.ai/node-inputs/2026/12/7/anonymous/439e44e1-c9b7-4c2c-b395-eda530b5ad2f.png'].forEach(u => urls.add(u));
+  const list = [...urls].filter(Boolean); let i = 0;
+  const next = () => { for (let k = 0; k < 4 && i < list.length; k++, i++){ const im = new Image(); im.decoding = 'async'; im.src = list[i]; } if (i < list.length) setTimeout(next, 250); };
+  next();
+}
 
 $('feedAct').addEventListener('click', openFood);
 $('playAct').addEventListener('click', () => {
