@@ -478,7 +478,7 @@ body.duo .bubble{max-width:calc(86% - 56px);left:calc(50% - 22px)}
 @media(max-width:899px){body.duo .mainCol .actions{-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}}
 /* ===== layout duo: panel samping (laptop) / sheet bawah (HP) ===== */
 body.duo .mainCol{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
-body.duo .mainCol .stage{width:100%}
+body.duo .mainCol .stage{width:min(100%,480px,calc((100vh - 230px)*.8056));margin-top:8px}
 body.duo .actions{display:flex;gap:6px;width:min(100%,520px);margin-top:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
 body.duo .actions::-webkit-scrollbar{display:none}
 body.duo .act{flex:1 0 62px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;color:#7a4a34;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:9px 6px 8px;box-shadow:0 4px 14px rgba(122,74,52,.08);position:relative}
@@ -535,6 +535,59 @@ body.duo .act.need::after{content:"";position:absolute;top:6px;right:calc(50% - 
   .ring.mid{--c:#f5b74e}.ring.low{--c:#ef6b7f;color:var(--accent);animation:ringPulse 1.4s ease-in-out infinite}
   @keyframes ringPulse{50%{transform:scale(1.08)}}
   body.duo .bubble{left:50%;max-width:calc(100% - 120px)}
+}
+
+/* ===== compact pass ===== */
+body.duo h1{font-size:clamp(20px,3.2vw,26px)}
+body.duo .sub{font-size:12.5px;padding:2px 10px}
+body.duo .roomNav{margin-top:10px;width:min(100%,480px)}
+.roomNav button{padding:5px 2px 4px;font-size:11px}
+.roomNav button .ic,.roomNav button .ic svg{width:21px;height:21px}
+.roomHint{margin-top:5px;font-size:11.5px}
+.stageBtns button{width:34px;height:34px;border-radius:12px}.stageBtns button svg{width:18px;height:18px}
+.card{max-height:calc(100vh - 32px);overflow:auto;padding:20px 18px;scrollbar-width:thin}
+.card h2{font-size:21px}
+.card p{font-size:14px}
+.pick2{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:12px}
+.pick2 button{font-size:13.5px;border:1.5px solid #f1dfcf;border-radius:16px;padding:10px 6px 9px;background:#fff;box-shadow:0 3px 10px rgba(122,74,52,.06)}
+.pick2 button:hover{transform:translateY(-2px);border-color:#ffb3c0}
+.pick2 .accimg{width:54px;height:54px;margin:0 auto 4px}
+.pick2 .env{font-size:28px;margin-bottom:2px}
+.pick2 button small{font-size:11.5px;line-height:1.3}
+.pick2 button.owned{border-color:#9fdcb0;background:#f6fcf7}.pick2 button.worn{background:#eaf8ec;border-color:#4fae63}
+.card .btn{margin-top:14px;font-size:15px;padding:10px 24px}
+.diary{max-height:60vh}
+.diary .page{font-size:14px;line-height:1.55;padding:10px 12px;margin-bottom:8px}
+.diary .page b{display:table;margin-bottom:4px}
+@media(min-width:900px){
+  body.duo .wrap{grid-template-columns:auto 340px;gap:22px;padding-top:14px}
+  body.duo .side{padding:14px 14px 10px;border-radius:22px}
+  .side .online{font-size:12px;margin-bottom:2px}
+  .side .weight{font-size:12px;margin-bottom:6px}
+  .side .hcode{font-size:12.5px;gap:6px}.side .hcode b{font-size:14px}
+  .side .hcode .swap{padding:4px 10px;font-size:12px;margin:0}
+  .side .hstats{gap:4px;margin-top:8px}
+  .side .hstats span{font-size:11.5px;padding:3px 8px}
+  .side .hstats svg{width:13px;height:13px}
+  .side .actions{gap:6px!important;margin-top:10px}
+  .side .act{padding:7px 9px!important;font-size:12px!important;gap:6px!important;border-radius:12px!important;box-shadow:0 2px 8px rgba(122,74,52,.06)!important}
+  .side .act span,.side .act span svg{width:17px!important;height:17px!important}
+  .side .bars{gap:5px;margin-top:10px}
+  .side .bar{grid-template-columns:18px 56px 1fr 32px;gap:5px}
+  .side .bar em svg{width:15px;height:15px}
+  .side .bar span{font-size:12px}.side .bar small{font-size:11px}
+  .side .bar i{height:6px}
+  .side .wish,.side .pin{font-size:12.5px;padding:7px 10px;margin-top:8px}
+  .side .hlog{font-size:11.5px;margin-top:8px}.side .hlog li{padding:5px 2px}
+  .sideFoot{margin-top:8px}.sideFoot .swap{font-size:12px;padding:5px 12px}
+}
+
+body.duo .bubble{font-size:clamp(13px,1.6vw,15.5px);padding:7px 14px;border-radius:16px}
+@media(max-width:899px){
+  body.duo .act{flex:1 0 56px;padding:6px 4px 5px;font-size:10.5px;border-radius:14px}
+  body.duo .act span,body.duo .act span svg{width:19px;height:19px}
+  body.duo .roomHint{display:none}
+  body.duo .mainCol .stage{width:min(100%,calc((100vh - 250px)*.8056))}
 }
 </style>
 </head>
