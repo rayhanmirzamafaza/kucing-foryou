@@ -589,6 +589,23 @@ body.duo .bubble{font-size:clamp(13px,1.6vw,15.5px);padding:7px 14px;border-radi
   body.duo .roomHint{display:none}
   body.duo .mainCol .stage{width:min(100%,calc((100vh - 250px)*.8056))}
 }
+.vetDiag{margin:6px 0 4px;background:#fff4f0;border:1px solid #ffd6c8;border-radius:14px;padding:8px 12px;text-align:left;font-size:13px;line-height:1.45}
+.vetDiag b{display:block;color:#d2513f;font-size:14px}.vetDiag u{text-decoration:none;font-weight:700;color:#5a3424}
+.vetMeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.vetMeds button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1.5px solid #f1dfcf;border-radius:14px;padding:8px 4px;cursor:pointer;color:#5a3424}
+.vetMeds button:disabled{opacity:.4}.vetMeds button:active{transform:scale(.95)}
+.vetMeds i{display:flex}.vetMeds i svg{width:24px;height:24px}
+.vetMeds b{font-size:12px}.vetMeds small{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:#a88b7c}.vetMeds small svg{width:12px;height:12px}
+.gDuo{display:none}body.duo .gDuo{display:block}body.duo .gSolo{display:none}
+.gLead{font-size:13.5px;color:#7a5a4a;margin:4px 0 10px;line-height:1.5}
+.gDuo details{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:#fff;overflow:hidden}
+.gDuo summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.gDuo summary::-webkit-details-marker{display:none}
+.gDuo summary::after{content:"+";font-size:18px;color:#c3a08e;transition:transform .2s}
+.gDuo details[open] summary::after{transform:rotate(45deg)}
+.gDuo details[open] summary{background:#fff6ef}
+.gDuo ul{margin:0;padding:8px 16px 12px 30px;font-size:13.5px;line-height:1.55;color:#6b4b3b}
+.gDuo li{margin-bottom:5px}.gDuo b{color:#5a3424}
 </style>
 </head>
 <body>
@@ -697,7 +714,86 @@ body.duo .bubble{font-size:clamp(13px,1.6vw,15.5px);padding:7px 14px;border-radi
 <div class="overlay hidden" id="guideBox">
   <div class="card guide">
     <h2>Panduan main</h2>
-    <dl>
+    <div class="gDuo">
+      <p class="gLead">Eko itu kucing yang kalian rawat berdua. Rumahnya tersimpan online, jadi apa pun yang kamu lakuin langsung kelihatan juga di HP temanmu.</p>
+      <details open><summary>Mulai &amp; masuk rumah</summary>
+        <ul>
+          <li>Satu orang bikin rumah, nanti dapat kode seperti <b>EKO-1234</b>. Kodenya ada di panel info (di HP: tarik panel bawah), tombol <b>Salin kode</b> buat nyalin.</li>
+          <li>Temanmu pilih <b>Rawat berdua → Masuk rumah</b>, isi kode dan namanya.</li>
+          <li>Sesudah sekali masuk, buka web langsung nyambung ke rumah dan ke ruangan terakhir. Update web nggak ngehapus apa pun.</li>
+          <li>Titik hijau = online. Status "Kamu online · teman offline" ada di panel info.</li>
+        </ul>
+      </details>
+      <details><summary>Status Eko (5 bar)</summary>
+        <ul>
+          <li><b>Kenyang, Bersih, Energi, Senang, Sehat</b> turun pelan-pelan sesuai jam asli, walau web ditutup.</li>
+          <li>Hijau = aman, kuning = mulai kurang, merah = butuh dirawat. Di HP cincin kecil di kiri atas ruangan nunjukin ini, tap buat buka panel.</li>
+          <li>Tombol aksi yang lagi dibutuhin dapat titik merah. Ruangan di navbar juga dapat titik kalau ada yang perlu diurus di sana.</li>
+          <li>Jam 22.00–05.00 Eko tidur sendiri.</li>
+        </ul>
+      </details>
+      <details><summary>Merawat</summary>
+        <ul>
+          <li><b>Makan:</b> pilih makanan. Whiskas gratis, yang lain pakai koin. Stok di kulkas/lemari gratis karena udah dibeli. Tiap 4x makan beratnya naik satu tingkat.</li>
+          <li><b>Mandi:</b> tap bak mandi, nanti ditanya dulu. Bisa juga dandan di cermin: sabun, bilas, sikat gigi, sisir.</li>
+          <li><b>Tidur:</b> Eko jalan ke kasur. Bisa sekali tiap 1 jam.</li>
+          <li><b>Bersihin:</b> pup bisa muncul di kotak pasir atau sembarang ruangan. Tap pup-nya atau tombol Bersihin.</li>
+          <li><b>Olahraga:</b> barbel, tongkat bulu, garuk tiang, bola benang. Bikin senang dan nurunin berat.</li>
+          <li><b>Elus:</b> usap Eko pakai jari/mouse. Tahan buat gendong.</li>
+        </ul>
+      </details>
+      <details><summary>Sakit &amp; obat</summary>
+        <ul>
+          <li>Kalau kesehatannya turun di bawah 40, Eko bisa sakit: demam, flu kucing, sakit perut, cacingan, kutuan, atau mata belekan.</li>
+          <li>Pas sakit dia nggak mau main. Pencet <b>Obat</b> buat ke klinik.</li>
+          <li>Langkahnya: periksa pakai 🌡️ → baca diagnosanya → pilih obat yang cocok (beli dulu di rak kalau belum punya) → elus → kasih permen.</li>
+          <li>Obat yang salah nggak nyembuhin dan langsung kebuang, jadi baca diagnosanya dulu.</li>
+        </ul>
+      </details>
+      <details><summary>Ruangan &amp; barang yang bisa di-tap</summary>
+        <ul>
+          <li><b>Kamar:</b> kasur (tidur), tiang cakaran (nyakar), mangkuk, jendela, mainan gantung, foto (album).</li>
+          <li><b>Makan:</b> kulkas &amp; lemari (bisa dibuka, diisi, diambil), mangkuk, jam, panci.</li>
+          <li><b>Mandi:</b> bak mandi, cermin (dandan), handuk, bebek karet, kotak pasir.</li>
+          <li><b>Main:</b> menara kucing (manjat / ngumpet — cari kepalanya di lubang kardus), arcade (5 game), mesin kapsul (stiker &amp; hadiah), bola benang (lempar).</li>
+          <li><b>Halaman:</b> 3 petak kebun, gudang (ambil penyiram/pupuk), papan ke <b>kebun belakang</b> (6 petak lagi).</li>
+          <li><b>Tamu:</b> sofa (tebak-tebakan), kalender (diary), pintu, kotak surat (catatan), kado harian.</li>
+          <li>Tamu kayak kupu-kupu, lalat, tikus mainan, dan burung kadang mampir. Tap buat ditangkep Eko.</li>
+        </ul>
+      </details>
+      <details><summary>Kebun</summary>
+        <ul>
+          <li>Tap petak kosong → pilih bibit (rumput kucing, stroberi, wortel, tomat, bunga matahari, labu).</li>
+          <li>Ambil penyiram di gudang, lalu tap petaknya. Tanaman cuma tumbuh pas tanahnya basah (12 jam per siraman). Kering lebih dari sehari = layu.</li>
+          <li>Pupuk (ambil di karung gudang, 1 per orang per hari) bikin tanaman maju 6 jam. Satu petak cuma bisa dipupuk sekali sehari.</li>
+          <li>Hasil panen masuk kulkas (bunga matahari langsung dijual) dan dapat koin.</li>
+        </ul>
+      </details>
+      <details><summary>Koin, toko &amp; game</summary>
+        <ul>
+          <li>Koin didapat tanpa batas dari merawat, main game, panen, nangkep tamu, kado harian, dan keinginan harian.</li>
+          <li><b>Toko:</b> aksesoris, baju, dekorasi kamar. Barang yang dibeli bisa dipasang/dilepas kapan aja.</li>
+          <li><b>Arcade:</b> tangkap ikan, kartu kembar, pukul tikus, Eko lompat, kejar laser. Tiap game ada rekornya.</li>
+          <li><b>Mesin kapsul:</b> 15 koin sekali putar, kumpulin semua stiker.</li>
+        </ul>
+      </details>
+      <details><summary>Tumbuh, prestasi &amp; kenangan</summary>
+        <ul>
+          <li>Eko tumbuh dari <b>anak kucing</b> (hari 1–6), <b>remaja</b> (hari 7–20), sampai <b>dewasa</b> (hari 21+). Ada makanan yang baru kebuka pas dewasa.</li>
+          <li>Rawat tiap hari biar <b>hari beruntun</b> naik. Lencana &amp; statistik bulanan ada di <b>Prestasi</b>.</li>
+          <li><b>Keinginan harian:</b> tiap hari Eko pengen sesuatu (misal difoto 2x). Kalau dikabulin dapat 15 koin.</li>
+          <li><b>Foto:</b> tombol kamera di pojok ruangan, pet ikut kefoto. Album nyimpen 12 foto terakhir.</li>
+          <li><b>Diary:</b> Eko nulis sendiri apa aja yang kalian lakuin tiap hari. <b>Catatan</b> buat ninggalin pesan ke temanmu.</li>
+        </ul>
+      </details>
+      <details><summary>Pet sendiri</summary>
+        <ul>
+          <li>Tiap orang punya pet sendiri. Kalau kamu online dia bangun &amp; ikut kamu pindah ruangan, kalau offline dia bobo di kamar.</li>
+          <li>Tap pet buat kasih makan atau ngajak main.</li>
+        </ul>
+      </details>
+    </div>
+    <dl class="gSolo">
       <dt>✋ Gestur tangan</dt>
       <dd>Lambai, jempol, peace, kepal, tunjuk ke atas. Selesaikan misinya, nanti kucingnya bawa surat. Ada gestur rahasia juga, coba cari sendiri 👀</dd>
       <dt>🐾 Elus</dt>
@@ -759,7 +855,7 @@ body.duo .bubble{font-size:clamp(13px,1.6vw,15.5px);padding:7px 14px;border-radi
 <div class="overlay hidden" id="arcadeBox">
   <div class="card">
     <h2>Arcade 🎮</h2>
-    <p>Pilih game. Koin dari game maksimal 30 sehari (berdua).</p>
+    <p>Pilih game. Makin tinggi skornya, makin banyak koinnya.</p>
     <div class="pick2">
       <button data-g="ikan"><span class="env">🎣</span>Tangkap ikan<small>Geser mangkuk, tangkap ikan</small></button>
       <button data-g="kartu"><span class="env">🃏</span>Kartu kembar<small>Cari pasangan kartunya</small></button>
@@ -824,7 +920,9 @@ body.duo .bubble{font-size:clamp(13px,1.6vw,15.5px);padding:7px 14px;border-radi
     <h2>Klinik hewan 🏥</h2>
     <div class="vetScene" id="vetScene"><img class="vetCat" id="vetCat" alt=""><div class="vetFx" id="vetFx"></div></div>
     <p class="vetStep" id="vetStep"></p>
+    <div class="vetDiag hidden" id="vetDiag"></div>
     <div class="vetTools" id="vetTools"></div>
+    <div class="vetMeds hidden" id="vetMeds"></div>
     <button class="swap" id="vetClose" style="margin-top:10px">Nanti aja</button>
   </div>
 </div>
@@ -1476,7 +1574,7 @@ function simulate(st, now = Date.now()){
     s.clean  = clamp(s.clean - (2 + 3*s.poops)*h);                       // makin cepat kotor kalau ada pup
     const bad = s.hunger < 10 || s.clean < 15 || s.poops >= 3 || s.energy < 5;
     s.health = clamp(s.health + (bad ? -4 : s.sick ? -1 : 3)*h);
-    if (s.health < 40) s.sick = true;                                    // mode agak serius: bisa sakit
+    if (s.health < 40 && !s.sick) s.sick = pick(Object.keys(SICK));                                    // mode agak serius: bisa sakit
     t += step;
   }
   s.ts = now;
@@ -1518,7 +1616,7 @@ const ACT = {
     s.health = clamp(s.health + (f.health || 0)); s.hunger = clamp(s.hunger + f.hunger); s.fun = clamp(s.fun + (f.fun || 0)); s.energy = clamp(s.energy + (f.energy || 0)); if (!s.nextPoop) s.nextPoop = Date.now() + 3.5*HOUR; return k === 'whiskas' ? 'ngasih makan' : 'ngasih ' + f.n.toLowerCase(); },
   mandi:    s => { s.clean = 100; s.fun = clamp(s.fun - 8); return 'mandiin'; },
   bersih:   s => { s.poops = Math.max(0, s.poops - 1); s.clean = clamp(s.clean + 5); return 'bersihin pup'; },
-  obat:     s => { s.sick = false; s.health = Math.max(s.health, 60); return 'ngasih obat'; },
+  obat:     (s, k) => { if (k){ s.meds = {...(s.meds || {})}; s.meds[k] = Math.max(0, (s.meds[k] || 0) - 1); } const was = SICK[sickKind(s)]; s.sick = false; s.health = Math.max(s.health, 60); return was ? `ngobatin ${was.n.toLowerCase()}` : 'ngasih obat'; },
   tidur:    s => { s.energy = clamp(s.energy + 30); s.lastNap = Date.now(); return 'nidurin'; },
   olahraga: s => { s.fun = clamp(s.fun + 25); s.energy = clamp(s.energy - 15); return 'ngajak olahraga'; },
   elus:     s => { s.fun = clamp(s.fun + 5); return 'ngelus'; },
@@ -1532,6 +1630,23 @@ const ACT = {
   berat:    s => null
 };
 const lastQuiet = {};
+const SICK = {
+  demam:  {n: 'Demam', sym: 'badannya panas & lemes', fx: '🥵 39,5°C', med: 'demam', say: 'Badanku panas… pusing 🤒'},
+  flu:    {n: 'Flu kucing', sym: 'bersin-bersin & hidung meler', fx: '🤧 hatchi!', med: 'flu', say: 'Hatchi! Hidungku meler…'},
+  perut:  {n: 'Sakit perut', sym: 'mual & nggak nafsu makan', fx: '🤢 perut kembung', med: 'perut', say: 'Perutku sakit… nggak mau makan'},
+  cacing: {n: 'Cacingan', sym: 'perut buncit & gampang capek', fx: '🪱 ada cacing', med: 'cacing', say: 'Perutku aneh… gatel di dalem'},
+  kutu:   {n: 'Kutuan', sym: 'garuk-garuk terus', fx: '🐜 kutu loncat', med: 'kutu', say: 'Gatel banget… garuk terus nih'},
+  mata:   {n: 'Mata belekan', sym: 'matanya merah & berair', fx: '👁️ mata merah', med: 'mata', say: 'Mataku perih, belekan…'}
+};
+const MEDS = {
+  demam:  {n: 'Obat demam', c: 8,  col: '#ef6b7f'},
+  flu:    {n: 'Sirup flu', c: 10, col: '#f5a623'},
+  perut:  {n: 'Probiotik', c: 9,  col: '#7cc58a'},
+  cacing: {n: 'Obat cacing', c: 12, col: '#9b7bd8'},
+  kutu:   {n: 'Tetes anti kutu', c: 10, col: '#4fb3d9'},
+  mata:   {n: 'Tetes mata', c: 9,  col: '#5b8def'}
+};
+const sickKind = s => s.sick ? (SICK[s.sick] ? s.sick : 'demam') : '';
 const COIN = {makan: 2, mandi: 3, bersih: 3, obat: 3, tidur: 2, olahraga: 5, elus: 1, bola: 2, dandan: 3};
 const today = () => new Date().toLocaleDateString('sv');   // YYYY-MM-DD waktu lokal
 function houseAct(type, arg){
@@ -1542,11 +1657,8 @@ function houseAct(type, arg){
   s.fat = fat; s.meals = meals;
   if (COIN[type]){
     s.cnt = s.cnt || {}; s.cnt[type] = (s.cnt[type] || 0) + 1;
-    s.coinAt = s.coinAt || {};
-    if (Date.now() - (s.coinAt[type] || 0) > 20*60*1000){   // koin per jenis aksi maks 1x tiap 20 menit
-      s.coinAt[type] = Date.now(); s.coins = (s.coins || 0) + COIN[type]; s.coinsTotal = (s.coinsTotal || 0) + COIN[type];
-      coinPop('+' + COIN[type]);
-    }
+    s.coins = (s.coins || 0) + COIN[type]; s.coinsTotal = (s.coinsTotal || 0) + COIN[type];   // tanpa batas
+    coinPop('+' + COIN[type]);
     s.days = s.days || {}; const d = today();
     s.days[d] = [...new Set([...(s.days[d] || []), player])];
     const keys = Object.keys(s.days).sort(); while (keys.length > 45) delete s.days[keys.shift()];
@@ -1624,7 +1736,7 @@ function renderHouse(){
   if (idle && Date.now() - lastMood > 20000){
     let m = '';
     if (night) m = 'Zzz… (udah malam, aku bobo dulu)';
-    else if (s.sick) m = 'Aku nggak enak badan… 🤒 kasih obat dong';
+    else if (s.sick) m = (SICK[sickKind(s)]?.say || 'Aku nggak enak badan…') + ' Bawa ke dokter dong';
     else if (s.poops > 0) m = 'Ada pup tuh… bersihin dong 🙈';
     else if (s.hunger < 30) m = 'Aku laperrr…';
     else if (s.clean < 30) m = 'Badanku bau nih, mandiin dong';
@@ -1750,7 +1862,6 @@ function duoLayout(){
 }
 function enterDuo(){
   duoLayout();
-  $('gameOpt').classList.remove('hidden');
   document.body.classList.add('duo');
   document.querySelector('.stage').style.backgroundImage = `url("${ROOM}")`; document.querySelector('.stage').dataset.room = 'kamar'; renderRoomBits(); setTimeout(preloadAll, 800);
   try { const last = localStorage.getItem('ruangTerakhir'); if (last && last !== 'kamar' && ROOMS[last] && !ROOMS[last].hidden) setTimeout(() => goRoom(last, true), 400); } catch(e){}
@@ -2433,8 +2544,6 @@ function endMem(){
   if (house){
     const st = liveState(), d = today();
     st.gameDay = st.gameDay?.d === d ? st.gameDay : {d, c: 0};
-    const left = Math.max(0, GAME_CAP - st.gameDay.c);
-    if (coins > left){ coins = left; msg = left ? ` (sisa jatah koin hari ini cuma ${left})` : ' (jatah koin game hari ini udah habis)'; }
     st.gameDay.c += coins; st.coins = (st.coins || 0) + coins; st.coinsTotal = (st.coinsTotal || 0) + coins; st.fun = clamp(st.fun + 12);
     const rekor = win && (!st.bestMem || M.moves < st.bestMem.moves);
     if (rekor) st.bestMem = {moves: M.moves, w: player};
@@ -2955,39 +3064,65 @@ $('gachaSpin').addEventListener('click', () => {
 
 /* ---------- klinik hewan: ngobatin pakai mini game ---------- */
 const VET_STEPS = [
-  {tool: '🌡️', say: 'Cek suhu dulu. Pilih 🌡️ terus tap kucingnya', fx: '🥵 39°C'},
-  {tool: '💊', say: 'Panas! Kasih obat: pilih 💊 terus tap mulutnya', fx: '💊'},
+  {tool: '🌡️', say: 'Periksa dulu: pilih 🌡️ terus tap kucingnya', fx: ''},
+  {tool: 'obat', say: 'Pilih obat yang cocok sama diagnosanya. Belum punya? Beli di rak obat', fx: '💊'},
   {tool: '🤲', say: 'Elus-elus biar tenang (usap kucingnya)', rub: true, fx: '💕'},
   {tool: '🍬', say: 'Pinter! Kasih permen hadiah 🍬', fx: '🍬'}
 ];
 let V = null;
+function renderMeds(){
+  const s = liveState(), k = sickKind(s);
+  $('vetMeds').innerHTML = '';
+  $('vetMeds').classList.toggle('hidden', !V || V.i !== 1);
+  if (!V || V.i !== 1) return;
+  for (const [mk, m] of Object.entries(MEDS)){
+    const n = (s.meds || {})[mk] || 0, b = document.createElement('button');
+    b.innerHTML = `<i style="color:${m.col}">${svg('pill')}</i><b>${m.n}</b><small>${n ? 'Punya ' + n : svg('coin') + ' ' + m.c}</small>`;
+    b.disabled = !n && (s.coins || 0) < m.c;
+    b.addEventListener('click', () => {
+      const t = liveState();
+      if (!((t.meds || {})[mk])){ t.coins -= m.c; t.meds = {...(t.meds || {})}; t.meds[mk] = 1; house.state = t; saveHouse(); blip(); vetFx('🛒 ' + m.n); }
+      if (mk !== k){
+        const tt = liveState(); tt.meds = {...(tt.meds || {})}; tt.meds[mk]--; house.state = tt; saveHouse();
+        vetFx('❌'); $('vetStep').textContent = `${m.n} nggak cocok buat ${SICK[k].n.toLowerCase()}… obatnya kebuang. Coba yang bener ya`; renderMeds(); return;
+      }
+      V.med = mk; vetNext();
+    });
+    $('vetMeds').append(b);
+  }
+}
 function openVet(){
-  V = {i: 0, tool: '', rub: 0, last: null};
+  V = {i: 0, tool: '', rub: 0, last: null, med: ''};
   $('vetScene').style.backgroundImage = 'url("' + G7 + 'm17byxb1t1dkwnbvn7p9grt89s8kmveb-0.png")';
   $('vetCat').src = srcFor(stageOf(liveState()) === 'anak' ? 'sakit' : 'sakit', stageOf(liveState()));
   $('vetCat').classList.remove('ok');
   $('vetTools').innerHTML = '';
-  ['🌡️', '💊', '🤲', '🍬', '🧴'].sort(() => Math.random() - .5).forEach(t => {
+  ['🌡️', '🤲', '🍬'].forEach(t => {
     const b = document.createElement('button'); b.textContent = t;
     b.addEventListener('click', () => { V.tool = t; [...$('vetTools').children].forEach(x => x.classList.toggle('on', x === b)); });
     $('vetTools').append(b);
   });
-  $('vetStep').textContent = VET_STEPS[0].say;
+  $('vetStep').textContent = VET_STEPS[0].say; $('vetDiag').classList.add('hidden'); renderMeds();
   $('vetBox').classList.remove('hidden');
 }
 function vetFx(t, xp = 50, yp = 40){ const sp = document.createElement('span'); sp.textContent = t; sp.style.left = xp + '%'; sp.style.top = yp + '%'; $('vetFx').append(sp); setTimeout(() => sp.remove(), 1000); }
 function vetNext(){
-  vetFx(VET_STEPS[V.i].fx); blip(); V.i++; V.tool = ''; V.rub = 0;
+  const k = sickKind(liveState()), d = SICK[k];
+  vetFx(V.i === 0 ? d.fx : VET_STEPS[V.i].fx); blip();
+  if (V.i === 0){ $('vetDiag').innerHTML = `<b>Diagnosa: ${d.n}</b><span>Gejala: ${d.sym}. Obatnya: <u>${MEDS[d.med].n}</u></span>`; $('vetDiag').classList.remove('hidden'); }
+  V.i++; V.tool = ''; V.rub = 0;
   [...$('vetTools').children].forEach(x => x.classList.remove('on'));
+  $('vetTools').classList.toggle('hidden', V.i === 1); renderMeds();
   if (V.i < VET_STEPS.length){ $('vetStep').textContent = VET_STEPS[V.i].say; return; }
   $('vetStep').textContent = 'Sembuh! Makasih dokter 😻';
   $('vetCat').src = srcFor('obat', stageOf(liveState())); $('vetCat').classList.add('ok'); meow(1.2); confetti();
-  houseAct('obat');
+  houseAct('obat', V.med);
   setTimeout(() => { $('vetBox').classList.add('hidden'); showFor(kidPose('love', 'kedip'), 2500, 'Udah sehat lagi! Makasih udah bawa aku ke dokter 💕'); }, 1800);
 }
 $('vetCat').addEventListener('click', () => {
   if (!V || V.i >= VET_STEPS.length) return;
   const st = VET_STEPS[V.i];
+  if (st.tool === 'obat'){ $('vetStep').textContent = st.say; return; }
   if (st.rub){ if (V.tool !== '🤲') $('vetStep').textContent = 'Pilih 🤲 dulu, terus usap kucingnya'; return; }
   if (!V.tool){ $('vetStep').textContent = 'Pilih alatnya dulu di bawah ya'; return; }
   if (V.tool !== st.tool){ vetFx('❌'); $('vetStep').textContent = `Bukan ${V.tool}… ${st.say}`; return; }
@@ -3001,7 +3136,7 @@ $('vetCat').addEventListener('pointermove', e => {
   if (V.rub > 400){ purr(1.2); vetNext(); }
 });
 $('vetCat').addEventListener('pointerleave', () => { if (V) V.last = null; });
-$('vetClose').addEventListener('click', () => { $('vetBox').classList.add('hidden'); V = null; });
+$('vetClose').addEventListener('click', () => { $('vetBox').classList.add('hidden'); V = null; $('vetTools').classList.remove('hidden'); });
 
 /* ---------- statistik bulanan ---------- */
 const STAT_CAT = {dandan: 'mandi', makan: 'makan', mandi: 'mandi', bersih: 'bersih', obat: 'obat', tidur: 'tidur', olahraga: 'main', bola: 'main', cakar: 'main', manjat: 'main', tangkap: 'main', elus: 'elus', pesta: 'main', kado: null};
@@ -3751,8 +3886,6 @@ function endGame(){
   if (house){
     const st = liveState(), d = today();
     st.gameDay = st.gameDay?.d === d ? st.gameDay : {d, c: 0};
-    const room = Math.max(0, GAME_CAP - st.gameDay.c);
-    if (coins > room){ coins = room; msg = room ? ` (sisa jatah koin hari ini cuma ${room})` : ' (jatah koin mini game hari ini udah habis, besok lagi ya)'; }
     st.gameDay.c += coins; st.coins = (st.coins || 0) + coins; st.coinsTotal = (st.coinsTotal || 0) + coins;
     st.bests = {...(st.bests || {})}; if (!st.bests.ikan && st.best) st.bests.ikan = st.best;
     const best = st.bests[G.mode] || {score: 0}, rekor = G.score > best.score;
